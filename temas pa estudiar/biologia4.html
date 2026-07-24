@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biología - Tema 4: Sistema Celular II (ampliado)</title>
+    <link rel="stylesheet" href="tema-base.css">
+    <style>
+        /* ================================================================
+           PERSONALIZACIÓN PARA BIOLOGÍA (TEMA 4) - VERSIÓN AMPLIADA
+           ================================================================ */
+        :root {
+            --primary-color: #059669;
+            --secondary-color: #34d399;
+            --accent-color: #10b981;
+        }
+
+        .tema-header h1::before { content: "🧬 "; }
+        .indice ul li.activo a { background: var(--primary-color); border-left-color: var(--secondary-color); }
+        .barra-interna { background: linear-gradient(90deg, var(--primary-color), var(--secondary-color)); }
+        .logo { color: var(--secondary-color); }
+        .nav-global a:hover { color: var(--secondary-color); background: #334155; }
+        .contenido h2 { color: var(--secondary-color); }
+        .indice h3 { color: var(--secondary-color); }
+        .flashcard h4 { color: var(--secondary-color); }
+        .examen button { background: var(--primary-color); }
+        .examen button:hover { background: #047857; }
+        .pomodoro h3 { color: var(--primary-color); }
+        .pomodoro-timer { color: var(--secondary-color); }
+        .mapa-mental h4 { color: var(--secondary-color); }
+        .mapa-nodo.principal { background: var(--primary-color); }
+
+        .definicion-destacada {
+            background: #1e293b;
+            border-left: 4px solid var(--secondary-color);
+            padding: 16px 20px;
+            border-radius: 12px;
+            margin: 16px 0;
+        }
+        .definicion-destacada p { margin: 0; color: #f1f5f9; }
+        .definicion-destacada strong { color: var(--secondary-color); }
+
+        .dato-curioso {
+            background: #0f172a;
+            border: 1px solid var(--secondary-color);
+            border-radius: 12px;
+            padding: 14px 18px;
+            margin: 16px 0;
+        }
+        .dato-curioso p { margin: 0; color: #cbd5e1; }
+        .dato-curioso strong { color: var(--secondary-color); }
+
+        .autoevaluacion {
+            background: #1e293b;
+            border: 2px solid var(--secondary-color);
+            border-radius: 14px;
+            padding: 20px;
+            margin: 25px 0;
+        }
+        .autoevaluacion h3 { color: var(--secondary-color); }
+        .autoevaluacion li { padding: 8px 0; border-bottom: 1px solid #334155; color: #cbd5e1; }
+        .autoevaluacion li:last-child { border-bottom: none; }
+        .autoevaluacion li strong { color: #f1f5f9; }
+
+        .referencias {
+            background: #0f172a;
+            border-left: 4px solid var(--secondary-color);
+            border-radius: 14px;
+            padding: 20px;
+            margin: 25px 0;
+        }
+        .referencias li { font-size: 13px; color: #94a3b8; margin-bottom: 6px; }
+        .referencias h4 { color: var(--secondary-color); margin-bottom: 12px; }
+
+        .active-recall {
+            background: #0f172a;
+            border: 2px solid #ef4444;
+            border-radius: 14px;
+            padding: 20px;
+            margin: 25px 0;
+        }
+        .active-recall h4 { color: #ef4444; }
+
+        .resumen-rapido { border-left: 5px solid var(--secondary-color) !important; }
+
+        .tabla-fila span:first-child { color: var(--secondary-color); min-width: 150px; }
+        .tabla-fila span:nth-child(2) { color: #e2e8f0; flex: 2; }
+
+        @media (max-width: 768px) {
+            .tabla-fila { flex-direction: column; }
+            .tabla-fila span { min-width: auto; }
+        }
+
+        /* Estilo para tablas complejas */
+        .tabla-compleja {
+            overflow-x: auto;
+            margin: 16px 0;
+        }
+        .tabla-compleja table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+            color: #e2e8f0;
+            background: #0f172a;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .tabla-compleja th {
+            background: #1e293b;
+            color: var(--secondary-color);
+            padding: 10px 12px;
+            text-align: left;
+            border-bottom: 2px solid #334155;
+        }
+        .tabla-compleja td {
+            padding: 8px 12px;
+            border-bottom: 1px solid #334155;
+        }
+        .tabla-compleja tr:last-child td { border-bottom: none; }
+        .tabla-compleja strong { color: var(--secondary-color); }
+    </style>
+</head>
+<body>
+
+<!-- ============================================================ -->
+<!-- 1. HEADER GLOBAL                                              -->
+<!-- ============================================================ -->
+<header class="header-global">
+    <div class="logo">🧬 BioStudy</div>
+    <nav class="nav-global">
+        <a href="../index.html">🏠 Inicio</a>
+        <a href="../temas.html">📚 Temas</a>
+        <a href="../Primer mini examen/examenGUjaja.html">📝 Examen</a>
+    </nav>
+</header>
+
+<!-- ============================================================ -->
+<!-- 2. PROGRESO DEL TEMA                                          -->
+<!-- ============================================================ -->
+<div class="tema-header">
+    <h1>Biología - Tema 4: Sistema Celular II (ampliado)</h1>
+    <div class="progreso">
+        <span>Progreso: <span id="porcentajeProgreso">0</span>%</span>
+        <div class="barra">
+            <div class="barra-interna" id="barraProgreso" style="width: 0%;"></div>
+        </div>
+    </div>
+    <div class="tema-meta">
+        <span>⏱️ <span id="tiempoEstudio">0</span> min estudiados</span>
+        <span>📇 <span id="flashcardsCompletadas">0</span> flashcards</span>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- 3. CUERPO: ÍNDICE + CONTENIDO                                -->
+<!-- ============================================================ -->
+<div class="contenedor-estudio">
+
+    <!-- ===================== -->
+    <!-- 3.1 ÍNDICE (sticky)   -->
+    <!-- ===================== -->
+    <aside class="indice">
+        <h3>📌 Índice</h3>
+        <ul>
+            <li class="activo"><a href="#resumen">⭐ Resumen</a></li>
+            <li><a href="#pomodoro">⏱️ Pomodoro</a></li>
+            <li><a href="#citoplasma">1. Citoplasma y citosol</a></li>
+            <li><a href="#citoesqueleto">2. Citoesqueleto</a></li>
+            <li><a href="#microtubulos">3. Microtúbulos</a></li>
+            <li><a href="#nucleo">4. Núcleo</a></li>
+            <li><a href="#organelos">5. Organelos</a></li>
+            <li><a href="#ribosomas">5.1 Ribosomas</a></li>
+            <li><a href="#lisosomas">5.2 Lisosomas</a></li>
+            <li><a href="#vacuolas">5.3 Vacuolas</a></li>
+            <li><a href="#centriolos">5.4 Centriolos</a></li>
+            <li><a href="#cilios-flagelos">5.5 Cilios y flagelos</a></li>
+            <li><a href="#retículo">5.6 Retículo endoplasmático</a></li>
+            <li><a href="#golgi">5.7 Aparato de Golgi</a></li>
+            <li><a href="#mitocondrias">5.8 Mitocondrias</a></li>
+            <li><a href="#peroxisomas">5.9 Peroxisomas</a></li>
+            <li><a href="#endosimbiosis">6. Teoría endosimbiótica</a></li>
+            <li><a href="#autoevaluacion">7. Autoevaluación</a></li>
+            <li><a href="#examen">8. Mini Examen</a></li>
+            <li><a href="#cuadro-resumen">📊 Cuadro resumen</a></li>
+            <li><a href="#referencias">📚 Referencias</a></li>
+        </ul>
+    </aside>
+
+    <!-- ===================== -->
+    <!-- 3.2 CONTENIDO          -->
+    <!-- ===================== -->
+    <main class="contenido">
+
+        <!-- ========================================================== -->
+        <!-- RESUMEN RÁPIDO                                              -->
+        <!-- ========================================================== -->
+        <section id="resumen" class="resumen-rapido">
+            <h2>⭐ Resumen Rápido</h2>
+            <p><strong>Sistema Celular II</strong> abarca el citoplasma y todos los organelos celulares.</p>
+            <ul>
+                <li><strong>Citoplasma:</strong> todo el volumen celular excepto el núcleo. Incluye citosol (gel acuoso, 75% agua, 55% del volumen celular) y citoesqueleto (red de filamentos).</li>
+                <li><strong>Núcleo:</strong> centro de control, contiene el ADN (genoma nuclear), membrana nuclear con poros (3000-4000 por célula), nucleolo (síntesis de ribosomas).</li>
+                <li><strong>Organelos principales:</strong>
+                    <ul>
+                        <li><strong>Ribosomas:</strong> síntesis proteica (subunidades 60S y 40S, ciclo de elongación).</li>
+                        <li><strong>Lisosomas:</strong> digestión intracelular (enzimas hidrolíticas, endosomas, fagosomas, autofagosomas).</li>
+                        <li><strong>Vacuolas:</strong> almacén (plantas: turgencia, pigmentos; animales: endocitosis/exocitosis).</li>
+                        <li><strong>Centriolos:</strong> organización del huso mitótico (9 tripletes de microtúbulos).</li>
+                        <li><strong>Cilios y flagelos:</strong> movimiento (axonema 9+2, 9+0).</li>
+                        <li><strong>Retículo endoplasmático:</strong> RER (proteínas) y REL (lípidos, detoxificación).</li>
+                        <li><strong>Aparato de Golgi:</strong> modificación, empaquetamiento y secreción (glicosilación, fosforilación).</li>
+                        <li><strong>Mitocondrias:</strong> producción de ATP (cadena respiratoria, fosforilación oxidativa, ADN propio).</li>
+                        <li><strong>Peroxisomas:</strong> oxidación y detoxificación (catalasa, β-oxidación).</li>
+                    </ul>
+                </li>
+            </ul>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- POMODORO                                                    -->
+        <!-- ========================================================== -->
+        <section id="pomodoro" class="pomodoro">
+            <h3>⏱️ Pomodoro · Enfoque de estudio</h3>
+            <p style="color:#94a3b8; font-size:14px; margin-bottom:12px;">
+                Estudia por 25 minutos, descansa 5. Repite 4 ciclos y toma un descanso largo de 15-30 min.
+            </p>
+            <div class="pomodoro-timer">
+                <span id="pomodoroMinutos">25</span>:<span id="pomodoroSegundos">00</span>
+            </div>
+            <div class="pomodoro-botones">
+                <button onclick="iniciarPomodoro()">▶ Iniciar</button>
+                <button onclick="pausarPomodoro()">⏸ Pausar</button>
+                <button onclick="reiniciarPomodoro()">⏹ Reiniciar</button>
+            </div>
+            <p>🍅 Pomodoro #<span id="pomodoroContador">1</span> de hoy</p>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- 1. CITOPLASMA Y CITOSOL (ampliado)                         -->
+        <!-- ========================================================== -->
+        <section id="citoplasma">
+            <h2>1. Citoplasma y Citosol</h2>
+
+            <div class="definicion-destacada">
+                <p><strong>Citoplasma:</strong> comprende todo el volumen de la célula, excepto el núcleo. Engloba numerosas estructuras especializadas (organelos) y el citosol. Ocupa aproximadamente el 50-60% del volumen celular total en células típicas.</p>
+            </div>
+            <div class="definicion-destacada">
+                <p><strong>Citosol:</strong> es la solución acuosa concentrada en la que están suspendidos los organelos. Es un gel de base acuosa con un <strong>75% de agua</strong> y constituye el <strong>55% del volumen celular</strong>. Contiene una alta concentración de proteínas (hasta 200 mg/mL), enzimas, iones, metabolitos y moléculas de señalización.</p>
+            </div>
+            <p>En el citosol se producen funciones esenciales de mantenimiento celular, como:</p>
+            <ul>
+                <li><strong>Vías metabólicas centrales:</strong> glucólisis, gluconeogénesis, vía de las pentosas fosfato, biosíntesis de ácidos grasos, y las primeras etapas de la degradación de aminoácidos.</li>
+                <li><strong>Síntesis de proteínas</strong> en los ribosomas libres (no asociados al RER).</li>
+                <li><strong>Almacenamiento y movilización de iones</strong> (Ca²⁺, K⁺, Na⁺, etc.) y de glucógeno.</li>
+                <li><strong>Señalización celular</strong> a través de segundos mensajeros como cAMP, IP₃, Ca²⁺.</li>
+            </ul>
+            <p>El citosol es el medio donde muchas moléculas se difunden y se producen interacciones entre proteínas, y su viscosidad es regulada por el citoesqueleto y la concentración de macromoléculas.</p>
+
+            <!-- IMAGEN: El citoplasma -->
+            <div class="imagen-placeholder">
+                <img src="imagenes/bio1.png"
+                    alt="Estructura interna del hueso: tejido compacto y esponjoso" 
+                    style="max-width:100%; border-radius:8px;">
+                    <p style="margin-top:8px; color:#94a3b8; font-size:13px;">
+                🖼️ <strong>IMAGEN:</strong> El citoplasma (fig. 1 del PDF) - <em>Fuente: Libro-Biologia 2024 psa-25-44</em></p>
+            </div>
+
+            <div class="dato-curioso">
+                <p>💡 <strong>Dato:</strong> El citosol no es un líquido homogéneo; está organizado por el citoesqueleto, que crea microdominios con diferentes composiciones y funciones.</p>
+            </div>
+            <div class="dato-curioso">
+                <p>📊 <strong>Dato cuantitativo:</strong> Una célula hepática típica contiene unas 10⁹ moléculas de proteínas diferentes en su citosol, con una concentración total de ~300 mg/mL.</p>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- 2. CITOESQUELETO (ampliado)                                -->
+        <!-- ========================================================== -->
+        <section id="citoesqueleto">
+            <h2>2. Citoesqueleto</h2>
+
+            <p>El citoesqueleto es una red dinámica de filamentos proteicos que se extiende por todo el citosol. Sus funciones son:</p>
+            <ul>
+                <li><strong>Sostén mecánico:</strong> mantiene la forma celular y la resistencia a la deformación.</li>
+                <li><strong>Anclaje de organelos:</strong> fija núcleo, mitocondrias, retículo endoplasmático, etc.</li>
+                <li><strong>Movimiento celular:</strong> migración, cambio de forma, contracción muscular (actina-miosina).</li>
+                <li><strong>Transporte intracelular:</strong> vesículas y organelos se mueven a lo largo de los microtúbulos mediante proteínas motoras (cinesina, dineína).</li>
+                <li><strong>División celular:</strong> formación del huso mitótico y citocinesis.</li>
+            </ul>
+
+            <h3>2.1 Tipos de filamentos del citoesqueleto</h3>
+
+            <div class="tabla-compleja">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tipo de filamento</th>
+                            <th>Diámetro (nm)</th>
+                            <th>Proteína principal</th>
+                            <th>Funciones principales</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Microtúbulos</strong></td>
+                            <td>25</td>
+                            <td>α- y β-tubulina (dímeros)</td>
+                            <td>Transporte de vesículas, movimiento de cilios/flagelos, huso mitótico, organización del citoesqueleto.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Filamentos de actina (microfilamentos)</strong></td>
+                            <td>7</td>
+                            <td>Actina (G-actina → F-actina)</td>
+                            <td>Movimiento celular, contracción muscular, soporte de la membrana, formación de microvellosidades.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Filamentos intermedios</strong></td>
+                            <td>10</td>
+                            <td>Queratinas, vimentina, desmina, láminas nucleares, etc.</td>
+                            <td>Resistencia mecánica, estabilidad estructural, anclaje de organelos, integridad del núcleo (lámina nuclear).</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>Los filamentos de actina son especialmente abundantes en la corteza celular, justo debajo de la membrana plasmática, y están involucrados en la endocitosis, exocitosis y la formación de pseudópodos. Los filamentos intermedios son los más estables y varían según el tipo celular (ej. queratinas en epitelios, vimentina en células mesenquimales).</p>
+
+            <div class="dato-curioso">
+                <p>🔬 <strong>Dato:</strong> El citoesqueleto es dinámico: los microtúbulos y los filamentos de actina se polimerizan y despolimerizan constantemente (inestabilidad dinámica), lo que permite cambios rápidos en la forma y movimiento celular.</p>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- 3. MICROTÚBULOS (ampliado)                                 -->
+        <!-- ========================================================== -->
+        <section id="microtubulos">
+            <h2>3. Microtúbulos</h2>
+
+            <p>Los microtúbulos son los filamentos más gruesos del citoesqueleto (25 nm de diámetro). Están formados por dímeros de α-tubulina y β-tubulina que se polimerizan para formar protofilamentos; 13 protofilamentos se asocian lateralmente para formar un microtúbulo hueco.</p>
+            <p>Los microtúbulos son polares: tienen un extremo + (de crecimiento rápido) y un extremo – (de crecimiento lento). Esta polaridad determina la dirección del transporte vesicular mediado por proteínas motoras: <strong>cinesina</strong> se mueve hacia el extremo + (hacia la periferia celular) y <strong>dineína</strong> hacia el extremo – (hacia el centro, cerca del núcleo).</p>
+            <p>Los microtúbulos también forman el <strong>huso mitótico</strong> durante la división celular, separando los cromosomas. Además, constituyen la estructura central de cilios y flagelos (axonema).</p>
+
+            <!-- IMAGEN: Microtúbulos y filamentos -->
+            <div class="imagen-placeholder">
+                <img src="imagenes/bio2.png"
+                    alt="Estructura interna del hueso: tejido compacto y esponjoso" 
+                    style="max-width:100%; border-radius:8px;">
+                    <p style="margin-top:8px; color:#94a3b8; font-size:13px;">
+                🖼️ <strong>IMAGEN:</strong> Microtúbulos y filamentos (fig. 2 del PDF) - <em>Fuente: Libro-Biologia 2024 psa-25-44</em></p>
+            </div>
+
+            <!-- ========================================================== -->
+            <!-- FLASHCARD (1)                                               -->
+            <!-- ========================================================== -->
+            <div class="flashcard">
+                <h4>📇 Flashcard · Repaso Rápido</h4>
+                <p style="font-size:13px; color:#94a3b8; margin-bottom:10px;">💡 Toca la tarjeta para ver la respuesta. Luego indica si lo sabías o no.</p>
+                <div class="flashcard-inner" onclick="this.querySelector('.flashcard-respuesta').style.display='block'">
+                    <p><strong>"Citoesqueleto"</strong></p>
+                    <p class="flashcard-respuesta" style="display:none;">Red dinámica de filamentos proteicos (microtúbulos, filamentos de actina, filamentos intermedios) que da forma, soporte, movimiento y organiza el transporte intracelular.</p>
+                </div>
+                <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:10px;">
+                    <button onclick="flashcardAcertada()">✅ Lo sabía</button>
+                    <button onclick="flashcardFallada()">❌ Lo olvidé</button>
+                </div>
+                <p style="font-size:13px; color:#64748b; margin-top:8px;">
+                    📊 Progreso: <span id="flashcardProgreso1">0</span> de <span id="flashcardTotal1">12</span> flashcards
+                </p>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- 4. NÚCLEO (ampliado)                                       -->
+        <!-- ========================================================== -->
+        <section id="nucleo">
+            <h2>4. Núcleo</h2>
+
+            <div class="definicion-destacada">
+                <p><strong>Núcleo:</strong> es el organelo más importante en todas las células animales y vegetales (excepto en eritrocitos maduros de mamíferos y células del floema). Está rodeado por una membrana doble (envoltura nuclear), es esférico o alargado, y mide unas <strong>3 a 10 µm de diámetro</strong> (promedio ~5 µm). Algunas células presentan varios núcleos (ej. células musculares esqueléticas).</p>
+            </div>
+
+            <p>Contiene la mayor parte del material genético celular, organizado en múltiples moléculas lineales de ADN de gran longitud (en total, ~2 metros de ADN en una célula humana) que forman complejos con proteínas histonas para formar los cromosomas (46 cromosomas en humanos). El conjunto de genes de esos cromosomas se denomina <strong>genoma nuclear</strong>.</p>
+            <p>La función del núcleo es mantener la integridad de esos genes y controlar las actividades celulares regulando la expresión génica (transcripción, procesamiento del ARN, etc.). Por ello se dice que el núcleo es el <strong>centro de control</strong> de la célula.</p>
+
+            <h3>4.1 Membrana nuclear (envoltura nuclear)</h3>
+            <p>Se compone de dos membranas (interna y externa) dispuestas en paralelo, separadas por un espacio perinuclear de ~20-40 nm. La membrana externa es continua con la membrana del retículo endoplásmico rugoso (RER) y está tachonada de ribosomas. La membrana interna tiene una lámina nuclear (red de filamentos intermedios) que da soporte estructural al núcleo.</p>
+
+            <!-- IMAGEN: Membrana nuclear -->
+            <div class="imagen-placeholder">
+                <img src="imagenes/bio3.png"
+                    alt="Estructura interna del hueso: tejido compacto y esponjoso" 
+                    style="max-width:100%; border-radius:8px;">
+                    <p style="margin-top:8px; color:#94a3b8; font-size:13px;">
+                🖼️ <strong>IMAGEN:</strong> La membrana nuclear (fig. 5 del PDF) - <em>Fuente: Libro-Biologia 2024 psa-25-44</em></p>
+            </div>
+
+            <h3>4.2 Nucleolo</h3>
+            <p>Es una estructura situada dentro del núcleo, sin membrana, que interviene en la formación de los ribosomas. Aparece como zonas densas de fibras y gránulos de forma irregular, asociadas a regiones específicas de los cromosomas (organizadores nucleolares). Su función principal es la biosíntesis de ribosomas a partir de ADN para formar ARN ribosomal (ARNr). En células con síntesis proteica intensa (ej. hepatocitos, neuronas en desarrollo, células tumorales) hay múltiples nucléolos de mayor tamaño.</p>
+
+            <div class="dato-curioso">
+                <p>💡 <strong>Dato:</strong> El nucleolo también participa en la maduración del ARNt y en la respuesta al estrés celular (secuestro de proteínas reguladoras).</p>
+            </div>
+
+            <h3>4.3 Poros nucleares</h3>
+            <p>Los poros nucleares son complejos macromoleculares que proporcionan canales acuosos a través de la envoltura. Están compuestos por múltiples proteínas llamadas <strong>nucleoporinas</strong>. Cada poro tiene un peso molecular de aproximadamente <strong>125 millones de daltons</strong> (MDa) y se compone de ~50 a 100 proteínas distintas.</p>
+            <ul>
+                <li><strong>Diámetro total:</strong> 100 nm (el canal abierto es de ~9 nm, pero puede dilatarse hasta ~40 nm para el transporte activo).</li>
+                <li>Permite el libre paso de pequeñas moléculas hidrosolubles (< 40-60 kDa) e iones, pero evita el paso inadecuado de macromoléculas (proteínas grandes, ARN, complejos ribonucleoproteicos), que deben ser transportadas activamente.</li>
+                <li>El núcleo típico de una célula de mamífero dispone de entre <strong>3000 y 4000 poros</strong> por núcleo (varía según la actividad transcripcional).</li>
+                <li>Cada poro contiene una estructura en anillo con simetría octal en la fusión de membranas interna y externa. Anclada al anillo se encuentra la <strong>cesta nuclear</strong> (hacia el nucleoplasma) y una serie de extensiones filamentosas hacia el citoplasma. Ambas estructuras median la unión de proteínas de transporte nucleares (importinas, exportinas).</li>
+            </ul>
+            <p>El transporte activo a través de los poros implica señales de localización nuclear (NLS) o de exportación nuclear (NES), y requiere energía (GTP).</p>
+
+            <!-- IMAGEN: Poro nuclear -->
+            <div class="imagen-placeholder">
+                <img src="imagenes/bio4.png"
+                    alt="Estructura interna del hueso: tejido compacto y esponjoso" 
+                    style="max-width:100%; border-radius:8px;">
+                    <p style="margin-top:8px; color:#94a3b8; font-size:13px;">
+                🖼️ <strong>IMAGEN:</strong> Poro nuclear (fig. 5 del PDF) - <em>Fuente: Libro-Biologia 2024 psa-25-44</em></p>
+            </div>
+
+            <!-- ========================================================== -->
+            <!-- FLASHCARD (2)                                               -->
+            <!-- ========================================================== -->
+            <div class="flashcard">
+                <h4>📇 Flashcard · Repaso Rápido</h4>
+                <p style="font-size:13px; color:#94a3b8; margin-bottom:10px;">💡 Toca la tarjeta para ver la respuesta. Luego indica si lo sabías o no.</p>
+                <div class="flashcard-inner" onclick="this.querySelector('.flashcard-respuesta').style.display='block'">
+                    <p><strong>"Nucleolo"</strong></p>
+                    <p class="flashcard-respuesta" style="display:none;">Estructura sin membrana dentro del núcleo que sintetiza ARN ribosomal y ensambla ribosomas. Más abundante en células con alta síntesis proteica.</p>
+                </div>
+                <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:10px;">
+                    <button onclick="flashcardAcertada()">✅ Lo sabía</button>
+                    <button onclick="flashcardFallada()">❌ Lo olvidé</button>
+                </div>
+                <p style="font-size:13px; color:#64748b; margin-top:8px;">
+                    📊 Progreso: <span id="flashcardProgreso2">0</span> de <span id="flashcardTotal2">12</span> flashcards
+                </p>
+            </div>
+
+            <!-- Active Recall -->
+            <div class="active-recall">
+                <h4>❓ Active Recall · Pregunta Rápida</h4>
+                <p style="color:#cbd5e1;"><strong>Antes de seguir:</strong> ¿Cuál es la función principal del núcleo y cómo se comunican el núcleo y el citoplasma?</p>
+                <details style="margin-top:10px; cursor:pointer; color:#94a3b8;">
+                    <summary style="font-weight:bold; color:#38bdf8;">👆 Ver respuesta</summary>
+                    <p style="color:#22c55e; margin-top:8px; padding:12px; background:#1e293b; border-radius:8px;">
+                        <strong>Función:</strong> Mantener la integridad del ADN y regular la expresión génica (centro de control). <strong>Comunicación:</strong> A través de los poros nucleares, que permiten el intercambio selectivo de moléculas (ARN, proteínas, factores de transcripción) mediante transporte activo y pasivo.
+                    </p>
+                </details>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- 5. ORGANELOS (ampliado)                                    -->
+        <!-- ========================================================== -->
+        <section id="organelos">
+            <h2>5. Organelos</h2>
+
+            <p>El citoplasma se compone de organelos (u orgánulos) con distintas funciones. Entre los más importantes se encuentran los ribosomas, vacuolas, mitocondrias, lisosomas, retículo endoplasmático, aparato de Golgi, centriolos, cilios/flagelos y peroxisomas. Cada organelo tiene una función específica y muchos están delimitados por membranas que permiten la compartimentación funcional de la célula.</p>
+            <p>El citoplasma posee una parte del genoma del organismo (ADN mitocondrial y, en plantas, ADN cloroplástico), lo que apoya la teoría endosimbiótica (ver sección 6).</p>
+
+            <!-- ========================================================== -->
+            <!-- 5.1 RIBOSOMAS (ampliado)                                   -->
+            <!-- ========================================================== -->
+            <section id="ribosomas">
+                <h3>5.1 Ribosomas</h3>
+
+                <p>Los ribosomas, descritos por <strong>George Palade</strong> en 1946, son pequeños corpúsculos celulares de <strong>12 nm de ancho y 25 nm de longitud</strong>. Son complejos ribonucleoproteicos que utilizan las instrucciones genéticas contenidas en el ARN mensajero (ARNm) para enlazar secuencias específicas de aminoácidos y formar proteínas. Se encuentran en todas las células (procariotas y eucariotas) y también dentro de mitocondrias y cloroplastos (mitorribosomas y clororribosomas, de tipo 70S).</p>
+
+                <h4>5.1.1 Moléculas de ARNr y subunidades</h4>
+                <p>Cada ribosoma eucariótico (80S) consta de cuatro moléculas distintas de ARN ribosómico (ARNr) y alrededor de 80 proteínas. En el ser humano, tres de estas cuatro subunidades de ARNr se sintetizan en el nucleolo a partir de genes de ARNr; la cuarta (ARNr 5S) se sintetiza fuera del nucleolo y se transporta a él para el ensamblaje.</p>
+                <ul>
+                    <li><strong>Subunidad grande (60S):</strong> contiene 49 proteínas y 3 moléculas de ARNr (28S, 5.8S, 5S).</li>
+                    <li><strong>Subunidad pequeña (40S):</strong> contiene 33 proteínas y 1 molécula de ARNr (18S).</li>
+                </ul>
+                <p>Las proteínas ribosómicas se sintetizan en el citosol y luego penetran en el nucleolo para combinarse con el ARNr y formar las subunidades, que son exportadas al citoplasma.</p>
+
+                <h4>5.1.2 Síntesis proteica (traducción)</h4>
+                <p>La síntesis de proteínas consta de tres fases: <strong>iniciación, elongación y terminación</strong>.</p>
+                <ul>
+                    <li><strong>Iniciación:</strong> La subunidad 40S se une al ARNm en el sitio de inicio (codón AUG). Intervienen factores de iniciación (eIF) y el ARNt iniciador (Met-ARNt). Luego se une la subunidad 60S para formar el ribosoma completo.</li>
+                    <li><strong>Elongación:</strong> El ARNm se lee en dirección 5'→3'. Los ARNt cargados con aminoácidos entran en el centro A (aminoacil), y si el anticodón es complementario al codón del ARNm, se forma un enlace peptídico entre el aminoácido del centro P (peptidil) y el nuevo aminoácido. El ribosoma se transloca un codón, moviendo el ARNt con la cadena peptídica al centro P, dejando libre el centro A. El ciclo se repite.</li>
+                    <li><strong>Terminación:</strong> Cuando el ribosoma encuentra un codón de parada (UAA, UAG, UGA), se une un factor de liberación, se hidroliza el enlace peptídico y se libera la proteína.</li>
+                </ul>
+                <p>Un ribosoma puede traducir un ARNm completo en aproximadamente 1-2 minutos en bacterias, y en eucariotas el proceso es algo más lento. Varios ribosomas pueden traducir simultáneamente el mismo ARNm, formando un <strong>polisoma</strong>.</p>
+                <p>El ARNt actúa como adaptador, llevando el aminoácido correspondiente a la secuencia codificada. La energía para la formación del enlace peptídico proviene del GTP.</p>
+
+                <!-- IMAGEN: Ribosomas -->
+                <div class="imagen-placeholder">
+                    <img src="imagenes/bio5.png"
+                    alt="Estructura interna del hueso: tejido compacto y esponjoso" 
+                    style="max-width:100%; border-radius:8px;">
+                    <p style="margin-top:8px; color:#94a3b8; font-size:13px;">
+                    🖼️ <strong>IMAGEN:</strong> Los ribosomas (fig. 6 del PDF) - <em>Fuente: Libro-Biologia 2024 psa-25-44</em></p>
+                </div>
+                <!-- IMAGEN: Síntesis proteica -->
+                <div class="imagen-placeholder">
+                    <img src="imagenes/bio6.png"
+                    alt="Estructura interna del hueso: tejido compacto y esponjoso" 
+                    style="max-width:100%; border-radius:8px;">
+                    <p style="margin-top:8px; color:#94a3b8; font-size:13px;">
+                    🖼️ <strong>IMAGEN:</strong> Síntesis proteica (fig. 7 del PDF) - <em>Fuente: Libro-Biologia 2024 psa-25-44</em></p>
+                </div>
+
+                <!-- ========================================================== -->
+                <!-- FLASHCARD (3)                                               -->
+                <!-- ========================================================== -->
+                <div class="flashcard">
+                    <h4>📇 Flashcard · Repaso Rápido</h4>
+                    <p style="font-size:13px; color:#94a3b8; margin-bottom:10px;">💡 Toca la tarjeta para ver la respuesta. Luego indica si lo sabías o no.</p>
+                    <div class="flashcard-inner" onclick="this.querySelector('.flashcard-respuesta').style.display='block'">
+                        <p><strong>"Ribosoma"</strong></p>
+                        <p class="flashcard-respuesta" style="display:none;">Complejo de ARNr y proteínas (subunidades 60S y 40S) que traduce el ARNm en proteínas mediante el ciclo de iniciación-elongación-terminación, utilizando ARNt y enlaces peptídicos.</p>
+                    </div>
+                    <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:10px;">
+                        <button onclick="flashcardAcertada()">✅ Lo sabía</button>
+                        <button onclick="flashcardFallada()">❌ Lo olvidé</button>
+                    </div>
+                    <p style="font-size:13px; color:#64748b; margin-top:8px;">
+                        📊 Progreso: <span id="flashcardProgreso3">0</span> de <span id="flashcardTotal3">12</span> flashcards
+                    </p>
+                </div>
+
+                <!-- Active Recall -->
+                <div class="active-recall">
+                    <h4>❓ Active Recall</h4>
+                    <p style="color:#cbd5e1;"><strong>¿Qué ocurre durante la elongación de la síntesis proteica?</strong></p>
+                    <details style="margin-top:10px; cursor:pointer; color:#94a3b8;">
+                        <summary style="font-weight:bold; color:#38bdf8;">👆 Ver respuesta</summary>
+                        <p style="color:#22c55e; margin-top:8px; padding:12px; background:#1e293b; border-radius:8px;">
+                            El ARNt con el aminoácido entra al centro A; si hay complementariedad, se forma enlace peptídico con el aminoácido del centro P; el ribosoma se transloca, el ARNt se mueve al centro P, y el centro A queda libre para el siguiente ARNt. Se repite hasta el codón de parada.
+                        </p>
+                    </details>
+                </div>
+            </section>
+
+            <!-- ========================================================== -->
+            <!-- 5.2 LISOSOMAS (ampliado)                                   -->
+            <!-- ========================================================== -->
+            <section id="lisosomas">
+                <h3>5.2 Lisosomas</h3>
+
+                <p>Los lisosomas, descritos por <strong>Christian de Duve</strong> en 1949 (Premio Nobel 1974), son pequeños sacos delimitados por una membrana simple que contienen enzimas hidrolíticas (ácidas, pH óptimo ~4.8) capaces de degradar todo tipo de moléculas biológicas: proteínas, ácidos nucleicos, lípidos, carbohidratos, etc. Son abundantes en células fagocíticas (macrófagos, neutrófilos) y en células con alta tasa de recambio.</p>
+
+                <h4>Tamaño y estructura</h4>
+                <ul>
+                    <li>Diámetro variable: <strong>0,05 - 0,8 µm</strong> (promedio 0,2-0,5 µm).</li>
+                    <li>Membrana lisosómica: contiene una bomba de protones (H⁺-ATPasa) que mantiene el pH ácido, y proteínas transportadoras para los productos de la digestión (aminoácidos, azúcares, nucleótidos).</li>
+                    <li>Si la membrana se rompe, las enzimas lisosómicas destruyen la célula (autólisis).</li>
+                </ul>
+
+                <h4>Enzimas lisosómicas</h4>
+                <p>Son hidrolasas ácidas (más de 50 tipos diferentes): proteasas (catepsinas), lipasas, nucleasas, fosfatasas, glucosidasas, etc. Se sintetizan en el RER como precursores inactivos y se procesan en el aparato de Golgi, donde se añade manosa-6-fosfato (M6P) como señal de direccionamiento a los lisosomas.</p>
+
+                <h4>Vías de digestión lisosómica</h4>
+                <ul>
+                    <li><strong>Endosomas (endocitosis):</strong> la membrana celular se invagina y engloba moléculas nutritivas (polímeros) o líquido del medio. Los endosomas tempranos se acidifican y maduran a endosomas tardíos, que se fusionan con lisosomas para formar endolisosomas donde ocurre la digestión.</li>
+                    <li><strong>Fagosomas (fagocitosis):</strong> engloban partículas grandes (bacterias, restos celulares, células apoptóticas). El fagosoma se fusiona con lisosomas para formar un fagolisosoma.</li>
+                    <li><strong>Autofagosomas (autofagia):</strong> el retículo endoplasmático o vesículas especializadas envuelven organelos dañados o excedentes (mitocondrias, peroxisomas, etc.) y luego se fusionan con lisosomas para su degradación y reciclaje de componentes.</li>
+                </ul>
+
+                <div class="dato-curioso">
+                    <p>⚠️ <strong>Dato clínico:</strong> La <strong>enfermedad de Tay-Sachs</strong> es causada por la deficiencia de la enzima hexosaminidasa A, que degrada el gangliósido GM2. Su acumulación en el cerebro produce neurodegeneración progresiva, retraso mental y muerte hacia los 4-5 años. Existen muchas otras enfermedades lisosomales (mucopolisacaridosis, enfermedad de Gaucher, Niemann-Pick, etc.) debido a déficits enzimáticos específicos.</p>
+                </div>
+
+                <!-- IMAGEN: Lisosomas -->
+                <div class="imagen-placeholder">
+                    <img src="imagenes/bio7.png"
+                    alt="Estructura interna del hueso: tejido compacto y esponjoso" 
+                    style="max-width:100%; border-radius:8px;">
+                    <p style="margin-top:8px; color:#94a3b8; font-size:13px;">
+                    🖼️ <strong>IMAGEN:</strong> Los lisosomas (fig. 8 del PDF) - <em>Fuente: Libro-Biologia 2024 psa-25-44</em></p>
+                </div>
+                <div class="imagen-placeholder">
+                    <img src="imagenes/bio8.png"
+                    alt="Estructura interna del hueso: tejido compacto y esponjoso" 
+                    style="max-width:100%; border-radius:8px;">
+                    <p style="margin-top:8px; color:#94a3b8; font-size:13px;">
+                    🖼️ <strong>IMAGEN:</strong> Lisosoma (figura 3-11a de Principles of Anatomy and Physiology, 11/e) - <em>Fuente: John Wiley & Sons</em></p>
+                </div>
+
+                <!-- ========================================================== -->
+                <!-- FLASHCARD (4)                                               -->
+                <!-- ========================================================== -->
+                <div class="flashcard">
+                    <h4>📇 Flashcard · Repaso Rápido</h4>
+                    <p style="font-size:13px; color:#94a3b8; margin-bottom:10px;">💡 Toca la tarjeta para ver la respuesta. Luego indica si lo sabías o no.</p>
+                    <div class="flashcard-inner" onclick="this.querySelector('.flashcard-respuesta').style.display='block'">
+                        <p><strong>"Lisosomas"</strong></p>
+                        <p class="flashcard-respuesta" style="display:none;">Orgánulos digestivos con enzimas hidrolíticas ácidas, que degradan materiales mediante endocitosis, fagocitosis y autofagia. Deficiencias causan enfermedades de almacenamiento lisosomal.</p>
+                    </div>
+                    <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:10px;">
+                        <button onclick="flashcardAcertada()">✅ Lo sabía</button>
+                        <button onclick="flashcardFallada()">❌ Lo olvidé</button>
+                    </div>
+                    <p style="font-size:13px; color:#64748b; margin-top:8px;">
+                        📊 Progreso: <span id="flashcardProgreso4">0</span> de <span id="flashcardTotal4">12</span> flashcards
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================================== -->
+            <!-- 5.3 VACUOLAS (ampliado)                                    -->
+            <!-- ========================================================== -->
+            <section id="vacuolas">
+                <h3>5.3 Vacuolas</h3>
+
+                <p>Las vacuolas son cavidades rodeadas por una membrana llamada <strong>tonoplasto</strong>, presentes en el citoplasma de células eucariotas, especialmente en vegetales. En la célula vegetal suele haber una <strong>vacuola central</strong> de gran tamaño (puede ocupar hasta el 90% del volumen celular), mientras que en células animales son más pequeñas y numerosas (vacuolas endocíticas, exocíticas, de almacenamiento).</p>
+
+                <h4>Vacuola vegetal</h4>
+                <ul>
+                    <li><strong>Contenido:</strong> solución de sales minerales, azúcares (sacarosa), aminoácidos, ácidos orgánicos, pigmentos hidrosolubles (antocianinas), y enzimas.</li>
+                    <li><strong>Funciones:</strong>
+                        <ul>
+                            <li><strong>Almacén temporal</strong> de nutrientes (azúcares, aminoácidos).</li>
+                            <li><strong>Coloración de pétalos y frutos</strong> gracias a antocianinas.</li>
+                            <li><strong>Turgencia</strong>: la presión osmótica generada por la vacuola mantiene la rigidez de la planta (importante para el soporte de los tejidos).</li>
+                            <li><strong>Función lisosómica</strong>: contiene enzimas hidrolíticas que pueden degradar moléculas, especialmente durante la senescencia.</li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <h4>Vacuola animal</h4>
+                <ul>
+                    <li><strong>Almacenamiento de proteínas</strong> (ej. en células secretoras) para uso posterior o exportación por exocitosis.</li>
+                    <li><strong>Endocitosis y exocitosis</strong>: las vacuolas (o vesículas) transportan materiales desde y hacia la membrana plasmática.</li>
+                    <li>En células fagocíticas, las vacuolas fagocíticas (fagosomas) se fusionan con lisosomas.</li>
+                </ul>
+                <div class="dato-curioso">
+                    <p>🌱 <strong>Dato:</strong> En las plantas, la vacuola central también participa en la degradación de proteínas y en la defensa contra herbívoros (almacenando compuestos tóxicos).</p>
+                </div>
+            </section>
+
+            <!-- ========================================================== -->
+            <!-- 5.4 CENTRIOLOS (ampliado)                                  -->
+            <!-- ========================================================== -->
+            <section id="centriolos">
+                <h3>5.4 Centriolos</h3>
+
+                <p>Los centríolos son estructuras cilíndricas, de <strong>~0.2 µm de diámetro y ~0.5 µm de longitud</strong>, que forman parte del citoesqueleto y se encuentran en pares (diplosoma) en las células animales, y también en algunos protistas y hongos. Están rodeados por el material pericentriolar que en conjunto constituye el <strong>centrosoma</strong> (centro organizador de microtúbulos, COMT).</p>
+
+                <h4>Estructura del centriolo</h4>
+                <ul>
+                    <li>Formado por <strong>9 tripletes de microtúbulos</strong> dispuestos en círculo, llamados <strong>estructura 9+0</strong> (sin microtúbulos centrales).</li>
+                    <li>Cada triplete está compuesto por los microtúbulos A, B y C. El microtúbulo A es completo (13 protofilamentos), el B comparte 3 protofilamentos con el A, y el C comparte 3 con el B.</li>
+                    <li>Los tripletes se unen entre sí mediante la proteína <strong>nexina</strong> (conecta el A de un triplete con el C del siguiente).</li>
+                    <li>En el centro, hay fibrillas radiales que le dan una apariencia de "rueda de carro".</li>
+                    <li>Los dos centríolos de un diplosoma están dispuestos perpendicularmente entre sí.</li>
+                </ul>
+
+                <h4>Funciones</h4>
+                <ul>
+                    <li><strong>Organización del huso mitótico y meiótico:</strong> durante la división celular, el centrosoma se duplica y cada uno migra a polos opuestos, organizando los microtúbulos que se unen a los cromosomas (cinetocoros).</li>
+                    <li><strong>Determinación de la posición del núcleo y de la polaridad celular</strong> en células animales.</li>
+                    <li><strong>Origen de los cilios y flagelos</strong>: los centríolos (en forma de corpúsculo basal) sirven como base para la formación del axonema.</li>
+                </ul>
+                <p>En células que no se dividen, los centríolos pueden estar ausentes o presentes en forma de estructuras primarias (ej. en células de mamíferos, a menudo el centrosoma contiene dos centríolos inactivos).</p>
+
+                <!-- IMAGEN: Centriolos -->
+                <div class="imagen-placeholder">
+                    <img src="imagenes/bio9.png"
+                    alt="Estructura interna del hueso: tejido compacto y esponjoso" 
+                    style="max-width:100%; border-radius:8px;">
+                    <p style="margin-top:8px; color:#94a3b8; font-size:13px;">
+                    🖼️ <strong>IMAGEN:</strong> Los centriolos (fig. 9 del PDF) - <em>Fuente: Libro-Biologia 2024 psa-25-44</em></p>
+                </div>
+
+                <!-- ========================================================== -->
+                <!-- FLASHCARD (5)                                               -->
+                <!-- ========================================================== -->
+                <div class="flashcard">
+                    <h4>📇 Flashcard · Repaso Rápido</h4>
+                    <p style="font-size:13px; color:#94a3b8; margin-bottom:10px;">💡 Toca la tarjeta para ver la respuesta. Luego indica si lo sabías o no.</p>
+                    <div class="flashcard-inner" onclick="this.querySelector('.flashcard-respuesta').style.display='block'">
+                        <p><strong>"Centriolo"</strong></p>
+                        <p class="flashcard-respuesta" style="display:none;">Estructura cilíndrica de 9 tripletes de microtúbulos (9+0), organiza el huso mitótico y forma el corpúsculo basal de cilios y flagelos. Presente solo en células animales.</p>
+                    </div>
+                    <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:10px;">
+                        <button onclick="flashcardAcertada()">✅ Lo sabía</button>
+                        <button onclick="flashcardFallada()">❌ Lo olvidé</button>
+                    </div>
+                    <p style="font-size:13px; color:#64748b; margin-top:8px;">
+                        📊 Progreso: <span id="flashcardProgreso5">0</span> de <span id="flashcardTotal5">12</span> flashcards
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================================== -->
+            <!-- 5.5 CILIOS Y FLAGELOS (ampliado)                           -->
+            <!-- ========================================================== -->
+            <section id="cilios-flagelos">
+                <h3>5.5 Cilios y Flagelos</h3>
+
+                <p>Son apéndices celulares de naturaleza microtubular, cubiertos por la membrana plasmática, que participan en el movimiento o en la generación de corrientes de fluido. Su estructura central, el <strong>axonema</strong>, contiene más de 600 tipos de proteínas diferentes.</p>
+
+                <h4>Diferencias morfológicas y funcionales</h4>
+                <div class="tabla-compleja">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Característica</th>
+                                <th>Cilios</th>
+                                <th>Flagelos</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Tamaño</strong></td>
+                                <td>~10-15 µm de longitud</td>
+                                <td>Más largos (hasta 200 µm)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Número por célula</strong></td>
+                                <td>Muchos (cientos o miles), excepto primarios (1 por célula)</td>
+                                <td>Uno o dos (ej. espermatozoides, protistas)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Patrón de movimiento</strong></td>
+                                <td>Batido como un remo (golpe de fuerza y recuperación) o inmóviles (sensoriales)</td>
+                                <td>Ondulación en forma de látigo</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Función principal</strong></td>
+                                <td>Mover líquidos (moco en tráquea, óvulos en trompas) o sensorial (fotorreceptores, quimiorreceptores)</td>
+                                <td>Propulsión de células móviles (espermatozoides, Euglena)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h4>Estructura del axonema</h4>
+                <p>La mayoría de los cilios móviles tienen estructura <strong>9+2</strong>: 9 dobletes de microtúbulos periféricos y 2 microtúbulos centrales. Los dobletes están unidos por nexina y tienen brazos de dineína que generan el movimiento (consumen ATP). Los cilios primarios y nodales tienen estructura 9+0 (sin microtúbulos centrales).</p>
+
+                <h4>Tipos de cilios</h4>
+                <ul>
+                    <li><strong>Cilios móviles (9+2):</strong> generan corrientes de fluido (ej. epitelio respiratorio, ependimocitos).</li>
+                    <li><strong>Cilios nodales (9+0):</strong> presentes en el nudo del embrión, generan flujo de líquido que establece la lateralidad (asimetría izquierda-derecha).</li>
+                    <li><strong>Cilios sensoriales primarios (9+0):</strong> actúan como antenas sensoriales (ej. en células renales, fotorreceptores, etc.).</li>
+                </ul>
+                <p>Los flagelos son estructuralmente iguales a los cilios 9+2, pero más largos y con un movimiento ondulatorio.</p>
+
+                <div class="dato-curioso">
+                    <p>💡 <strong>Dato:</strong> El movimiento ciliar sincronizado genera ondas propulsoras eficaces al sumarse las fuerzas individuales. En el epitelio traqueal, los cilios baten a ~10-20 Hz y mueven el moco hacia la faringe a una velocidad de ~1 cm/min.</p>
+                </div>
+            </section>
+
+            <!-- ========================================================== -->
+            <!-- 5.6 RETÍCULO ENDOPLASMÁTICO (ampliado)                     -->
+            <!-- ========================================================== -->
+            <section id="retículo">
+                <h3>5.6 Retículo Endoplasmático (RE)</h3>
+
+                <p>Descubierto por <strong>Keil Porter</strong> en 1945, el RE es un sistema de membranas interconectadas que forma un extenso laberinto de canales, cisternas y vesículas en el citoplasma. Su membrana es continua con la envoltura nuclear. El RE ocupa entre el 10-30% del volumen celular en células activas.</p>
+
+                <h4>Funciones generales del RE</h4>
+                <ul>
+                    <li><strong>Síntesis y transporte de proteínas</strong> (RER) y de lípidos (REL).</li>
+                    <li><strong>Almacenamiento y liberación de Ca²⁺</strong> (REL, especialmente en músculo donde se denomina retículo sarcoplásmico).</li>
+                    <li><strong>Glicosilación</strong> de proteínas (RER) y de lípidos.</li>
+                    <li><strong>Detoxificación</strong> de fármacos y compuestos tóxicos (REL, gracias a enzimas como el citocromo P450).</li>
+                    <li><strong>Procesamiento de proteínas mal plegadas</strong> (respuesta a proteínas mal plegadas, UPR).</li>
+                </ul>
+
+                <h4>5.6.1 Retículo endoplasmático rugoso (RER)</h4>
+                <p>Se caracteriza por tener ribosomas adheridos a la cara citosólica de sus membranas. Es el sitio de síntesis de proteínas que serán secretadas, de proteínas de membrana o de proteínas destinadas a otros organelos (lisosomas, Golgi, etc.).</p>
+                <ul>
+                    <li><strong>Procesamiento co-traduccional:</strong> a medida que la cadena polipeptídica crece en el ribosoma, penetra en el lumen del RER a través de un canal (translocón). Allí se añaden oligosacáridos (glicosilación) y se produce el plegamiento con ayuda de chaperonas (BiP, calnexina, calreticulina).</li>
+                    <li>Las proteínas mal plegadas son retenidas y, si no se reparan, son degradadas por el sistema de ubiquitina-proteasoma (vía ERAD).</li>
+                    <li>El RER es especialmente abundante en células con alta tasa de secreción (plasmáticas, células acinosas del páncreas, hepatocitos).</li>
+                </ul>
+
+                <h4>5.6.2 Retículo endoplasmático liso (REL)</h4>
+                <p>Carece de ribosomas. Su función principal es la <strong>síntesis de lípidos</strong> (fosfolípidos, colesterol, ceramidas) y la regulación del calcio.</p>
+                <ul>
+                    <li><strong>Abundante en:</strong>
+                        <ul>
+                            <li>Células hepáticas (síntesis de lipoproteínas, detoxificación).</li>
+                            <li>Células de glándulas sebáceas (producción de sebo).</li>
+                            <li>Células musculares (retículo sarcoplásmico, que almacena y libera Ca²⁺ para la contracción).</li>
+                            <li>Células adrenales y gonadales (síntesis de hormonas esteroideas).</li>
+                        </ul>
+                    </li>
+                </ul>
+                <p>En el REL también ocurren reacciones de conjugación (glucuronidación) para detoxificar sustancias lipófilas.</p>
+
+                <!-- IMAGEN: RER y REL -->
+                <div class="imagen-placeholder">
+                    <img src="imagenes/bio10.png"
+                    alt="Estructura interna del hueso: tejido compacto y esponjoso" 
+                    style="max-width:100%; border-radius:8px;">
+                    <p style="margin-top:8px; color:#94a3b8; font-size:13px;">
+                    🖼️ <strong>IMAGEN:</strong> Retículo endoplasmático liso y rugoso (fig. 12 del PDF) - <em>Fuente: Libro-Biologia 2024 psa-25-44</em></p>
+                </div>
+
+                <!-- ========================================================== -->
+                <!-- FLASHCARD (6)                                               -->
+                <!-- ========================================================== -->
+                <div class="flashcard">
+                    <h4>📇 Flashcard · Repaso Rápido</h4>
+                    <p style="font-size:13px; color:#94a3b8; margin-bottom:10px;">💡 Toca la tarjeta para ver la respuesta. Luego indica si lo sabías o no.</p>
+                    <div class="flashcard-inner" onclick="this.querySelector('.flashcard-respuesta').style.display='block'">
+                        <p><strong>"Diferencias RER vs REL"</strong></p>
+                        <p class="flashcard-respuesta" style="display:none;">RER tiene ribosomas, sintetiza proteínas secretoras y de membrana, y realiza glicosilación. REL no tiene ribosomas, sintetiza lípidos, detoxifica y regula Ca²⁺.</p>
+                    </div>
+                    <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:10px;">
+                        <button onclick="flashcardAcertada()">✅ Lo sabía</button>
+                        <button onclick="flashcardFallada()">❌ Lo olvidé</button>
+                    </div>
+                    <p style="font-size:13px; color:#64748b; margin-top:8px;">
+                        📊 Progreso: <span id="flashcardProgreso6">0</span> de <span id="flashcardTotal6">12</span> flashcards
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================================== -->
+            <!-- 5.7 APARATO DE GOLGI (ampliado)                            -->
+            <!-- ========================================================== -->
+            <section id="golgi">
+                <h3>5.7 Aparato de Golgi</h3>
+
+                <p>Descubierto por <strong>Camillo Golgi</strong> en 1898 (Premio Nobel 1906), es un organelo compuesto por una serie de sacos aplanados (cisternas) apilados, llamados <strong>dictiosomas</strong>. Cada dictiosoma contiene de 3 a 20 cisternas (típicamente 6-8 en células animales). El aparato de Golgi está polarizado:</p>
+                <ul>
+                    <li><strong>Cara cis (de entrada):</strong> orientada hacia el RE, recibe vesículas de transporte (vesículas de transición) que contienen proteínas recién sintetizadas.</li>
+                    <li><strong>Cara trans (de salida):</strong> orientada hacia la membrana plasmática, de donde brotan vesículas secretoras (exocitosis) y vesículas que forman lisosomas.</li>
+                </ul>
+
+                <h4>Funciones principales</h4>
+                <ul>
+                    <li><strong>Modificación postraduccional de proteínas:</strong>
+                        <ul>
+                            <li><strong>Glicosilación:</strong> adición de cadenas de carbohidratos (oligosacáridos) a proteínas (glicoproteínas) y lípidos (glicolípidos).</li>
+                            <li><strong>Fosforilación:</strong> adición de grupos fosfato (ej. manosa-6-fosfato en proteínas lisosomales).</li>
+                            <li><strong>Sulfatación:</strong> adición de grupos sulfato (importante en proteoglicanos).</li>
+                            <li><strong>Proteólisis limitada:</strong> corte de precursores inactivos para activarlos (ej. proinsulina → insulina).</li>
+                        </ul>
+                    </li>
+                    <li><strong>Clasificación y empaquetamiento:</strong> las proteínas modificadas son empaquetadas en vesículas y enviadas a su destino final (lisosomas, membrana plasmática, exterior celular).</li>
+                    <li><strong>Formación de lisosomas primarios:</strong> vesículas que contienen enzimas hidrolíticas con M6P.</li>
+                    <li><strong>Síntesis de carbohidratos complejos</strong> (glicosaminoglicanos, proteoglicanos) para la matriz extracelular.</li>
+                </ul>
+
+                <p>El tránsito de proteínas a través del Golgi sigue un modelo de maduración cisternal: las cisternas se van transformando de cis a medial a trans, transportando las proteínas y modificándolas secuencialmente.</p>
+
+                <!-- IMAGEN: Aparato de Golgi -->
+                <div class="imagen-placeholder">
+                    <img src="imagenes/bio11.png"
+                    alt="Estructura interna del hueso: tejido compacto y esponjoso" 
+                    style="max-width:100%; border-radius:8px;">
+                    <p style="margin-top:8px; color:#94a3b8; font-size:13px;">
+                    🖼️ <strong>IMAGEN:</strong> Aparato de Golgi (fig. 13 del PDF) - <em>Fuente: Libro-Biologia 2024 psa-25-44</em></p>
+                </div>
+
+                <!-- ========================================================== -->
+                <!-- FLASHCARD (7)                                               -->
+                <!-- ========================================================== -->
+                <div class="flashcard">
+                    <h4>📇 Flashcard · Repaso Rápido</h4>
+                    <p style="font-size:13px; color:#94a3b8; margin-bottom:10px;">💡 Toca la tarjeta para ver la respuesta. Luego indica si lo sabías o no.</p>
+                    <div class="flashcard-inner" onclick="this.querySelector('.flashcard-respuesta').style.display='block'">
+                        <p><strong>"Aparato de Golgi"</strong></p>
+                        <p class="flashcard-respuesta" style="display:none;">Organelo que modifica (glicosilación, fosforilación, sulfatación), clasifica y empaqueta proteínas y lípidos procedentes del RE. Forma lisosomas y vesículas secretoras.</p>
+                    </div>
+                    <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:10px;">
+                        <button onclick="flashcardAcertada()">✅ Lo sabía</button>
+                        <button onclick="flashcardFallada()">❌ Lo olvidé</button>
+                    </div>
+                    <p style="font-size:13px; color:#64748b; margin-top:8px;">
+                        📊 Progreso: <span id="flashcardProgreso7">0</span> de <span id="flashcardTotal7">12</span> flashcards
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================================== -->
+            <!-- 5.8 MITOCONDRIAS (ampliado)                                -->
+            <!-- ========================================================== -->
+            <section id="mitocondrias">
+                <h3>5.8 Mitocondrias</h3>
+
+                <p>Las mitocondrias (gr. <em>mitos</em> = hilo, <em>chondros</em> = grano) fueron descritas por <strong>Altmann</strong> en 1864. Son organelos presentes en casi todas las células eucariotas (excepto eritrocitos maduros de mamíferos y algunas células altamente especializadas). Su tamaño varía: longitud de <strong>1 a 10 µm</strong> (promedio 5 µm) y anchura de <strong>0.2 a 1 µm</strong>. El número por célula varía enormemente: desde unas pocas (en espermatozoides) hasta miles (en células musculares y hepáticas).</p>
+
+                <h4>Estructura de la mitocondria</h4>
+                <ul>
+                    <li><strong>Membrana externa:</strong> contiene porinas (canales) que la hacen permeable a moléculas pequeñas (< 10 kDa) y iones. Es similar a otras membranas celulares en su composición lipídica.</li>
+                    <li><strong>Espacio intermembranoso:</strong> contiene pequeñas moléculas, iones y enzimas como la creatina quinasa. Tiene un pH similar al citosol.</li>
+                    <li><strong>Membrana interna:</strong> es altamente impermeable, con pliegues hacia el interior llamados <strong>crestas (cristas)</strong>, que aumentan la superficie de la membrana (hasta 5-10 veces la superficie externa). Es rica en proteínas (aproximadamente el 80% de su masa), contiene <strong>cardiolipina</strong> (un fosfolípido característico) y carece de colesterol.</li>
+                    <li><strong>Matriz:</strong> material semifluido que contiene:
+                        <ul>
+                            <li><strong>ADN mitocondrial (mtDNA):</strong> circular, de doble cadena, que codifica 13 proteínas (componentes de la cadena respiratoria), ARNt y ARNr.</li>
+                            <li><strong>Ribosomas (mitorribosomas):</strong> de tipo 70S, más parecidos a los bacterianos.</li>
+                            <li>ARNt, enzimas del ciclo de Krebs, iones (Ca²⁺, Mg²⁺, fosfato), coenzimas (CoA, NAD⁺, FAD), ATP, ADP.</li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <h4>Funciones principales</h4>
+                <ol>
+                    <li><strong>Oxidación del piruvato y ácidos grasos:</strong> el piruvato (procedente de la glucólisis) entra en la matriz y se convierte en acetil-CoA, que entra en el ciclo de Krebs, generando NADH y FADH₂.</li>
+                    <li><strong>Cadena respiratoria (transporte de electrones):</strong> los electrones del NADH y FADH₂ se transfieren a través de los complejos I, III, IV de la membrana interna hasta el O₂, generando un gradiente de protones (fuerza protón-motriz) que impulsa la ATP-sintasa (complejo V).</li>
+                    <li><strong>Síntesis de ATP (fosforilación oxidativa):</strong> la ATP-sintasa (F₁F₀) utiliza el flujo de protones a favor de gradiente para generar ATP a partir de ADP y Pi.</li>
+                    <li><strong>Regulación de la apoptosis:</strong> liberación de citocromo c al citosol desencadena la vía apoptótica.</li>
+                    <li><strong>Homeostasis del calcio:</strong> captación y liberación de Ca²⁺ para regular la señalización intracelular.</li>
+                    <li><strong>Síntesis de algunos aminoácidos y de grupos hemo.</strong></li>
+                </ol>
+                <p>El mtDNA se hereda exclusivamente por vía materna (herencia citoplasmática).</p>
+
+                <!-- IMAGEN: Mitocondria -->
+                <div class="imagen-placeholder">
+                    <img src="imagenes/bio12.png"
+                    alt="Estructura interna del hueso: tejido compacto y esponjoso" 
+                    style="max-width:100%; border-radius:8px;">
+                    <p style="margin-top:8px; color:#94a3b8; font-size:13px;">
+                    🖼️ <strong>IMAGEN:</strong> La mitocondria (fig. 14 del PDF) - <em>Fuente: Libro-Biologia 2024 psa-25-44</em></p>
+                </div>
+                <div class="imagen-placeholder">
+                    <img src="imagenes/bio13.png"
+                    alt="Estructura interna del hueso: tejido compacto y esponjoso" 
+                    style="max-width:100%; border-radius:8px;">
+                    <p style="margin-top:8px; color:#94a3b8; font-size:13px;">
+                    🖼️ <strong>IMAGEN:</strong> Mitocondria por microscopía electrónica (fig. 15 del PDF) - <em>Fuente: Libro-Biologia 2024 psa-25-44</em></p>
+                </div>
+
+                <!-- ========================================================== -->
+                <!-- FLASHCARD (8)                                               -->
+                <!-- ========================================================== -->
+                <div class="flashcard">
+                    <h4>📇 Flashcard · Repaso Rápido</h4>
+                    <p style="font-size:13px; color:#94a3b8; margin-bottom:10px;">💡 Toca la tarjeta para ver la respuesta. Luego indica si lo sabías o no.</p>
+                    <div class="flashcard-inner" onclick="this.querySelector('.flashcard-respuesta').style.display='block'">
+                        <p><strong>"Mitocondria"</strong></p>
+                        <p class="flashcard-respuesta" style="display:none;">Organelo de doble membrana, con ADN propio, que produce ATP mediante fosforilación oxidativa (cadena respiratoria). Participa en apoptosis y homeostasis del calcio.</p>
+                    </div>
+                    <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:10px;">
+                        <button onclick="flashcardAcertada()">✅ Lo sabía</button>
+                        <button onclick="flashcardFallada()">❌ Lo olvidé</button>
+                    </div>
+                    <p style="font-size:13px; color:#64748b; margin-top:8px;">
+                        📊 Progreso: <span id="flashcardProgreso8">0</span> de <span id="flashcardTotal8">12</span> flashcards
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================================== -->
+            <!-- 5.9 PEROXISOMAS (ampliado)                                 -->
+            <!-- ========================================================== -->
+            <section id="peroxisomas">
+                <h3>5.9 Peroxisomas</h3>
+
+                <p>Los peroxisomas (o microcuerpos) son orgánulos esféricos de <strong>0.5 a 1.5 µm</strong> de diámetro, rodeados por una membrana simple. Se forman por gemación a partir del retículo endoplasmático liso (o por división de peroxisomas preexistentes).</p>
+
+                <h4>Enzimas y funciones</h4>
+                <ul>
+                    <li><strong>Catalasa:</strong> es la enzima característica (constituye hasta el 40% de las proteínas del peroxisoma). Cataliza la degradación del peróxido de hidrógeno (H₂O₂) en agua y oxígeno: 2 H₂O₂ → 2 H₂O + O₂. También utiliza H₂O₂ para oxidar sustratos (reacción peroxidativa): H₂O₂ + R'H₂ → 2 H₂O + R'.</li>
+                    <li><strong>Oxidación de ácidos grasos:</strong> en el peroxisoma se produce la β-oxidación de ácidos grasos de cadena muy larga (>22 carbonos), que no pueden ser oxidados por las mitocondrias.</li>
+                    <li><strong>Degradación de purinas y aminoácidos.</strong></li>
+                    <li><strong>Fotorrespiración en plantas:</strong> en los cloroplastos y peroxisomas se recicla el fósforo y se metaboliza el glicolato.</li>
+                    <li><strong>Síntesis de plasmalógenos</strong> (fosfolípidos específicos de membranas, especialmente en el sistema nervioso).</li>
+                </ul>
+                <p>Los peroxisomas no generan ATP; las reacciones oxidativas liberan energía en forma de calor.</p>
+
+                <div class="dato-curioso">
+                    <p>🧪 <strong>Dato:</strong> Enfermedades peroxisomales como el síndrome de Zellweger (deficiencia en la importación de proteínas peroxisomales) causan graves alteraciones neurológicas y hepáticas debido a la acumulación de ácidos grasos de cadena muy larga.</p>
+                </div>
+            </section>
+
+        </section> <!-- fin de Organelos -->
+
+        <!-- ========================================================== -->
+        <!-- 6. TEORÍA ENDOSIMBIÓTICA (nuevo)                           -->
+        <!-- ========================================================== -->
+        <section id="endosimbiosis">
+            <h2>6. Teoría Endosimbiótica</h2>
+
+            <div class="definicion-destacada">
+                <p>La teoría endosimbiótica, propuesta por <strong>Lynn Margulis</strong> en la década de 1960, explica el origen de las mitocondrias y los cloroplastos a partir de procariotas que fueron englobados por una célula ancestral (eucariota primitiva) y establecieron una relación simbiótica estable.</p>
+            </div>
+
+            <h3>Evidencias que apoyan la teoría</h3>
+            <ul>
+                <li><strong>ADN propio:</strong> mitocondrias y cloroplastos poseen su propio ADN circular (similar al de bacterias) y se replican por fisión binaria.</li>
+                <li><strong>Ribosomas 70S:</strong> los ribosomas mitocondriales y cloroplásticos son del tipo 70S (como los bacterianos), no 80S (eucarióticos).</li>
+                <li><strong>Membranas dobles:</strong> la membrana externa sería de la célula hospedadora, y la interna del procariota endosimbionte.</li>
+                <li><strong>Similitudes bioquímicas:</strong> las mitocondrias realizan la fosforilación oxidativa, un proceso típico de bacterias aeróbicas; los cloroplastos realizan la fotosíntesis, típica de cianobacterias.</li>
+                <li><strong>Análisis filogenético:</strong> el ADN mitocondrial está más relacionado con el de las α-proteobacterias (Rickettsia), y el cloroplástico con las cianobacterias.</li>
+            </ul>
+
+            <p>Esta teoría es fundamental para entender la evolución celular y la compartimentación metabólica. También explica por qué las mitocondrias y cloroplastos tienen su propio sistema de transcripción-traducción.</p>
+
+            <div class="dato-curioso">
+                <p>🌍 <strong>Dato:</strong> Se estima que la endosimbiosis ocurrió hace aproximadamente 1.500-2.000 millones de años, dando lugar a la primera célula eucariota (con mitocondrias).</p>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- 7. AUTOEVALUACIÓN (ampliada)                               -->
+        <!-- ========================================================== -->
+        <section id="autoevaluacion">
+            <h2>7. Preguntas de Autoevaluación</h2>
+
+            <div class="autoevaluacion">
+                <h3>📝 Preguntas del PDF</h3>
+                <ol style="list-style-type: decimal; padding-left: 20px;">
+                    <li><strong>¿Cómo se encuentra organizado el centriolo?</strong></li>
+                    <li><strong>¿Dónde se encuentra el ADN mitocondrial?</strong></li>
+                    <li><strong>¿Qué son los fagosomas?</strong></li>
+                    <li><strong>¿Qué son los endosomas?</strong></li>
+                </ol>
+                <h3 style="margin-top:20px;">📝 Preguntas adicionales (reflexión)</h3>
+                <ol start="5" style="list-style-type: decimal; padding-left: 20px;">
+                    <li><strong>¿Cuál es la diferencia fundamental entre el RER y el REL en cuanto a función y estructura?</strong></li>
+                    <li><strong>Explica el ciclo de elongación de la síntesis proteica en los ribosomas.</strong></li>
+                    <li><strong>¿Qué es la teoría endosimbiótica y qué evidencias la apoyan?</strong></li>
+                    <li><strong>Describe el papel de los poros nucleares en el transporte de macromoléculas.</strong></li>
+                    <li><strong>¿Qué tipos de cilios existen y cuáles son sus funciones?</strong></li>
+                    <li><strong>¿Cuál es la función de los lisosomas en la autofagia?</strong></li>
+                </ol>
+                <details style="margin-top:15px; cursor:pointer; color:#94a3b8;">
+                    <summary style="font-weight:bold; color:#38bdf8;">👆 Ver respuestas sugeridas (PDF y adicionales)</summary>
+                    <div style="background:#0f172a; padding:15px; border-radius:10px; margin-top:10px; color:#e2e8f0; font-size:14px;">
+                        <p><strong>1.</strong> El centriolo está formado por 9 tripletes de microtúbulos dispuestos en círculo (estructura 9+0), unidos por nexina, con apariencia de "rueda de carro".</p>
+                        <p><strong>2.</strong> El ADN mitocondrial se encuentra en la <strong>matriz mitocondrial</strong>, en forma de molécula circular de doble cadena.</p>
+                        <p><strong>3.</strong> Los fagosomas son vesículas formadas por fagocitosis que contienen partículas grandes (bacterias, restos celulares), que se fusionan con lisosomas para su digestión.</p>
+                        <p><strong>4.</strong> Los endosomas son vesículas formadas por endocitosis que contienen líquido o moléculas nutritivas, que maduran y se fusionan con lisosomas para su digestión.</p>
+                        <p><strong>5.</strong> El RER tiene ribosomas y sintetiza proteínas secretoras y de membrana; el REL carece de ribosomas y sintetiza lípidos, detoxifica y regula Ca²⁺.</p>
+                        <p><strong>6.</strong> Durante la elongación, el ARNt con el aminoácido entra al centro A del ribosoma; si hay complementariedad, se forma enlace peptídico con el péptido en crecimiento en el centro P; el ribosoma se transloca, moviendo el ARNt al centro P y quedando libre el centro A. Se repite hasta el codón de parada.</p>
+                        <p><strong>7.</strong> La teoría endosimbiótica propone que mitocondrias y cloroplastos provienen de bacterias endosimbiontes. Evidencias: ADN circular, ribosomas 70S, membranas dobles, similitudes bioquímicas y filogenéticas.</p>
+                        <p><strong>8.</strong> Los poros nucleares son complejos de nucleoporinas que permiten el paso de moléculas pequeñas por difusión, y de macromoléculas mediante transporte activo con señales de localización (NLS/NES) y energía (GTP).</p>
+                        <p><strong>9.</strong> Cilios móviles (9+2, mueven fluidos), cilios primarios sensoriales (9+0, antenas), cilios nodales (9+0, establecen lateralidad embrionaria).</p>
+                        <p><strong>10.</strong> En la autofagia, el autofagosoma (formado por membranas del RE) engloba organelos dañados y se fusiona con lisosomas para degradarlos y reciclar sus componentes.</p>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- 8. MINI EXAMEN (10 preguntas)                              -->
+        <!-- ========================================================== -->
+        <section id="examen">
+            <h2>8. Mini Examen (10 preguntas)</h2>
+            <p>Responde y haz clic en <strong>"Ver respuestas"</strong>.</p>
+
+            <div class="examen">
+                <!-- Pregunta 1 -->
+                <div class="pregunta">
+                    <p><strong>1. ¿Qué constituye el citoplasma?</strong></p>
+                    <label><input type="radio" name="q1" value="0"> A) Solo el núcleo</label>
+                    <label><input type="radio" name="q1" value="1"> B) Todo el volumen celular excepto el núcleo</label>
+                    <label><input type="radio" name="q1" value="2"> C) Solo la membrana plasmática</label>
+                    <label><input type="radio" name="q1" value="3"> D) Solo los organelos</label>
+                    <div class="respuesta-correcta" style="display:none;">✅ Correcta: B</div>
+                </div>
+                <!-- Pregunta 2 -->
+                <div class="pregunta">
+                    <p><strong>2. ¿Cuál es la función principal del núcleo?</strong></p>
+                    <label><input type="radio" name="q2" value="0"> A) Síntesis de proteínas</label>
+                    <label><input type="radio" name="q2" value="1"> B) Control de la actividad celular y preservación del ADN</label>
+                    <label><input type="radio" name="q2" value="2"> C) Producción de energía</label>
+                    <label><input type="radio" name="q2" value="3"> D) Digestión celular</label>
+                    <div class="respuesta-correcta" style="display:none;">✅ Correcta: B</div>
+                </div>
+                <!-- Pregunta 3 -->
+                <div class="pregunta">
+                    <p><strong>3. ¿Qué estructura del núcleo sintetiza ribosomas?</strong></p>
+                    <label><input type="radio" name="q3" value="0"> A) Membrana nuclear</label>
+                    <label><input type="radio" name="q3" value="1"> B) Nucleolo</label>
+                    <label><input type="radio" name="q3" value="2"> C) Poros nucleares</label>
+                    <label><input type="radio" name="q3" value="3"> D) Cromatina</label>
+                    <div class="respuesta-correcta" style="display:none;">✅ Correcta: B</div>
+                </div>
+                <!-- Pregunta 4 -->
+                <div class="pregunta">
+                    <p><strong>4. ¿Cuál es la función de los lisosomas?</strong></p>
+                    <label><input type="radio" name="q4" value="0"> A) Síntesis de proteínas</label>
+                    <label><input type="radio" name="q4" value="1"> B) Digestión intracelular</label>
+                    <label><input type="radio" name="q4" value="2"> C) Producción de ATP</label>
+                    <label><input type="radio" name="q4" value="3"> D) Almacenamiento de lípidos</label>
+                    <div class="respuesta-correcta" style="display:none;">✅ Correcta: B</div>
+                </div>
+                <!-- Pregunta 5 -->
+                <div class="pregunta">
+                    <p><strong>5. ¿Dónde se sintetizan las proteínas destinadas a la secreción?</strong></p>
+                    <label><input type="radio" name="q5" value="0"> A) REL</label>
+                    <label><input type="radio" name="q5" value="1"> B) RER</label>
+                    <label><input type="radio" name="q5" value="2"> C) Aparato de Golgi</label>
+                    <label><input type="radio" name="q5" value="3"> D) Mitocondrias</label>
+                    <div class="respuesta-correcta" style="display:none;">✅ Correcta: B</div>
+                </div>
+                <!-- Pregunta 6 -->
+                <div class="pregunta">
+                    <p><strong>6. ¿Qué organelo es responsable de la producción de ATP?</strong></p>
+                    <label><input type="radio" name="q6" value="0"> A) Lisosoma</label>
+                    <label><input type="radio" name="q6" value="1"> B) Ribosoma</label>
+                    <label><input type="radio" name="q6" value="2"> C) Mitocondria</label>
+                    <label><input type="radio" name="q6" value="3"> D) Vacuola</label>
+                    <div class="respuesta-correcta" style="display:none;">✅ Correcta: C</div>
+                </div>
+                <!-- Pregunta 7 -->
+                <div class="pregunta">
+                    <p><strong>7. ¿Qué estructura forman los centríolos?</strong></p>
+                    <label><input type="radio" name="q7" value="0"> A) 9 tripletes de microtúbulos en círculo</label>
+                    <label><input type="radio" name="q7" value="1"> B) 9 dobletes de microtúbulos</label>
+                    <label><input type="radio" name="q7" value="2"> C) 13 protofilamentos</label>
+                    <label><input type="radio" name="q7" value="3"> D) Filamentos de actina</label>
+                    <div class="respuesta-correcta" style="display:none;">✅ Correcta: A</div>
+                </div>
+                <!-- Pregunta 8 -->
+                <div class="pregunta">
+                    <p><strong>8. ¿Cuál es la función del aparato de Golgi?</strong></p>
+                    <label><input type="radio" name="q8" value="0"> A) Síntesis de lípidos</label>
+                    <label><input type="radio" name="q8" value="1"> B) Modificación, empaquetamiento y secreción de proteínas</label>
+                    <label><input type="radio" name="q8" value="2"> C) Digestión de bacterias</label>
+                    <label><input type="radio" name="q8" value="3"> D) Producción de energía</label>
+                    <div class="respuesta-correcta" style="display:none;">✅ Correcta: B</div>
+                </div>
+                <!-- Pregunta 9 -->
+                <div class="pregunta">
+                    <p><strong>9. ¿Qué enzima caracteriza a los peroxisomas?</strong></p>
+                    <label><input type="radio" name="q9" value="0"> A) ATP-sintasa</label>
+                    <label><input type="radio" name="q9" value="1"> B) Catalasa</label>
+                    <label><input type="radio" name="q9" value="2"> C) Peptidasa</label>
+                    <label><input type="radio" name="q9" value="3"> D) Lipasa</label>
+                    <div class="respuesta-correcta" style="display:none;">✅ Correcta: B</div>
+                </div>
+                <!-- Pregunta 10 -->
+                <div class="pregunta">
+                    <p><strong>10. ¿Qué estructura permite el paso de moléculas a través de la envoltura nuclear?</strong></p>
+                    <label><input type="radio" name="q10" value="0"> A) Nucleolo</label>
+                    <label><input type="radio" name="q10" value="1"> B) Poros nucleares</label>
+                    <label><input type="radio" name="q10" value="2"> C) Crestas mitocondriales</label>
+                    <label><input type="radio" name="q10" value="3"> D) Cisternas del Golgi</label>
+                    <div class="respuesta-correcta" style="display:none;">✅ Correcta: B</div>
+                </div>
+
+                <button onclick="corregirExamen()">✅ Ver respuestas</button>
+                <div id="resultadoExamen" style="margin-top:15px; font-weight:bold;"></div>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- CUADRO RESUMEN (ampliado)                                  -->
+        <!-- ========================================================== -->
+        <section id="cuadro-resumen" style="margin-top:30px;">
+            <h2>📊 Cuadro Resumen de Organelos (ampliado)</h2>
+            <div style="background:#1e293b; border-radius:14px; padding:16px; overflow-x:auto;">
+                <table style="width:100%; border-collapse:collapse; color:#e2e8f0; font-size:13px;">
+                    <thead>
+                        <tr style="background:#0f172a; color:#38bdf8;">
+                            <th style="padding:8px; border:1px solid #334155;">Organelo</th>
+                            <th style="padding:8px; border:1px solid #334155;">Ubicación</th>
+                            <th style="padding:8px; border:1px solid #334155;">Características</th>
+                            <th style="padding:8px; border:1px solid #334155;">Función</th>
+                            <th style="padding:8px; border:1px solid #334155;">Tipo celular</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td style="padding:6px; border:1px solid #334155;"><strong>Citoplasma</strong></td><td style="padding:6px; border:1px solid #334155;">Entre MP y núcleo</td><td style="padding:6px; border:1px solid #334155;">Gel coloidal, 75% agua</td><td style="padding:6px; border:1px solid #334155;">Almacén, metabolismo</td><td style="padding:6px; border:1px solid #334155;">Todos</td></tr>
+                        <tr><td style="padding:6px; border:1px solid #334155;"><strong>Núcleo</strong></td><td style="padding:6px; border:1px solid #334155;">Central</td><td style="padding:6px; border:1px solid #334155;">Membrana doble, poros</td><td style="padding:6px; border:1px solid #334155;">Control genético</td><td style="padding:6px; border:1px solid #334155;">Eucariotas</td></tr>
+                        <tr><td style="padding:6px; border:1px solid #334155;"><strong>Nucleolo</strong></td><td style="padding:6px; border:1px solid #334155;">Dentro del núcleo</td><td style="padding:6px; border:1px solid #334155;">Sin membrana, rico en ARNr</td><td style="padding:6px; border:1px solid #334155;">Síntesis de ribosomas</td><td style="padding:6px; border:1px solid #334155;">Eucariotas</td></tr>
+                        <tr><td style="padding:6px; border:1px solid #334155;"><strong>Ribosomas</strong></td><td style="padding:6px; border:1px solid #334155;">Citosol / RER</td><td style="padding:6px; border:1px solid #334155;">60S+40S (80S), ARNr+proteínas</td><td style="padding:6px; border:1px solid #334155;">Traducción (síntesis proteica)</td><td style="padding:6px; border:1px solid #334155;">Todos</td></tr>
+                        <tr><td style="padding:6px; border:1px solid #334155;"><strong>RER</strong></td><td style="padding:6px; border:1px solid #334155;">Citosol</td><td style="padding:6px; border:1px solid #334155;">Membrana con ribosomas</td><td style="padding:6px; border:1px solid #334155;">Síntesis de proteínas secretoras</td><td style="padding:6px; border:1px solid #334155;">Eucariotas</td></tr>
+                        <tr><td style="padding:6px; border:1px solid #334155;"><strong>REL</strong></td><td style="padding:6px; border:1px solid #334155;">Citosol</td><td style="padding:6px; border:1px solid #334155;">Membrana sin ribosomas</td><td style="padding:6px; border:1px solid #334155;">Lípidos, detoxificación, Ca²⁺</td><td style="padding:6px; border:1px solid #334155;">Eucariotas</td></tr>
+                        <tr><td style="padding:6px; border:1px solid #334155;"><strong>Golgi</strong></td><td style="padding:6px; border:1px solid #334155;">Citosol</td><td style="padding:6px; border:1px solid #334155;">Dictiosomas (cisternas)</td><td style="padding:6px; border:1px solid #334155;">Modificación, empaquetamiento</td><td style="padding:6px; border:1px solid #334155;">Eucariotas</td></tr>
+                        <tr><td style="padding:6px; border:1px solid #334155;"><strong>Lisosomas</strong></td><td style="padding:6px; border:1px solid #334155;">Citosol</td><td style="padding:6px; border:1px solid #334155;">Vesículas con enzimas ácidas</td><td style="padding:6px; border:1px solid #334155;">Digestión (endocitosis, fagocitosis, autofagia)</td><td style="padding:6px; border:1px solid #334155;">Animales (y algunas plantas)</td></tr>
+                        <tr><td style="padding:6px; border:1px solid #334155;"><strong>Vacuolas</strong></td><td style="padding:6px; border:1px solid #334155;">Citosol</td><td style="padding:6px; border:1px solid #334155;">Tonoplasto, contenido variable</td><td style="padding:6px; border:1px solid #334155;">Almacén, turgencia, endo/exocitosis</td><td style="padding:6px; border:1px solid #334155;">Vegetales (grande), animales (pequeñas)</td></tr>
+                        <tr><td style="padding:6px; border:1px solid #334155;"><strong>Centriolos</strong></td><td style="padding:6px; border:1px solid #334155;">Citosol (células animales)</td><td style="padding:6px; border:1px solid #334155;">9×3 microtúbulos (9+0)</td><td style="padding:6px; border:1px solid #334155;">Huso mitótico, corpúsculo basal</td><td style="padding:6px; border:1px solid #334155;">Animales (mayoría)</td></tr>
+                        <tr><td style="padding:6px; border:1px solid #334155;"><strong>Cilios/Flagelos</strong></td><td style="padding:6px; border:1px solid #334155;">Superficie celular</td><td style="padding:6px; border:1px solid #334155;">Axonema 9+2 o 9+0</td><td style="padding:6px; border:1px solid #334155;">Movimiento (fluidos o propulsión)</td><td style="padding:6px; border:1px solid #334155;">Eucariotas</td></tr>
+                        <tr><td style="padding:6px; border:1px solid #334155;"><strong>Mitocondrias</strong></td><td style="padding:6px; border:1px solid #334155;">Citosol</td><td style="padding:6px; border:1px solid #334155;">Doble membrana, crestas, ADN propio</td><td style="padding:6px; border:1px solid #334155;">ATP (fosforilación oxidativa), apoptosis</td><td style="padding:6px; border:1px solid #334155;">Eucariotas (casi todas)</td></tr>
+                        <tr><td style="padding:6px; border:1px solid #334155;"><strong>Peroxisomas</strong></td><td style="padding:6px; border:1px solid #334155;">Citosol</td><td style="padding:6px; border:1px solid #334155;">Membrana simple, catalasa</td><td style="padding:6px; border:1px solid #334155;">Oxidación, detoxificación, β-oxidación</td><td style="padding:6px; border:1px solid #334155;">Eucariotas</td></tr>
+                    </tbody>
+                </table>
+                <p style="text-align:center; color:#94a3b8; font-size:12px; margin-top:10px;">📋 Fuente: elaboración propia basada en el PDF y bibliografía estándar</p>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- FEYNMAN (al final, después de todo)                        -->
+        <!-- ========================================================== -->
+        <section id="feynman-final">
+            <div class="feynman" style="margin-top:30px;">
+                <h4>🗣️ Explica este tema (Método Feynman)</h4>
+                <p><em>"Imagina que le enseñas a un niño de 5 años: ¿qué son los organelos y para qué sirven?"</em></p>
+                <textarea id="feynmanTexto" placeholder="Escribe tu explicación aquí..."></textarea>
+                <button onclick="guardarFeynman()">💾 Guardar explicación</button>
+                <p id="feynmanGuardado" style="color:#22c55e; margin-top:8px; display:none;">✅ Explicación guardada</p>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- REFERENCIAS BIBLIOGRÁFICAS                                 -->
+        <!-- ========================================================== -->
+        <section id="referencias">
+            <h2>📚 Referencias Bibliográficas</h2>
+            <div class="referencias">
+                <ul style="list-style-type: none; padding-left: 0;">
+                    <li>1. Robertis, E. (2019). <em>Fundamentos de Biología Celular y Molecular</em> (16ª ed.). Madrid: El Ateneo.</li>
+                    <li>2. Tortora, G. J., & Derrickson, B. (2010). <em>Principios de Anatomía y Fisiología</em> (11a. ed.). Buenos Aires: Médica Panamericana.</li>
+                    <li>3. Alberts, B., et al. (2015). <em>Biología Molecular de la Célula</em> (6ª ed.). Barcelona: Omega.</li>
+                    <li>4. Lodish, H., et al. (2016). <em>Biología Celular y Molecular</em> (7ª ed.). Buenos Aires: Médica Panamericana.</li>
+                    <li>5. Audesirk, G. (2005). <em>Biología: La vida en la Tierra</em>. México D.F.: McGraw-Hill.</li>
+                    <li>6. Karp, G. (2011). <em>Biología Celular y Molecular</em> (6ª ed.). México D.F.: McGraw-Hill.</li>
+                    <li>7. Libro-Biologia 2024 psa-25-44 (material de estudio).</li>
+                </ul>
+                <p style="color:#94a3b8; font-size:12px; margin-top:10px; text-align:center;">
+                    📖 Estas referencias amplían y sustentan el contenido desarrollado.
+                </p>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- MENÚ DE TEMAS                                              -->
+        <!-- ========================================================== -->
+        <div style="text-align:center; margin-top:30px; padding:20px; border-top:2px solid #334155;">
+            <a href="../temas.html" class="btn-menu" style="
+                display:inline-block;
+                padding:12px 35px;
+                background:var(--primary-color);
+                color:white;
+                border-radius:10px;
+                font-weight:600;
+                text-decoration:none;
+                transition:0.3s;
+            ">📋 Menú de temas</a>
+        </div>
+
+    </main>
+</div>
+
+<!-- ============================================================ -->
+<!-- 4. FOOTER                                                     -->
+<!-- ============================================================ -->
+<footer class="footer-global">
+    <p>🧬 BioStudy · Simulador de Estudio · 2026</p>
+</footer>
+
+<!-- ============================================================ -->
+<!-- 5. JAVASCRIPT (igual que antes, con 12 flashcards)           -->
+<!-- ============================================================ -->
+<script>
+
+    // ========================================================
+    // 1. PROGRESO
+    // ========================================================
+    let progreso = 0;
+    const secciones = document.querySelectorAll('.contenido > section, .contenido > section section');
+    const barra = document.getElementById('barraProgreso');
+    const porcentajeTexto = document.getElementById('porcentajeProgreso');
+
+    function actualizarProgreso() {
+        let vistas = 0;
+        secciones.forEach(sec => {
+            const rect = sec.getBoundingClientRect();
+            if (rect.top < window.innerHeight * 0.7) vistas++;
+        });
+        progreso = Math.round((vistas / secciones.length) * 100);
+        barra.style.width = progreso + '%';
+        porcentajeTexto.textContent = progreso;
+    }
+
+    window.addEventListener('scroll', actualizarProgreso);
+    window.addEventListener('load', actualizarProgreso);
+
+    // ========================================================
+    // 2. FLASHCARDS (12 en total)
+    // ========================================================
+    let flashcardsAcertadas = 0;
+    let flashcardsTotales = 0;
+    let totalFlashcards = 12;
+
+    function actualizarFlashcardsGlobal() {
+        document.getElementById('flashcardsCompletadas').textContent = flashcardsAcertadas;
+        document.querySelectorAll('[id^="flashcardProgreso"]').forEach(el => {
+            el.textContent = flashcardsAcertadas;
+        });
+        document.querySelectorAll('[id^="flashcardTotal"]').forEach(el => {
+            el.textContent = totalFlashcards;
+        });
+    }
+
+    function flashcardAcertada() {
+        flashcardsAcertadas++;
+        flashcardsTotales++;
+        actualizarFlashcardsGlobal();
+        alert('✅ ¡Bien!');
+    }
+
+    function flashcardFallada() {
+        flashcardsTotales++;
+        actualizarFlashcardsGlobal();
+        alert('❌ Revísalo después.');
+    }
+
+    actualizarFlashcardsGlobal();
+
+    // ========================================================
+    // 3. FEYNMAN
+    // ========================================================
+    function guardarFeynman() {
+        const texto = document.getElementById('feynmanTexto').value;
+        if (texto.trim().length > 0) {
+            localStorage.setItem('feynman_sistema_celular2', texto);
+            document.getElementById('feynmanGuardado').style.display = 'block';
+            setTimeout(() => {
+                document.getElementById('feynmanGuardado').style.display = 'none';
+            }, 3000);
+        } else {
+            alert('✍️ Escribe algo antes de guardar.');
+        }
+    }
+
+    // ========================================================
+    // 4. MINI EXAMEN
+    // ========================================================
+    function corregirExamen() {
+        const preguntas = document.querySelectorAll('.pregunta');
+        let correctas = 0;
+        const respuestasCorrectas = [1, 1, 1, 1, 1, 2, 0, 1, 1, 1];
+
+        preguntas.forEach((p, i) => {
+            const seleccionada = p.querySelector('input:checked');
+            const respuestaDiv = p.querySelector('.respuesta-correcta');
+            respuestaDiv.style.display = 'block';
+
+            if (seleccionada && parseInt(seleccionada.value) === respuestasCorrectas[i]) {
+                correctas++;
+                seleccionada.parentElement.style.color = '#22c55e';
+            } else if (seleccionada) {
+                seleccionada.parentElement.style.color = '#ef4444';
+            }
+        });
+
+        document.getElementById('resultadoExamen').textContent =
+            `📊 Resultado: ${correctas}/10 correctas (${(correctas/10)*100}%)`;
+    }
+
+    // ========================================================
+    // 5. POMODORO
+    // ========================================================
+    let pomodoroActivo = false;
+    let pomodoroTiempo = 25 * 60;
+    let pomodoroIntervalo = null;
+    let pomodoroContador = 1;
+
+    function actualizarPomodoroDisplay() {
+        const min = String(Math.floor(pomodoroTiempo / 60)).padStart(2, '0');
+        const seg = String(pomodoroTiempo % 60).padStart(2, '0');
+        document.getElementById('pomodoroMinutos').textContent = min;
+        document.getElementById('pomodoroSegundos').textContent = seg;
+    }
+
+    function iniciarPomodoro() {
+        if (pomodoroActivo) return;
+        pomodoroActivo = true;
+        pomodoroIntervalo = setInterval(() => {
+            pomodoroTiempo--;
+            actualizarPomodoroDisplay();
+            if (pomodoroTiempo <= 0) {
+                clearInterval(pomodoroIntervalo);
+                pomodoroActivo = false;
+                alert('⏰ ¡Tiempo completado! Descansa 5 minutos.');
+                pomodoroContador++;
+                document.getElementById('pomodoroContador').textContent = pomodoroContador;
+                pomodoroTiempo = 25 * 60;
+                actualizarPomodoroDisplay();
+            }
+        }, 1000);
+    }
+
+    function pausarPomodoro() {
+        clearInterval(pomodoroIntervalo);
+        pomodoroActivo = false;
+    }
+
+    function reiniciarPomodoro() {
+        clearInterval(pomodoroIntervalo);
+        pomodoroActivo = false;
+        pomodoroTiempo = 25 * 60;
+        actualizarPomodoroDisplay();
+    }
+
+    // ========================================================
+    // 6. ÍNDICE - RESALTADO DE SECCIÓN ACTIVA
+    // ========================================================
+    const enlaces = document.querySelectorAll('.indice a');
+
+    window.addEventListener('scroll', () => {
+        let actual = '';
+        secciones.forEach(sec => {
+            const rect = sec.getBoundingClientRect();
+            if (rect.top < 200) {
+                actual = sec.getAttribute('id');
+            }
+        });
+        enlaces.forEach(enlace => {
+            enlace.parentElement.classList.remove('activo');
+            if (enlace.getAttribute('href') === '#' + actual) {
+                enlace.parentElement.classList.add('activo');
+            }
+        });
+    });
+
+    // ========================================================
+    // 7. SCROLL SUAVE
+    // ========================================================
+    document.querySelectorAll('.indice a').forEach(enlace => {
+        enlace.addEventListener('click', (e) => {
+            e.preventDefault();
+            const target = document.querySelector(enlace.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+
+    // ========================================================
+    // 8. TIEMPO DE ESTUDIO (simulado)
+    // ========================================================
+    let tiempoEstudio = 0;
+    setInterval(() => {
+        tiempoEstudio++;
+        document.getElementById('tiempoEstudio').textContent = tiempoEstudio;
+    }, 60000);
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lenguaje - Tema 3: Grafemática</title>
+    <link rel="stylesheet" href="tema-base.css">
+    <style>
+        /* ================================================================
+           PERSONALIZACIÓN PARA LENGUAJE (TEMA 3)
+           ================================================================ */
+        :root {
+            --primary-color: #ea580c;    /* Naranja */
+            --secondary-color: #fb923c;  /* Naranja claro */
+            --accent-color: #f97316;
+        }
+
+        .tema-header h1::before { content: "📖 "; }
+        .indice ul li.activo a { background: var(--primary-color); border-left-color: var(--secondary-color); }
+        .barra-interna { background: linear-gradient(90deg, var(--primary-color), var(--secondary-color)); }
+        .logo { color: var(--secondary-color); }
+        .nav-global a:hover { color: var(--secondary-color); background: #334155; }
+        .contenido h2 { color: var(--secondary-color); }
+        .indice h3 { color: var(--secondary-color); }
+        .flashcard h4 { color: var(--secondary-color); }
+        .examen button { background: var(--primary-color); }
+        .examen button:hover { background: #c2410c; }
+        .pomodoro h3 { color: var(--primary-color); }
+        .pomodoro-timer { color: var(--secondary-color); }
+        .mapa-mental h4 { color: var(--secondary-color); }
+        .mapa-nodo.principal { background: var(--primary-color); }
+
+        .definicion-destacada {
+            background: #1e293b;
+            border-left: 4px solid var(--secondary-color);
+            padding: 16px 20px;
+            border-radius: 12px;
+            margin: 16px 0;
+        }
+        .definicion-destacada p { margin: 0; color: #f1f5f9; }
+        .definicion-destacada strong { color: var(--secondary-color); }
+
+        .dato-curioso {
+            background: #0f172a;
+            border: 1px solid var(--secondary-color);
+            border-radius: 12px;
+            padding: 14px 18px;
+            margin: 16px 0;
+        }
+        .dato-curioso p { margin: 0; color: #cbd5e1; }
+        .dato-curioso strong { color: var(--secondary-color); }
+
+        .autoevaluacion {
+            background: #1e293b;
+            border: 2px solid var(--secondary-color);
+            border-radius: 14px;
+            padding: 20px;
+            margin: 25px 0;
+        }
+        .autoevaluacion h3 { color: var(--secondary-color); }
+        .autoevaluacion li { padding: 8px 0; border-bottom: 1px solid #334155; color: #cbd5e1; }
+        .autoevaluacion li:last-child { border-bottom: none; }
+        .autoevaluacion li strong { color: #f1f5f9; }
+
+        .referencias {
+            background: #0f172a;
+            border-left: 4px solid var(--secondary-color);
+            border-radius: 14px;
+            padding: 20px;
+            margin: 25px 0;
+        }
+        .referencias li { font-size: 13px; color: #94a3b8; margin-bottom: 6px; }
+        .referencias h4 { color: var(--secondary-color); margin-bottom: 12px; }
+
+        .active-recall {
+            background: #0f172a;
+            border: 2px solid #ef4444;
+            border-radius: 14px;
+            padding: 20px;
+            margin: 25px 0;
+        }
+        .active-recall h4 { color: #ef4444; }
+
+        .resumen-rapido { border-left: 5px solid var(--secondary-color) !important; }
+
+        .tabla-fila span:first-child { color: var(--secondary-color); min-width: 150px; }
+        .tabla-fila span:nth-child(2) { color: #e2e8f0; flex: 2; }
+
+        .tabla-compleja {
+            overflow-x: auto;
+            margin: 16px 0;
+        }
+        .tabla-compleja table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+            color: #e2e8f0;
+            background: #0f172a;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .tabla-compleja th {
+            background: #1e293b;
+            color: var(--secondary-color);
+            padding: 10px 12px;
+            text-align: left;
+            border-bottom: 2px solid #334155;
+        }
+        .tabla-compleja td {
+            padding: 8px 12px;
+            border-bottom: 1px solid #334155;
+        }
+        .tabla-compleja tr:last-child td { border-bottom: none; }
+        .tabla-compleja strong { color: var(--secondary-color); }
+
+        /* Estilo para reglas ortográficas */
+        .regla {
+            background: #0f172a;
+            border-radius: 10px;
+            padding: 12px 16px;
+            margin: 10px 0;
+            border-left: 4px solid var(--secondary-color);
+        }
+        .regla strong {
+            color: var(--secondary-color);
+        }
+        .regla ul {
+            margin: 6px 0 0 20px;
+            padding: 0;
+        }
+        .regla ul li {
+            color: #cbd5e1;
+            margin-bottom: 4px;
+        }
+
+        /* Ejercicios */
+        .ejercicio {
+            background: #1e293b;
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin: 16px 0;
+            border: 1px solid #334155;
+        }
+        .ejercicio p {
+            margin: 0 0 8px 0;
+            color: #f1f5f9;
+            font-weight: 600;
+        }
+        .ejercicio .pista {
+            color: #94a3b8;
+            font-size: 13px;
+            font-weight: normal;
+        }
+
+        @media (max-width: 768px) {
+            .tabla-fila { flex-direction: column; }
+            .tabla-fila span { min-width: auto; }
+        }
+
+        /* Letras destacadas */
+        .letra {
+            display: inline-block;
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--secondary-color);
+            background: #0f172a;
+            padding: 4px 14px;
+            border-radius: 8px;
+            border: 2px solid var(--secondary-color);
+            margin: 4px 8px;
+        }
+        .ejemplo {
+            color: #f1f5f9;
+            font-style: italic;
+        }
+        .ejemplo strong {
+            color: var(--secondary-color);
+            font-style: normal;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ============================================================ -->
+<!-- 1. HEADER GLOBAL                                              -->
+<!-- ============================================================ -->
+<header class="header-global">
+    <div class="logo">📖 LinguaStudy</div>
+    <nav class="nav-global">
+        <a href="../index.html">🏠 Inicio</a>
+        <a href="../temas.html">📚 Temas</a>
+        <a href="../Primer mini examen/examenGUjaja.html">📝 Examen</a>
+    </nav>
+</header>
+
+<!-- ============================================================ -->
+<!-- 2. PROGRESO DEL TEMA                                          -->
+<!-- ============================================================ -->
+<div class="tema-header">
+    <h1>Lenguaje - Tema 3: Grafemática</h1>
+    <div class="progreso">
+        <span>Progreso: <span id="porcentajeProgreso">0</span>%</span>
+        <div class="barra">
+            <div class="barra-interna" id="barraProgreso" style="width: 0%;"></div>
+        </div>
+    </div>
+    <div class="tema-meta">
+        <span>⏱️ <span id="tiempoEstudio">0</span> min estudiados</span>
+        <span>📇 <span id="flashcardsCompletadas">0</span> flashcards</span>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- 3. CUERPO: ÍNDICE + CONTENIDO                                -->
+<!-- ============================================================ -->
+<div class="contenedor-estudio">
+
+    <!-- ===================== -->
+    <!-- 3.1 ÍNDICE (sticky)   -->
+    <!-- ===================== -->
+    <aside class="indice">
+        <h3>📌 Índice</h3>
+        <ul>
+            <li class="activo"><a href="#resumen">⭐ Resumen</a></li>
+            <li><a href="#pomodoro">⏱️ Pomodoro</a></li>
+            <li><a href="#introduccion">1. Introducción</a></li>
+            <li><a href="#definicion">2. Definición</a></li>
+            <li><a href="#grafemas-fonemas">3. Grafemas y fonemas</a></li>
+            <li><a href="#uso-c-s-z">4. Uso de C, S, Z</a></li>
+            <li><a href="#ejercicios-c-s-z">4.1 Ejercicios C/S/Z</a></li>
+            <li><a href="#uso-v-b">5. Uso de V y B</a></li>
+            <li><a href="#ejercicios-v-b">5.1 Ejercicios V/B</a></li>
+            <li><a href="#uso-g-j">6. Uso de G y J</a></li>
+            <li><a href="#ejercicios-g-j">6.1 Ejercicios G/J</a></li>
+            <li><a href="#uso-h">7. Uso de la H</a></li>
+            <li><a href="#ejercicios-h">7.1 Ejercicios H</a></li>
+            <li><a href="#autoevaluacion">8. Autoevaluación</a></li>
+            <li><a href="#examen">9. Mini Examen</a></li>
+            <li><a href="#cuadro-resumen">📊 Cuadro resumen</a></li>
+            <li><a href="#referencias">📚 Referencias</a></li>
+        </ul>
+    </aside>
+
+    <!-- ===================== -->
+    <!-- 3.2 CONTENIDO          -->
+    <!-- ===================== -->
+    <main class="contenido">
+
+        <!-- ========================================================== -->
+        <!-- RESUMEN RÁPIDO                                              -->
+        <!-- ========================================================== -->
+        <section id="resumen" class="resumen-rapido">
+            <h2>⭐ Resumen Rápido</h2>
+            <p><strong>Grafemática:</strong> conjunto de reglas ortográficas para el uso correcto de letras que generan confusión.</p>
+            <ul>
+                <li><strong>C / S / Z:</strong> letras con sonidos similares. Reglas para cada una según posición, terminaciones y derivaciones.</li>
+                <li><strong>V / B:</strong> ambas representan el mismo fonema /b/ en español. Reglas según raíces, prefijos y terminaciones.</li>
+                <li><strong>G / J:</strong> sonidos diferentes pero a veces se confunden. Reglas según terminaciones -ger, -gir, -gía, -aje, etc.</li>
+                <li><strong>H:</strong> letra muda. Se usa por etimología, con diptongos, y en formas verbales de haber, hacer, etc.</li>
+                <li><strong>Ejercicios prácticos:</strong> completar palabras, elegir la opción correcta, y analizar fragmentos literarios.</li>
+            </ul>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- POMODORO                                                    -->
+        <!-- ========================================================== -->
+        <section id="pomodoro" class="pomodoro">
+            <h3>⏱️ Pomodoro · Enfoque de estudio</h3>
+            <p style="color:#94a3b8; font-size:14px; margin-bottom:12px;">
+                Estudia por 25 minutos, descansa 5. Repite 4 ciclos y toma un descanso largo de 15-30 min.
+            </p>
+            <div class="pomodoro-timer">
+                <span id="pomodoroMinutos">25</span>:<span id="pomodoroSegundos">00</span>
+            </div>
+            <div class="pomodoro-botones">
+                <button onclick="iniciarPomodoro()">▶ Iniciar</button>
+                <button onclick="pausarPomodoro()">⏸ Pausar</button>
+                <button onclick="reiniciarPomodoro()">⏹ Reiniciar</button>
+            </div>
+            <p>🍅 Pomodoro #<span id="pomodoroContador">1</span> de hoy</p>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- 1. INTRODUCCIÓN                                            -->
+        <!-- ========================================================== -->
+        <section id="introduccion">
+            <h2>1. Introducción</h2>
+            <p>Una de las dificultades más frecuentes en la escritura del español es el uso de las consonantes, especialmente cuando un mismo sonido puede representarse con letras diferentes o una misma letra puede representar distintos sonidos. Esto genera confusiones, especialmente entre:</p>
+            <ul>
+                <li><strong>“c” con “s” y “z”</strong></li>
+                <li><strong>“v” con la “b”</strong></li>
+                <li><strong>“g” con la “j”</strong></li>
+                <li><strong>Uso de la “h”</strong> (muda)</li>
+            </ul>
+            <p>Un adecuado estudio de las reglas ortográficas ayuda a superar estas dificultades y a mejorar la escritura.</p>
+            <div class="dato-curioso">
+                <p>📌 <strong>Dato:</strong> La grafemática es una rama de la ortografía que estudia específicamente el uso correcto de las letras (grafemas) en la escritura.</p>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- 2. DEFINICIÓN                                              -->
+        <!-- ========================================================== -->
+        <section id="definicion">
+            <h2>2. Definición de Grafemática</h2>
+            <div class="definicion-destacada">
+                <p><strong>Grafemática:</strong> conjunto de reglas ortográficas relativas a ciertas letras consonantes cuyo uso puede generar vacilaciones. Se ocupa de las normas para el empleo correcto de letras como <strong>c, s, z, v, b, g, j, h</strong>.</p>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- 3. GRAFEMAS Y FONEMAS                                      -->
+        <!-- ========================================================== -->
+        <section id="grafemas-fonemas">
+            <h2>3. Grafemas y Fonemas</h2>
+            <div class="definicion-destacada">
+                <p><strong>Grafema:</strong> unidad gráfica distintiva de la escritura (lo que llamamos "letras"). Es la representación escrita de un sonido.</p>
+                <p style="margin-top:8px;"><strong>Fonema:</strong> unidad mínima de sonido que caracteriza a una lengua. En el habla concreta, los fonemas se realizan como sonidos diversos.</p>
+            </div>
+            <p>Por ejemplo, los sonidos de las dos <strong>/b/</strong> y de las dos <strong>/v/</strong> en las palabras <em>beber</em> y <em>vivir</em> son diferentes en la pronunciación de algunos dialectos, aunque en el español estándar se neutralizan.</p>
+            <div class="dato-curioso">
+                <p>🔊 <strong>Dato:</strong> En español, los fonemas /b/ y /v/ se han neutralizado en la mayoría de las variedades, por lo que la distinción es meramente ortográfica. Esto explica por qué muchas personas confunden "b" y "v".</p>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- 4. USO DE LA C, S, Z                                       -->
+        <!-- ========================================================== -->
+        <section id="uso-c-s-z">
+            <h2>4. Uso de la C, S, Z</h2>
+
+            <p>La <span class="letra">C</span> es la tercera letra del abecedario. La <span class="letra">S</span> es la vigésima. La <span class="letra">Z</span> es la vigésima octava y última.</p>
+
+            <!-- IMAGEN: Uso de la C -->
+            <div class="imagen-placeholder">
+                <img src="imagenes/lengua1.png"
+                    alt="Estructura interna del hueso: tejido compacto y esponjoso" 
+                    style="max-width:100%; border-radius:8px;">
+                    <p style="margin-top:8px; color:#94a3b8; font-size:13px;">
+                🖼️ <strong>IMAGEN:</strong> Uso de la "C" (fig. 5 del PDF) - <em>Fuente: Elaborado según Ortega, 2005</em></p>
+            </div>
+
+            <h3>4.1 Reglas para el uso de la <span class="letra" style="font-size:20px;">C</span></h3>
+
+            <div class="regla">
+                <strong>1. Se escriben con <em>c</em>:</strong>
+                <ul>
+                    <li>Las palabras que terminan en <strong>-ción</strong>, cuando derivan de palabras que terminan en <strong>-to, -do, -tor</strong>. Ejemplos: <em>canción</em> (de cantar), <em>noción</em> (de notar).</li>
+                    <li>Las palabras que terminan en <strong>-cia, -cie, -cio</strong>. Ejemplos: <em>gracia, aprecio, doce, cocer</em>.</li>
+                    <li>Los plurales de palabras que terminan en <strong>-z</strong>. Ejemplo: <em>lápiz → lápices</em>.</li>
+                    <li>Las palabras que terminan en <strong>-acer, -ecer, -ocer, -ucir</strong>. Ejemplos: <em>nacer, crecer, cocer, conducir</em> (excepto: <em>asir, coser</em>).</li>
+                    <li>Las terminaciones diminutivas <strong>-cito, -cita, -cico, -cica, -cillo, -cilla</strong> (cuando la raíz termina en <em>c</em>). Ejemplos: <em>avecilla, pececito</em>.</li>
+                    <li>Los verbos terminados en <strong>-cer</strong> y <strong>-cir</strong>. Ejemplos: <em>conocer, producir</em> (excepto: <em>ser, toser, coser</em>).</li>
+                    <li>Las palabras que empiezan con <strong>ce-</strong> y <strong>ci-</strong>. Ejemplos: <em>cebolla, ciego</em>.</li>
+                </ul>
+            </div>
+
+            <!-- IMAGEN: Uso de la S -->
+            <div class="imagen-placeholder">
+                <img src="imagenes/lengua2.png"
+                    alt="Estructura interna del hueso: tejido compacto y esponjoso" 
+                    style="max-width:100%; border-radius:8px;">
+                    <p style="margin-top:8px; color:#94a3b8; font-size:13px;">
+                🖼️ <strong>IMAGEN:</strong> Uso de la "S" (fig. 6 del PDF) - <em>Fuente: Elaborado según Ortega, 2005</em></p>
+            </div>
+
+            <h3>4.2 Reglas para el uso de la <span class="letra" style="font-size:20px;">S</span></h3>
+
+            <div class="regla">
+                <strong>2. Se escriben con <em>s</em>:</strong>
+                <ul>
+                    <li>Las palabras que terminan en <strong>-és, -esa</strong> (gentilicios y adjetivos). Ejemplos: <em>francés, finesa</em>.</li>
+                    <li>Las palabras que terminan en <strong>-ismo</strong> (doctrinas, sistemas). Ejemplos: <em>cristianismo, socialismo</em>.</li>
+                    <li>Las palabras que terminan en <strong>-ista</strong> (profesiones o seguidores). Ejemplos: <em>dentista, periodista</em>.</li>
+                    <li>Los superlativos terminados en <strong>-ísimo</strong>. Ejemplos: <em>larguísimo, hermosísimo</em>.</li>
+                    <li>Las palabras que terminan en <strong>-oso, -osa</strong> (adjetivos). Ejemplos: <em>hermoso, cariñosa</em>.</li>
+                    <li>Las palabras que terminan en <strong>-sión</strong> cuando derivan de palabras con <strong>-so, -sor</strong>. Ejemplos: <em>comprensión</em> (de comprenso), <em>expulsión</em> (de expulsor).</li>
+                    <li>Los prefijos <strong>des-, dis-</strong>. Ejemplos: <em>deshacer, distraer</em>.</li>
+                    <li>Las palabras que comienzan con <strong>semi-</strong>. Ejemplos: <em>semidesnudo</em>.</li>
+                </ul>
+            </div>
+
+            <!-- IMAGEN: Uso de la Z -->
+            <div class="imagen-placeholder">
+                <img src="imagenes/lengua3.png"
+                    alt="Estructura interna del hueso: tejido compacto y esponjoso" 
+                    style="max-width:100%; border-radius:8px;">
+                    <p style="margin-top:8px; color:#94a3b8; font-size:13px;">
+                🖼️ <strong>IMAGEN:</strong> Uso de la "Z" (fig. 7 del PDF) - <em>Fuente: Elaborado según Ortega, 2005</em></p>
+            </div>
+
+            <h3>4.3 Reglas para el uso de la <span class="letra" style="font-size:20px;">Z</span></h3>
+
+            <div class="regla">
+                <strong>3. Se escriben con <em>z</em>:</strong>
+                <ul>
+                    <li>Las palabras que terminan en <strong>-anza, -azo, -aza</strong>. Ejemplos: <em>esperanza, balazo, terraza</em>.</li>
+                    <li>Las palabras que terminan en <strong>-ez, -eza</strong> (sustantivos abstractos). Ejemplos: <em>vejez, tristeza</em>.</li>
+                    <li>Las palabras que terminan en <strong>-azgo</strong>. Ejemplos: <em>hallazgo, noviazgo</em>.</li>
+                    <li>Las palabras que terminan en <strong>-iz, -iza</strong>. Ejemplos: <em>actriz, risa</em>.</li>
+                    <li>Los verbos terminados en <strong>-izar</strong>. Ejemplos: <em>realizar, organizar</em>.</li>
+                    <li>Los sufijos <strong>-ezno, -ezna</strong> (crías de animales). Ejemplos: <em>lobezno, osezna</em>.</li>
+                </ul>
+            </div>
+
+            <!-- ========================================================== -->
+            <!-- FLASHCARD (1)                                               -->
+            <!-- ========================================================== -->
+            <div class="flashcard">
+                <h4>📇 Flashcard · Repaso Rápido</h4>
+                <p style="font-size:13px; color:#94a3b8; margin-bottom:10px;">💡 Toca la tarjeta para ver la respuesta. Luego indica si lo sabías o no.</p>
+                <div class="flashcard-inner" onclick="this.querySelector('.flashcard-respuesta').style.display='block'">
+                    <p><strong>"¿Cuándo se usa 'c' y cuándo 'z' en los plurales?"</strong></p>
+                    <p class="flashcard-respuesta" style="display:none;">Las palabras que terminan en <strong>-z</strong> en singular, cambian la <strong>z</strong> por <strong>c</strong> en plural. Ejemplo: <em>lápiz → lápices</em>.</p>
+                </div>
+                <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:10px;">
+                    <button onclick="flashcardAcertada()">✅ Lo sabía</button>
+                    <button onclick="flashcardFallada()">❌ Lo olvidé</button>
+                </div>
+                <p style="font-size:13px; color:#64748b; margin-top:8px;">
+                    📊 Progreso: <span id="flashcardProgreso1">0</span> de <span id="flashcardTotal1">12</span> flashcards
+                </p>
+            </div>
+
+            <!-- Active Recall -->
+            <div class="active-recall">
+                <h4>❓ Active Recall</h4>
+                <p style="color:#cbd5e1;"><strong>¿Qué regla recuerdas para diferenciar el uso de 'c' y 's' en palabras como 'conocer' y 'coser'?</strong></p>
+                <details style="margin-top:10px; cursor:pointer; color:#94a3b8;">
+                    <summary style="font-weight:bold; color:#38bdf8;">👆 Ver respuesta</summary>
+                    <p style="color:#22c55e; margin-top:8px; padding:12px; background:#1e293b; border-radius:8px;">
+                        <em>Conocer</em> se escribe con <strong>c</strong> porque es un verbo terminado en <strong>-cer</strong> (regla de la c). <em>Coser</em> (de coser ropa) se escribe con <strong>s</strong> porque es una excepción (no deriva de -cer con valor de conocer). También <em>toser</em> y <em>ser</em> son excepciones.
+                    </p>
+                </details>
+            </div>
+
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- 4.1 EJERCICIOS C/S/Z                                       -->
+        <!-- ========================================================== -->
+        <section id="ejercicios-c-s-z">
+            <h3>4.4 Ejercicios de aplicación: C, S, Z</h3>
+
+            <div class="ejercicio">
+                <p>📝 Ejercicio 1: Completa con <strong>c</strong>, <strong>s</strong> o <strong>z</strong> según corresponda.</p>
+                <p class="pista">(Las respuestas están ocultas; intenta primero, luego verifica.)</p>
+                <details style="margin-top:8px; cursor:pointer; color:#94a3b8;">
+                    <summary style="font-weight:bold; color:var(--secondary-color);">👆 Ver respuestas</summary>
+                    <div style="background:#0f172a; padding:12px; border-radius:8px; margin-top:8px; color:#e2e8f0; font-size:14px;">
+                        <p>a) Para ser <strong>si</strong>nc<strong>e</strong>ra, no me apete<strong>c</strong>e ir a pasear contigo.</p>
+                        <p>b) Me pare<strong>c</strong>e muy <strong>ce</strong>nsurable la actitud del <strong>ce</strong>ntinela.</p>
+                        <p>c) Lo aconte<strong>ci</strong>do hoy nos pare<strong>ce</strong> de <strong>ce</strong>pcionante.</p>
+                        <p>d) La eutana<strong>si</strong>a debería legalizarse a jui<strong>ci</strong>o de algunos.</p>
+                        <p>e) Fueron detenidos todos los cómpli<strong>ce</strong>s del delincuente.</p>
+                        <p>f) Óscar Cerruto fue un auténtico artifi<strong>ce</strong> de la poesía.</p>
+                        <p>g) La lluvia va a deslu<strong>ci</strong>r mucho la entrada universitaria.</p>
+                        <p>h) Ana iba pa<strong>si</strong>to a pa<strong>si</strong>to por el pa<strong>si</strong>llo.</p>
+                        <p>i) Compré unas ta<strong>ci</strong>tas para servir el café<strong>ci</strong>to de la tarde.</p>
+                        <p>j) La niña tenía problemas de nutri<strong>ci</strong>ón.</p>
+                        <p>k) Venía muy gozo<strong>sa</strong> por haber aprobado su examen de anatomía.</p>
+                        <p>l) Según el esbo<strong>zo</strong> presentado, el proyecto es novedo<strong>so</strong>.</p>
+                        <p>m) Me resulta incompre<strong>ns</strong>ible que no hayas terminado tu tarea.</p>
+                        <p>n) A la conclu<strong>si</strong>ón del acto te daré mi impre<strong>si</strong>ón sobre el mismo.</p>
+                        <p>o) Ella es pesimi<strong>sta</strong>; él demuestra más optimi<strong>smo</strong>.</p>
+                        <p>p) José es el jefe de logi<strong>sti</strong>ca de la empresa.</p>
+                        <p>q) La industria turi<strong>sti</strong>ca no es muy floreciente en Bolivia.</p>
+                        <p>r) Con ese disfra<strong>z</strong> fui capa<strong>z</strong> de reconocerte.</p>
+                        <p>s) Es una estupide<strong>z</strong> que no alivies la acide<strong>z</strong> de tu estómago.</p>
+                        <p>t) Salió del aula dando un porta<strong>zo</strong>.</p>
+                        <p>u) Le falta madure<strong>z</strong> para enfrentarse al hecho con entere<strong>za</strong>.</p>
+                    </div>
+                </details>
+            </div>
+
+            <div class="ejercicio">
+                <p>📝 Ejercicio 2: Completa el fragmento de <em>"El amor en tiempos del cólera"</em> de Gabriel García Márquez con <strong>c</strong>, <strong>s</strong> o <strong>z</strong>.</p>
+                <details style="margin-top:8px; cursor:pointer; color:#94a3b8;">
+                    <summary style="font-weight:bold; color:var(--secondary-color);">👆 Ver texto completo</summary>
+                    <div style="background:#0f172a; padding:12px; border-radius:8px; margin-top:8px; color:#e2e8f0; font-size:14px; max-height:400px; overflow-y:auto;">
+                        <p>"Florentino Ariza, en cambio, no había dejado de pen<strong>s</strong>ar en ella un <strong>so</strong>lo in<strong>st</strong>ante después de que Fermina Daza lo rechá<strong>z</strong>ó sin apelación después de unos amores largos y contrariados, y habían tran<strong>sc</strong>urrido desde entonces cincuenta y un años, nueve meses y cuatro días. No había tenido que llevar la cuenta del olvido ha<strong>ci</strong>endo una raya diaria en los muros de un calabo<strong>zo</strong>, porque no había pasado un día sin que ocurriera algo que lo hi<strong>ci</strong>era acordarse de ella. En la época de la ruptura él vivía solo con su madre, Tránsito Ariza, en una media ca<strong>sa</strong> alquilada de la Calle de las Ventanas, donde ella tuvo desde muy joven un nego<strong>ci</strong>o de mer<strong>ce</strong>ría y donde además deshilachaba cami<strong>sa</strong>s y trapos viejos que vendía como algodón para los heridos de guerra. Fue su hijo único, habido de una alian<strong>za</strong> oca<strong>si</strong>onal con el cono<strong>ci</strong>do naviero don Pío Quinto Loayza, uno de los tres hermanos que fundaron la Compañía Fluvial del Caribe, y le dieron con ella un impulso nuevo a la navega<strong>ci</strong>ón a vapor en el río de la Magdalena.</p>
+                        <p>Don Pío Quinto Loayza murió cuando el hijo tenía diez años. Aunque siempre se había ocupado en secreto de sus gastos, nunca lo recono<strong>ci</strong>ó como suyo ante la ley ni le dejó resuelto el porvenir, de modo que Florentino Ariza se quedó con el único apellido de su madre, si bien su verdadera filiación fue siempre de dominio público. Después de la muerte del padre, Florentino Ariza tuvo que renunciar al colegio para emplearse como aprendi<strong>z</strong> en la Agen<strong>ci</strong>a Postal, donde lo encargaron de abrir las sacas y ordenar las cartas, y avi<strong>sa</strong>r al público que había llegado el correo i<strong>za</strong>ndo en la puerta de la offi<strong>ci</strong>na la bandera del país de pro<strong>ce</strong>dencia.</p>
+                        <p>Su buen jui<strong>ci</strong>o llamó la atención del telegrafista, el emigrado alemán Lotario Thugut, que además tocaba el órgano en las ceremonias mayores de la catedral y daba clases de música a domi<strong>ci</strong>lio. Lotario Thugut le enseñó el código Morse y el manejo del sistema telegráfico, y bastaron las primeras lecciones de violín para que Florentino Ariza siguiera tocándolo de oído como un profesional. Cuando cono<strong>ci</strong>ó a Fermina Daza era el joven más soli<strong>ci</strong>tado de su medio social, el que mejor bailaba la música de moda y re<strong>ci</strong>taba de memoria la poe<strong>si</strong>a sentimental, y estaba siempre a dispo<strong>si</strong>ción de sus amigos para llevar a sus novias serenatas de violín solo. Era escuálido desde entonces, con un cabello indio sometido con pomada de olor, y los espejuelos de miope que aumentaban su aspecto de desamparo. Aparte del defecto de la vista, sufría de un estreñimiento crónico que lo obligó a aplicarse lavativas purgantes toda la vida. Tenía una muda única de pontifical, heredada del padre muerto, pero Trán<strong>si</strong>to Ari<strong>za</strong> se la mantenía tan bien que cada domingo pare<strong>ci</strong>a nueva. A pesar de su aire desmirriado, de su retraimiento y de su ve<strong>st</strong>imenta sombría, las muchachas de su grupo hacían rifas secretas para jugar a quedarse con él, y él jugaba a quedarse con ellas, hasta el día en que conoció a Fermina Daza y se le acabó la ino<strong>ce</strong>ncia."</p>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- 5. USO DE LA V Y B                                         -->
+        <!-- ========================================================== -->
+        <section id="uso-v-b">
+            <h2>5. Uso de la V y la B</h2>
+
+            <p>La <span class="letra">V</span> (uve) y la <span class="letra">B</span> (labial) representan el mismo fonema /b/ en la mayoría de las variedades del español. La distinción es ortográfica.</p>
+
+            <!-- IMAGEN: Uso de la V -->
+            <div class="imagen-placeholder">
+                <img src="imagenes/lengua4.png"
+                    alt="Estructura interna del hueso: tejido compacto y esponjoso" 
+                    style="max-width:100%; border-radius:8px;">
+                    <p style="margin-top:8px; color:#94a3b8; font-size:13px;"></p>
+                🖼️ <strong>IMAGEN:</strong> Uso de la "V" (fig. 8 del PDF) - <em>Fuente: Elaborado según Ortega, 2005</em></p>
+            </div>
+
+            <h3>5.1 Reglas para el uso de la <span class="letra" style="font-size:20px;">V</span></h3>
+
+            <div class="regla">
+                <strong>Se escriben con <em>v</em>:</strong>
+                <ul>
+                    <li>Las palabras que empiezan con <strong>ad-</strong>, <strong>con-</strong>, <strong>in-</strong> y <strong>sub-</strong> cuando van seguidas de <strong>v</strong>. Ejemplos: <em>adversidad, convenir, invitar, subvertir</em>.</li>
+                    <li>Las palabras que empiezan con <strong>eva-, eve-, evi-, evo-</strong>. Ejemplos: <em>evasión, evento, evitar, evocar</em>.</li>
+                    <li>Las palabras que terminan en <strong>-avo, -ava, -evo, -eva, -ivo, -iva</strong>. Ejemplos: <em>esclavo, nueva, longevo, activo, creativa</em>.</li>
+                    <li>Los adjetivos que terminan en <strong>-ave, -eve, -ive</strong>. Ejemplos: <em>suave, leve, activo</em>.</li>
+                    <li>Las palabras que empiezan con <strong>vi-, viu-, vu-</strong> (excepto <em>viudo</em> y derivados). Ejemplos: <em>vivir, viuda, vuelta</em>.</li>
+                    <li>Las formas de los verbos <strong>andar, estar, tener</strong> que llevan <strong>v</strong> en sus terminaciones. Ejemplos: <em>anduve, estuve, tuve</em>.</li>
+                    <li>Las palabras que comienzan con <strong>lla-</strong>, <strong>lle-</strong>, <strong>llo-</strong> y <strong>llu-</strong> cuando van seguidas de <strong>v</strong>. Ejemplos: <em>llave, llevar, llover</em>.</li>
+                </ul>
+            </div>
+
+            <!-- IMAGEN: Uso de la B -->
+            <div class="imagen-placeholder">
+                <img src="imagenes/lengua5.png"
+                    alt="Estructura interna del hueso: tejido compacto y esponjoso" 
+                    style="max-width:100%; border-radius:8px;">
+                    <p style="margin-top:8px; color:#94a3b8; font-size:13px;"></p>
+                🖼️ <strong>IMAGEN:</strong> Uso de la "B" (fig. 9 del PDF) - <em>Fuente: Elaborado según Ortega, 2005</em></p>
+            </div>
+
+            <h3>5.2 Reglas para el uso de la <span class="letra" style="font-size:20px;">B</span></h3>
+
+            <div class="regla">
+                <strong>Se escriben con <em>b</em>:</strong>
+                <ul>
+                    <li>Las palabras que empiezan con <strong>bu-, bur-, bus-</strong>. Ejemplos: <em>bueno, burla, buscar</em>.</li>
+                    <li>Las palabras que terminan en <strong>-bilidad</strong>, <strong>-bundo</strong>, <strong>-bunda</strong>. Ejemplos: <em>habilidad, vagabundo, moribunda</em>.</li>
+                    <li>Los verbos terminados en <strong>-bir</strong> (excepto <em>hervir, servir, vivir</em>). Ejemplos: <em>escribir, recibir, percibir</em>.</li>
+                    <li>Las palabras que empiezan con <strong>ab-, ob-, sub-</strong>. Ejemplos: <em>absorber, obtener, subterráneo</em>.</li>
+                    <li>Las palabras que derivan de otras que llevan <strong>b</strong>. Ejemplos: <em>herbívoro</em> (de hierba).</li>
+                    <li>Las terminaciones <strong>-aba, -abas, -ábamos, -aban</strong> del pretérito imperfecto de los verbos de la primera conjugación (-ar). Ejemplos: <em>cantaba, bailábamos</em>.</li>
+                </ul>
+            </div>
+
+            <div class="dato-curioso">
+                <p>📝 <strong>Ejemplo de confusión:</strong> <em>Basto</em> (grosero) vs. <em>Vasto</em> (extenso). La ortografía diferencia significados.</p>
+            </div>
+
+            <!-- ========================================================== -->
+            <!-- FLASHCARD (2)                                               -->
+            <!-- ========================================================== -->
+            <div class="flashcard">
+                <h4>📇 Flashcard · Repaso Rápido</h4>
+                <p style="font-size:13px; color:#94a3b8; margin-bottom:10px;">💡 Toca la tarjeta para ver la respuesta. Luego indica si lo sabías o no.</p>
+                <div class="flashcard-inner" onclick="this.querySelector('.flashcard-respuesta').style.display='block'">
+                    <p><strong>"¿Cuándo se usa 'b' en los verbos?"</strong></p>
+                    <p class="flashcard-respuesta" style="display:none;">Se usa <strong>b</strong> en el pretérito imperfecto de los verbos terminados en <strong>-ar</strong> (<em>-aba, -abas, -ábamos, -aban</em>) y en los verbos terminados en <strong>-bir</strong> (excepto <em>hervir, servir, vivir</em>).</p>
+                </div>
+                <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:10px;">
+                    <button onclick="flashcardAcertada()">✅ Lo sabía</button>
+                    <button onclick="flashcardFallada()">❌ Lo olvidé</button>
+                </div>
+                <p style="font-size:13px; color:#64748b; margin-top:8px;">
+                    📊 Progreso: <span id="flashcardProgreso2">0</span> de <span id="flashcardTotal2">12</span> flashcards
+                </p>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- 5.1 EJERCICIOS V/B                                         -->
+        <!-- ========================================================== -->
+        <section id="ejercicios-v-b">
+            <h3>5.3 Ejercicios de aplicación: V y B</h3>
+
+            <div class="ejercicio">
+                <p>📝 Ejercicio 1: Elige la palabra adecuada para cada definición.</p>
+                <details style="margin-top:8px; cursor:pointer; color:#94a3b8;">
+                    <summary style="font-weight:bold; color:var(--secondary-color);">👆 Ver respuestas</summary>
+                    <div style="background:#0f172a; padding:12px; border-radius:8px; margin-top:8px; color:#e2e8f0; font-size:14px;">
+                        <p>a) Disgusto o pesar del bien ajeno → <strong>Envidia</strong> (con v)</p>
+                        <p>b) Extranjero o forastero → <strong>Advenedizo</strong> (con v)</p>
+                        <p>c) Modificador del verbo → <strong>Adverbio</strong> (con b)</p>
+                        <p>d) Registrar, indagar, inquirir → <strong>Investigar</strong> (con v)</p>
+                        <p>e) Infortunio, desgracia → <strong>Adversidad</strong> (con v)</p>
+                        <p>f) Hallar una cosa nueva → <strong>Inventar</strong> (con v)</p>
+                        <p>g) Engreirse, infundir vanidad → <strong>Envanecer</strong> (con v)</p>
+                        <p>h) Llegada → <strong>Advenimiento</strong> (con v)</p>
+                        <p>i) Irrumpir, entrar por fuerza → <strong>Invidir</strong> (con v)</p>
+                    </div>
+                </details>
+            </div>
+
+            <div class="ejercicio">
+                <p>📝 Ejercicio 2: Completa con <strong>va, ve, vi, vo</strong>.</p>
+                <details style="margin-top:8px; cursor:pointer; color:#94a3b8;">
+                    <summary style="font-weight:bold; color:var(--secondary-color);">👆 Ver respuestas</summary>
+                    <div style="background:#0f172a; padding:12px; border-radius:8px; margin-top:8px; color:#e2e8f0; font-size:14px;">
+                        <p>a) Pro<strong>fe</strong>sional</p>
+                        <p>b) Pro<strong>vo</strong>cativo</p>
+                        <p>c) Pri<strong>vi</strong>legio</p>
+                        <p>d) Pri<strong>va</strong>da</p>
+                        <p>e) Pro<strong>vi</strong>ncia</p>
+                        <p>f) Pro<strong>ve</strong>dor</p>
+                        <p>g) Pre<strong>va</strong>lecer</p>
+                        <p>h) Pro<strong>vi</strong>dencia</p>
+                    </div>
+                </details>
+            </div>
+
+            <div class="ejercicio">
+                <p>📝 Ejercicio 3: Completa con <strong>eva, eve, evi, evo</strong>.</p>
+                <details style="margin-top:8px; cursor:pointer; color:#94a3b8;">
+                    <summary style="font-weight:bold; color:var(--secondary-color);">👆 Ver respuestas</summary>
+                    <div style="background:#0f172a; padding:12px; border-radius:8px; margin-top:8px; color:#e2e8f0; font-size:14px;">
+                        <p>a) <strong>Evo</strong>lución</p>
+                        <p>b) <strong>Eve</strong>ntar</p>
+                        <p>c) <strong>Evi</strong>dir</p>
+                        <p>d) <strong>Eva</strong>luar</p>
+                        <p>e) <strong>Eve</strong>nto</p>
+                        <p>f) <strong>Eva</strong>cuación</p>
+                        <p>g) <strong>Evi</strong>dente</p>
+                        <p>h) <strong>Eve</strong>ngelio</p>
+                        <p>i) <strong>Eva</strong>cuar</p>
+                        <p>j) <strong>Evi</strong>sión</p>
+                        <p>k) <strong>Evo</strong>porar</p>
+                        <p>l) <strong>Eve</strong>ntual</p>
+                    </div>
+                </details>
+            </div>
+
+            <div class="ejercicio">
+                <p>📝 Ejercicio 4: Completa con <strong>b</strong> o <strong>v</strong> en el fragmento de la fábula <em>"La zorra y el busto"</em> de Samaniego.</p>
+                <details style="margin-top:8px; cursor:pointer; color:#94a3b8;">
+                    <summary style="font-weight:bold; color:var(--secondary-color);">👆 Ver respuestas</summary>
+                    <div style="background:#0f172a; padding:12px; border-radius:8px; margin-top:8px; color:#e2e8f0; font-size:14px;">
+                        <p>"Dijo la Zorra al <strong>bu</strong>sto después de olerlo: — Tu cabeza es hermosa, pero sin seso. Como este hay muchos, que aunque parecen hom<strong>bre</strong>s, solo son <strong>bus</strong>tos."</p>
+                    </div>
+                </details>
+            </div>
+
+            <div class="ejercicio">
+                <p>📝 Ejercicio 5: Completa con <strong>b</strong> o <strong>v</strong> en el fragmento de <em>"La Divina Comedia"</em> de Dante Alighieri.</p>
+                <details style="margin-top:8px; cursor:pointer; color:#94a3b8;">
+                    <summary style="font-weight:bold; color:var(--secondary-color);">👆 Ver respuestas</summary>
+                    <div style="background:#0f172a; padding:12px; border-radius:8px; margin-top:8px; color:#e2e8f0; font-size:14px;">
+                        <p>“Por mí se pasa a la ciudad doliente; por mí al a<strong>bis</strong>mo del tormento fiero; por mí a <strong>vi</strong>vir con la perdida gente.</p>
+                        <p>¡La justicia a mi autor mo<strong>vi</strong>ó se<strong>ve</strong>ro: Me hicieron el poder que a todo alcanza el sa<strong>be</strong>r sumo, y el amor primero!</p>
+                        <p>Antes de existir yo no hu<strong>bo</strong> creanza: la eterna solo, y eternal yo duro: ¡oh! Los que entráis, despejad toda la esperanza.”</p>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- 6. USO DE LA G Y J                                         -->
+        <!-- ========================================================== -->
+        <section id="uso-g-j">
+            <h2>6. Uso de la G y la J</h2>
+
+            <p>La <span class="letra">G</span> es la octava letra del abecedario. La <span class="letra">J</span> es la undécima.</p>
+
+            <!-- IMAGEN: Uso de la G -->
+            <div class="imagen-placeholder">
+                <img src="imagenes/lengua6.png"
+                    alt="Estructura interna del hueso: tejido compacto y esponjoso" 
+                    style="max-width:100%; border-radius:8px;">
+                    <p style="margin-top:8px; color:#94a3b8; font-size:13px;"></p>
+                🖼️ <strong>IMAGEN:</strong> Uso de la "G" (fig. 10 del PDF) - <em>Fuente: Elaborado según Ortega, 2005</em></p>
+            </div>
+
+            <h3>6.1 Reglas para el uso de la <span class="letra" style="font-size:20px;">G</span></h3>
+
+            <div class="regla">
+                <strong>Se escriben con <em>g</em>:</strong>
+                <ul>
+                    <li>Las palabras que comienzan con el prefijo <strong>geo-</strong>. Ejemplos: <em>geología, geometría</em>.</li>
+                    <li>Las palabras que terminan en <strong>-logía</strong> (tratado, estudio). Ejemplos: <em>biología, psicología</em>.</li>
+                    <li>Las palabras que terminan en <strong>-gogia, -gogía</strong>. Ejemplos: <em>demagogia, pedagogía</em>.</li>
+                    <li>Los verbos terminados en <strong>-ger, -gir, -igerar</strong> (excepto <em>tejer, crujir</em>). Ejemplos: <em>proteger, dirigir, aligerar</em>.</li>
+                    <li>Las palabras que terminan en <strong>-gía, -gío, -gión, -gioso, -algia</strong> (dolor). Ejemplos: <em>estrategia, litigio, región, contagioso, neuralgia</em> (excepto <em>apoplejía</em> y otras con -plejia).</li>
+                    <li>Las palabras que terminan en <strong>-gélico, -gésico, -gético, -gésimo, -gesimal</strong>. Ejemplos: <em>angélico, analgésico, apologético, trigésimo, sexagesimal</em>.</li>
+                    <li>Las palabras con la secuencia <strong>inge-</strong> en cualquier posición. Ejemplos: <em>ingerir, laringe</em>.</li>
+                </ul>
+            </div>
+
+            <!-- IMAGEN: Uso de la J -->
+            <div class="imagen-placeholder">
+                <img src="imagenes/lengua7.png"
+                    alt="Estructura interna del hueso: tejido compacto y esponjoso" 
+                    style="max-width:100%; border-radius:8px;">
+                    <p style="margin-top:8px; color:#94a3b8; font-size:13px;"></p>
+                🖼️ <strong>IMAGEN:</strong> Uso de la "J" (fig. 11 del PDF) - <em>Fuente: Elaborado según Ortega, 2005</em></p>
+            </div>
+
+            <h3>6.2 Reglas para el uso de la <span class="letra" style="font-size:20px;">J</span></h3>
+
+            <div class="regla">
+                <strong>Se escriben con <em>j</em>:</strong>
+                <ul>
+                    <li>Las palabras que terminan en <strong>-aje, -eje</strong> (sustantivos que indican acción o lugar). Ejemplos: <em>coraje, hereje, traje, viaje</em>.</li>
+                    <li>Las palabras que terminan en <strong>-jería</strong>. Ejemplos: <em>cerrajería, relojería</em>.</li>
+                    <li>Las palabras que terminan en <strong>-jero, -jera</strong> (oficios). Ejemplos: <em>cajero, mensajero, consejera</em>.</li>
+                    <li>Las formas de los verbos que en su infinitivo no tienen <strong>g</strong> ni <strong>j</strong> (como <em>decir, traer</em>). Ejemplos: <em>dije, traje</em>.</li>
+                    <li>Las palabras que empiezan con <strong>aje-</strong> y <strong>eje-</strong>. Ejemplos: <em>ajedrez, ejemplo, ejercicio</em>.</li>
+                    <li>Los verbos terminados en <strong>-jar, -jer, -jir</strong> (excepto <em>tejer, crujir</em>). Ejemplos: <em>hojear, tejer (excepto), crujir (excepto)</em>.</li>
+                    <li>Las palabras que comienzan con <strong>jue-</strong>, <strong>jui-</strong>, <strong>ju-</strong> (excepto <em>guitarra</em> y derivados). Ejemplos: <em>juego, juicio, justo</em>.</li>
+                </ul>
+            </div>
+
+            <div class="dato-curioso">
+                <p>📝 <strong>Ejemplo de confusión:</strong> <em>Gestionar</em> (con g) vs. <em>Justificar</em> (con j). También <em>coger</em> (con g, pero en algunos dialectos se pronuncia con j) y <em>cojer</em> (incorrecto).</p>
+            </div>
+
+            <!-- ========================================================== -->
+            <!-- FLASHCARD (3)                                               -->
+            <!-- ========================================================== -->
+            <div class="flashcard">
+                <h4>📇 Flashcard · Repaso Rápido</h4>
+                <p style="font-size:13px; color:#94a3b8; margin-bottom:10px;">💡 Toca la tarjeta para ver la respuesta. Luego indica si lo sabías o no.</p>
+                <div class="flashcard-inner" onclick="this.querySelector('.flashcard-respuesta').style.display='block'">
+                    <p><strong>"¿Cuándo se usa 'g' y cuándo 'j' en los verbos?"</strong></p>
+                    <p class="flashcard-respuesta" style="display:none;">Se usa <strong>g</strong> en verbos terminados en <strong>-ger, -gir</strong> (ej. <em>proteger, dirigir</em>) excepto <em>tejer, crujir</em>. Se usa <strong>j</strong> en verbos terminados en <strong>-jar, -jer, -jir</strong> (ej. <em>hojear, tejer</em>).</p>
+                </div>
+                <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:10px;">
+                    <button onclick="flashcardAcertada()">✅ Lo sabía</button>
+                    <button onclick="flashcardFallada()">❌ Lo olvidé</button>
+                </div>
+                <p style="font-size:13px; color:#64748b; margin-top:8px;">
+                    📊 Progreso: <span id="flashcardProgreso3">0</span> de <span id="flashcardTotal3">12</span> flashcards
+                </p>
+            </div>
+
+            <!-- Active Recall -->
+            <div class="active-recall">
+                <h4>❓ Active Recall</h4>
+                <p style="color:#cbd5e1;"><strong>¿Cuál es la excepción a la regla de los verbos terminados en -ger / -gir y -jer / -jir?</strong></p>
+                <details style="margin-top:10px; cursor:pointer; color:#94a3b8;">
+                    <summary style="font-weight:bold; color:#38bdf8;">👆 Ver respuesta</summary>
+                    <p style="color:#22c55e; margin-top:8px; padding:12px; background:#1e293b; border-radius:8px;">
+                        <em>Tejer</em> y <em>crujir</em> son excepciones: aunque terminan en <strong>-jer</strong> y <strong>-jir</strong>, se escriben con <strong>j</strong> (no con g). También <em>coger</em> se escribe con g, pero se pronuncia con j en algunos dialectos.
+                    </p>
+                </details>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- 6.1 EJERCICIOS G/J                                         -->
+        <!-- ========================================================== -->
+        <section id="ejercicios-g-j">
+            <h3>6.3 Ejercicios de aplicación: G y J</h3>
+
+            <div class="ejercicio">
+                <p>📝 Ejercicio 1: Completa con <strong>legi-</strong> o <strong>legis-</strong> según corresponda.</p>
+                <details style="margin-top:8px; cursor:pointer; color:#94a3b8;">
+                    <summary style="font-weight:bold; color:var(--secondary-color);">👆 Ver respuestas</summary>
+                    <div style="background:#0f172a; padding:12px; border-radius:8px; margin-top:8px; color:#e2e8f0; font-size:14px;">
+                        <p>a) <strong>Legi</strong>ta</p>
+                        <p>b) <strong>Legí</strong>timo</p>
+                        <p>c) <strong>Legis</strong>latura</p>
+                        <p>d) <strong>Legis</strong>timar</p>
+                        <p>e) <strong>Legi</strong>timidad</p>
+                        <p>f) <strong>Legi</strong>ble</p>
+                        <p>g) <strong>Legi</strong>ón</p>
+                        <p>h) <strong>Legis</strong>lador</p>
+                        <p>i) <strong>Legi</strong>lacio</p>
+                        <p>j) <strong>Legis</strong>lativo</p>
+                        <p>k) <strong>Legi</strong>lar</p>
+                        <p>l) <strong>Legis</strong>lador</p>
+                    </div>
+                </details>
+            </div>
+
+            <div class="ejercicio">
+                <p>📝 Ejercicio 2: Escribe tres palabras derivadas de cada verbo: <strong>contagiar, elogiar, presagiar, prestigiar, refugiar</strong>.</p>
+                <details style="margin-top:8px; cursor:pointer; color:#94a3b8;">
+                    <summary style="font-weight:bold; color:var(--secondary-color);">👆 Ver respuestas</summary>
+                    <div style="background:#0f172a; padding:12px; border-radius:8px; margin-top:8px; color:#e2e8f0; font-size:14px;">
+                        <p><strong>Contagiar:</strong> contagio, contagioso, contagiable.</p>
+                        <p><strong>Elogiar:</strong> elogio, elogiable, elogioso.</p>
+                        <p><strong>Presagiar:</strong> presagio, presagioso, presagiador.</p>
+                        <p><strong>Prestigiar:</strong> prestigio, prestigioso, prestigiador.</p>
+                        <p><strong>Refugiar:</strong> refugio, refugiado, refugiador.</p>
+                    </div>
+                </details>
+            </div>
+
+            <div class="ejercicio">
+                <p>📝 Ejercicio 3: Busca 8 palabras que comiencen con <strong>Eje-</strong>.</p>
+                <details style="margin-top:8px; cursor:pointer; color:#94a3b8;">
+                    <summary style="font-weight:bold; color:var(--secondary-color);">👆 Ver respuestas</summary>
+                    <div style="background:#0f172a; padding:12px; border-radius:8px; margin-top:8px; color:#e2e8f0; font-size:14px;">
+                        <p><strong>Ejemplo, ejercer, ejercicio, ejecutar, ejecutivo, ejemplar, ejemplificar, ejido.</strong></p>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- 7. USO DE LA H                                             -->
+        <!-- ========================================================== -->
+        <section id="uso-h">
+            <h2>7. Uso de la H</h2>
+
+            <p>La <span class="letra">H</span> es la novena letra del alfabeto. Es una letra <strong>muda</strong> en el español moderno (no tiene sonido).</p>
+
+            <!-- IMAGEN: Uso de la H -->
+            <div class="imagen-placeholder">
+                <img src="imagenes/lengua8.png"
+                    alt="Estructura interna del hueso: tejido compacto y esponjoso" 
+                    style="max-width:100%; border-radius:8px;">
+                    <p style="margin-top:8px; color:#94a3b8; font-size:13px;"></p>
+                🖼️ <strong>IMAGEN:</strong> Uso de la "H" (fig. 12 del PDF) - <em>Fuente: Elaborado según Ortega, 2005</em></p>
+            </div>
+
+            <h3>7.1 Reglas para el uso de la <span class="letra" style="font-size:20px;">H</span></h3>
+
+            <div class="regla">
+                <strong>Se escriben con <em>h</em>:</strong>
+                <ul>
+                    <li>Las palabras que empiezan con <strong>ia-</strong>, <strong>ie-</strong>, <strong>io-</strong>, <strong>iu-</strong> cuando forman diptongo (excepto cuando la h no es necesaria por etimología). Ejemplos: <em>hiato, hielo, hioides, hiu- (no hay muchas)</em>. Más común: <strong>hidro-</strong> (agua), <strong>hiper-</strong> (exceso), <strong>hipo-</strong> (debajo).</li>
+                    <li>Las palabras que comienzan con <strong>hecto-</strong> (cien), <strong>hemi-</strong> (mitad), <strong>hepta-</strong> (siete), <strong>hexa-</strong> (seis). Ejemplos: <em>hectárea, hemiciclo, heptágono, hexágono</em>.</li>
+                    <li>Las palabras que empiezan con <strong>hue-</strong>, <strong>hui-</strong>, <strong>hu-</strong>. Ejemplos: <em>hueso, huida, huérfano</em>.</li>
+                    <li>Las palabras que empiezan con <strong>hin-</strong> (cuando significa "de"), como <em>hinojo</em> (planta), o <strong>hin-</strong> en <em>hinchar</em>, <em>hincar</em>.</li>
+                    <li>Las formas de los verbos <strong>haber</strong>, <strong>hacer</strong>, <strong>hallar</strong>, <strong>hablar</strong>, <strong>hervir</strong>, <strong>hundir</strong> y sus derivados. Ejemplos: <em>he, ha, has, hay, haré, hice, hallé, hablé, hiervo, hundo</em>.</li>
+                    <li>Las palabras que comienzan con <strong>hum-</strong> (húmedo, humo), <strong>hur-</strong> (hurra, hurto), <strong>hol-</strong> (hola, hola).</li>
+                    <li>Las palabras que comienzan con <strong>hor-</strong> (hora, horror), <strong>hog-</strong> (hogar, hoguera).</li>
+                </ul>
+            </div>
+
+            <div class="dato-curioso">
+                <p>📌 <strong>Dato:</strong> La <strong>h</strong> es etimológica: muchas palabras que la llevan provienen del latín o del griego (ej. <em>hombre</em> del latín <em>homo</em>, <em>hermano</em> del latín <em>germanus</em>).</p>
+            </div>
+
+            <!-- ========================================================== -->
+            <!-- FLASHCARD (4)                                               -->
+            <!-- ========================================================== -->
+            <div class="flashcard">
+                <h4>📇 Flashcard · Repaso Rápido</h4>
+                <p style="font-size:13px; color:#94a3b8; margin-bottom:10px;">💡 Toca la tarjeta para ver la respuesta. Luego indica si lo sabías o no.</p>
+                <div class="flashcard-inner" onclick="this.querySelector('.flashcard-respuesta').style.display='block'">
+                    <p><strong>"¿Cuándo se usa 'h' en los verbos?"</strong></p>
+                    <p class="flashcard-respuesta" style="display:none;">Se usa <strong>h</strong> en todas las formas de los verbos <em>haber, hacer, hallar, hablar, hervir, hundir</em> y sus derivados (ej. <em>he, hice, hallé, hablo, hiervo, hundo</em>).</p>
+                </div>
+                <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:10px;">
+                    <button onclick="flashcardAcertada()">✅ Lo sabía</button>
+                    <button onclick="flashcardFallada()">❌ Lo olvidé</button>
+                </div>
+                <p style="font-size:13px; color:#64748b; margin-top:8px;">
+                    📊 Progreso: <span id="flashcardProgreso4">0</span> de <span id="flashcardTotal4">12</span> flashcards
+                </p>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- 7.1 EJERCICIOS H                                           -->
+        <!-- ========================================================== -->
+        <section id="ejercicios-h">
+            <h3>7.2 Ejercicios de aplicación: H</h3>
+
+            <div class="ejercicio">
+                <p>📝 Ejercicio 1: Elige la palabra adecuada para cada oración.</p>
+                <details style="margin-top:8px; cursor:pointer; color:#94a3b8;">
+                    <summary style="font-weight:bold; color:var(--secondary-color);">👆 Ver respuestas</summary>
+                    <div style="background:#0f172a; padding:12px; border-radius:8px; margin-top:8px; color:#e2e8f0; font-size:14px;">
+                        <p>a) La cédula de identidad de los recién nacidos llevará los nombres de los padres y la <strong>huella</strong> plantar del bebé.</p>
+                        <p>b) Los médicos levantan la <strong>huelga</strong> en Bolivia tras un acuerdo con el Gobierno.</p>
+                        <p>c) Este picaflor tan <strong>huidizo</strong> anida cerca de los 4.000 metros de altura. Es por eso que es sumamente difícil hallarlo revoloteando en un jardín.</p>
+                        <p>d) Este hotel brinda el mayor confort y eficiente atención al <strong>huésped</strong>, haciendo que este tenga una agradable estadía.</p>
+                        <p>e) La prueba más fehaciente del calentamiento global es la rapidez con la que se están reduciendo las capas de <strong>hielo</strong> en los Andes, verdadero barómetro geológico del planeta.</p>
+                        <p>f) Toda familia rural debe tener una <strong>huerta</strong> que le proporcione una adecuada cantidad de hortalizas y frutas frescas.</p>
+                    </div>
+                </details>
+            </div>
+
+            <div class="ejercicio">
+                <p>📝 Ejercicio 2: Ordena las palabras de acuerdo a su significado.</p>
+                <details style="margin-top:8px; cursor:pointer; color:#94a3b8;">
+                    <summary style="font-weight:bold; color:var(--secondary-color);">👆 Ver respuestas</summary>
+                    <div style="background:#0f172a; padding:12px; border-radius:8px; margin-top:8px; color:#e2e8f0; font-size:14px;">
+                        <p>a) Aumento del flujo de sangre a diferentes tejidos del cuerpo → <strong>Hiperemia</strong></p>
+                        <p>b) Parte de la mecánica que estudia los fluidos → <strong>Hidráulica</strong></p>
+                        <p>c) Incremento exagerado del tamaño de un órgano → <strong>Hipertrofia</strong></p>
+                        <p>d) Parte líquida del globo terráqueo → <strong>Hidrósfera</strong></p>
+                        <p>e) Descenso por debajo de lo normal de la temperatura del cuerpo → <strong>Hipotermia</strong></p>
+                        <p>f) Parte central e inferior del abdomen → <strong>Hipogastrio</strong></p>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- 8. AUTOEVALUACIÓN                                          -->
+        <!-- ========================================================== -->
+        <section id="autoevaluacion">
+            <h2>8. Preguntas de Autoevaluación</h2>
+
+            <div class="autoevaluacion">
+                <h3>📝 Preguntas del PDF</h3>
+                <ol style="list-style-type: decimal; padding-left: 20px;">
+                    <li><strong>Uno de los incisos es el correcto:</strong><br>
+                        a) Se emplea c en las palabras sobresdrújulas terminadas en -ice<br>
+                        b) Se escribe c ante e, i<br>
+                        c) Se escribe c en los sustantivos que terminan en -acer, -ecer, -ocer, -ucir.<br>
+                        d) Se escribe c los prefijos diminutivos -cito, -eito, -cico, -eico, -cillo, -eillo<br>
+                        e) Se escriben con c las palabras con prefijos -ición
+                    </li>
+                    <li><strong>A las unidades gráficas distintivas de las cuales se compone la escritura, se las denomina:</strong><br>
+                        a) grafemas<br> b) prefijos<br> c) afijos<br> d) fonemas<br> e) lexemas
+                    </li>
+                    <li><strong>Una de las siguientes palabras está escrita correctamente:</strong><br>
+                        a) hélise<br> b) agradeser<br> c) decimal<br> d) cansansio<br> e) paciencia
+                    </li>
+                    <li><strong>¿En cuál de las oraciones está escrita correctamente alguna de sus palabras?</strong><br>
+                        a) No me apetese ir a pasear contigo<br> b) La lluvia va a deslucir mucho la entrada universitaria<br> c) Huyeron todos los cómplises del delincuente<br> d) La separación de dos vocales se constituye en un hiato<br> e) Compraré unas tacitas para servir el café de la tarde
+                    </li>
+                    <li><strong>La palabra "burla" se escribe con b, porque:</strong><br>
+                        a) Es una forma del verbo que acaba en -buir<br> b) Es un adjetivo calificativo<br> c) Comienza con la sílaba bur-<br> d) Es una forma de los verbos terminados en -ar<br> e) Es una terminación en -urla
+                    </li>
+                    <li><strong>¿En cuál de los incisos está correctamente escrita la palabra?</strong><br>
+                        a) lisonjear<br> b) grangear<br> c) homenage<br> d) sutilesa<br> e) entristeser
+                    </li>
+                    <li><strong>Se escriben con "j":</strong><br>
+                        a) Todas las palabras que terminan en -sonjera<br> b) Las formas de los sustantivos terminados en -jar, -jer y -jir<br> c) Las formas de los verbos cuyos infinitivos no llevan g ni j<br> d) Todas las palabras que terminan en aje- y eje-<br> e) Las palabras que empiezan con el prefijo jero-
+                    </li>
+                    <li><strong>La palabra "Longevo" se escribe con "v" porque:</strong><br>
+                        a) Es una palabra que deriva de un verbo<br> b) Es un adjetivo calificativo<br> c) Termina en -evo<br> d) Es una palabra esdrújula terminada en -evo<br> e) Comienza con el prefijo lon
+                    </li>
+                    <li><strong>¿Cuál de los incisos es correcto?</strong><br>
+                        a) Se escriben con h las palabras que se escriben y pronuncian igual<br> b) Se escriben con h las palabras que comienzan con el diptongo ia- , ie-<br> c) Se escriben con h las palabras que significan humedad<br> d) Se escriben con h las palabras que comienzan con hena-<br> e) Se escriben con h las palabras que comienzan con el diptongo ai- , ei-
+                    </li>
+                    <li><strong>Uno de los enunciados es correcto:</strong><br>
+                        a) Las formas de los verbos haber, hacer no se escriben con h<br> b) Las palabras que empiezan por hindra- se escriben con h<br> c) Las palabras que empiezan por los diptongos eu- , iu- y oi- se escriben con h<br> d) Se escriben con h las palabras que comienzan con hinso- (sueño)<br> e) Se escribe con h las palabras que comienzan por hecto
+                    </li>
+                </ol>
+
+                <details style="margin-top:15px; cursor:pointer; color:#94a3b8;">
+                    <summary style="font-weight:bold; color:#38bdf8;">👆 Ver respuestas sugeridas</summary>
+                    <div style="background:#0f172a; padding:15px; border-radius:10px; margin-top:10px; color:#e2e8f0; font-size:14px;">
+                        <p><strong>1.</strong> c) Se escribe c en los sustantivos que terminan en <em>-acer, -ecer, -ocer, -ucir</em>.</p>
+                        <p><strong>2.</strong> a) grafemas</p>
+                        <p><strong>3.</strong> e) paciencia (las demás: hélice, agradecer, cansancio).</p>
+                        <p><strong>4.</strong> b) La lluvia va a deslucir mucho la entrada universitaria (las demás: apetece, cómplices, tácitas).</p>
+                        <p><strong>5.</strong> c) Comienza con la sílaba <em>bur-</em>.</p>
+                        <p><strong>6.</strong> a) lisonjear (las demás: granjear, homenaje, sutileza, entristecer).</p>
+                        <p><strong>7.</strong> b) Las formas de los sustantivos terminados en <em>-jar, -jer y -jir</em>.</p>
+                        <p><strong>8.</strong> c) Termina en <em>-evo</em>.</p>
+                        <p><strong>9.</strong> b) Se escriben con h las palabras que comienzan con el diptongo <em>ia-, ie-</em>.</p>
+                        <p><strong>10.</strong> e) Se escribe con h las palabras que comienzan por <em>hecto-</em>.</p>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- 9. MINI EXAMEN                                             -->
+        <!-- ========================================================== -->
+        <section id="examen">
+            <h2>9. Mini Examen (10 preguntas)</h2>
+            <p>Responde y haz clic en <strong>"Ver respuestas"</strong>.</p>
+
+            <div class="examen">
+                <!-- Pregunta 1 -->
+                <div class="pregunta">
+                    <p><strong>1. ¿Cuál es la grafía correcta para completar: "Ella es muy _incera"?</strong></p>
+                    <label><input type="radio" name="q1" value="0"> A) c</label>
+                    <label><input type="radio" name="q1" value="1"> B) s</label>
+                    <label><input type="radio" name="q1" value="2"> C) z</label>
+                    <label><input type="radio" name="q1" value="3"> D) x</label>
+                    <div class="respuesta-correcta" style="display:none;">✅ Correcta: B) s (sincera)</div>
+                </div>
+                <!-- Pregunta 2 -->
+                <div class="pregunta">
+                    <p><strong>2. ¿Qué regla aplica para escribir "nació" con "c"?</strong></p>
+                    <label><input type="radio" name="q2" value="0"> A) Termina en -ción</label>
+                    <label><input type="radio" name="q2" value="1"> B) Deriva de un verbo en -cer</label>
+                    <label><input type="radio" name="q2" value="2"> C) Es un sustantivo terminado en -z</label>
+                    <label><input type="radio" name="q2" value="3"> D) Lleva el prefijo -ción</label>
+                    <div class="respuesta-correcta" style="display:none;">✅ Correcta: A) Termina en -ción</div>
+                </div>
+                <!-- Pregunta 3 -->
+                <div class="pregunta">
+                    <p><strong>3. ¿Cuál es la escritura correcta de la palabra que significa "acción de evadir"?</strong></p>
+                    <label><input type="radio" name="q3" value="0"> A) evación</label>
+                    <label><input type="radio" name="q3" value="1"> B) evasión</label>
+                    <label><input type="radio" name="q3" value="2"> C) evación</label>
+                    <label><input type="radio" name="q3" value="3"> D) evacion</label>
+                    <div class="respuesta-correcta" style="display:none;">✅ Correcta: B) evasión</div>
+                </div>
+                <!-- Pregunta 4 -->
+                <div class="pregunta">
+                    <p><strong>4. ¿En qué caso se usa "v" en lugar de "b"?</strong></p>
+                    <label><input type="radio" name="q4" value="0"> A) En el pretérito imperfecto de -ar</label>
+                    <label><input type="radio" name="q4" value="1"> B) En palabras que empiezan con bu-</label>
+                    <label><input type="radio" name="q4" value="2"> C) En palabras que terminan en -bilidad</label>
+                    <label><input type="radio" name="q4" value="3"> D) En adjetivos que terminan en -iva</label>
+                    <div class="respuesta-correcta" style="display:none;">✅ Correcta: D) En adjetivos que terminan en -iva</div>
+                </div>
+                <!-- Pregunta 5 -->
+                <div class="pregunta">
+                    <p><strong>5. ¿Cuál es la grafía correcta para el verbo "te_er" (acción de hilar)?</strong></p>
+                    <label><input type="radio" name="q5" value="0"> A) g</label>
+                    <label><input type="radio" name="q5" value="1"> B) j</label>
+                    <label><input type="radio" name="q5" value="2"> C) c</label>
+                    <label><input type="radio" name="q5" value="3"> D) s</label>
+                    <div class="respuesta-correcta" style="display:none;">✅ Correcta: B) j (tejer)</div>
+                </div>
+                <!-- Pregunta 6 -->
+                <div class="pregunta">
+                    <p><strong>6. ¿Qué terminación lleva la palabra "relo_ería"?</strong></p>
+                    <label><input type="radio" name="q6" value="0"> A) gería</label>
+                    <label><input type="radio" name="q6" value="1"> B) jería</label>
+                    <label><input type="radio" name="q6" value="2"> C) geria</label>
+                    <label><input type="radio" name="q6" value="3"> D) jeria</label>
+                    <div class="respuesta-correcta" style="display:none;">✅ Correcta: B) jería (relojería)</div>
+                </div>
+                <!-- Pregunta 7 -->
+                <div class="pregunta">
+                    <p><strong>7. ¿Cuándo se escribe "h" al principio de palabra?</strong></p>
+                    <label><input type="radio" name="q7" value="0"> A) En todas las palabras que empiezan con vocal</label>
+                    <label><input type="radio" name="q7" value="1"> B) En formas de los verbos haber, hacer, hallar</label>
+                    <label><input type="radio" name="q7" value="2"> C) En palabras que empiezan con el prefijo in-</label>
+                    <label><input type="radio" name="q7" value="3"> D) En todas las palabras que empiezan con e-</label>
+                    <div class="respuesta-correcta" style="display:none;">✅ Correcta: B) En formas de los verbos haber, hacer, hallar</div>
+                </div>
+                <!-- Pregunta 8 -->
+                <div class="pregunta">
+                    <p><strong>8. ¿Cuál es la forma correcta de la palabra "co_er" (tomar alimento)?</strong></p>
+                    <label><input type="radio" name="q8" value="0"> A) coger</label>
+                    <label><input type="radio" name="q8" value="1"> B) cojer</label>
+                    <label><input type="radio" name="q8" value="2"> C) coxer</label>
+                    <label><input type="radio" name="q8" value="3"> D) coser</label>
+                    <div class="respuesta-correcta" style="display:none;">✅ Correcta: A) coger</div>
+                </div>
+                <!-- Pregunta 9 -->
+                <div class="pregunta">
+                    <p><strong>9. ¿Qué letra completa correctamente "deslu_ir"?</strong></p>
+                    <label><input type="radio" name="q9" value="0"> A) c</label>
+                    <label><input type="radio" name="q9" value="1"> B) s</label>
+                    <label><input type="radio" name="q9" value="2"> C) z</label>
+                    <label><input type="radio" name="q9" value="3"> D) x</label>
+                    <div class="respuesta-correcta" style="display:none;">✅ Correcta: A) c (deslucir)</div>
+                </div>
+                <!-- Pregunta 10 -->
+                <div class="pregunta">
+                    <p><strong>10. ¿Cuál es la grafía correcta para la palabra "ra_ón"?</strong></p>
+                    <label><input type="radio" name="q10" value="0"> A) c</label>
+                    <label><input type="radio" name="q10" value="1"> B) s</label>
+                    <label><input type="radio" name="q10" value="2"> C) z</label>
+                    <label><input type="radio" name="q10" value="3"> D) x</label>
+                    <div class="respuesta-correcta" style="display:none;">✅ Correcta: C) z (razón)</div>
+                </div>
+
+                <button onclick="corregirExamen()">✅ Ver respuestas</button>
+                <div id="resultadoExamen" style="margin-top:15px; font-weight:bold;"></div>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- CUADRO RESUMEN                                              -->
+        <!-- ========================================================== -->
+        <section id="cuadro-resumen" style="margin-top:30px;">
+            <h2>📊 Cuadro Resumen: Reglas de Grafemática</h2>
+            <div style="background:#1e293b; border-radius:14px; padding:16px; overflow-x:auto;">
+                <table style="width:100%; border-collapse:collapse; color:#e2e8f0; font-size:13px;">
+                    <thead>
+                        <tr style="background:#0f172a; color:#38bdf8;">
+                            <th style="padding:8px; border:1px solid #334155;">Letra(s)</th>
+                            <th style="padding:8px; border:1px solid #334155;">Regla principal</th>
+                            <th style="padding:8px; border:1px solid #334155;">Ejemplo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td style="padding:6px; border:1px solid #334155;"><strong>C</strong></td><td style="padding:6px; border:1px solid #334155;">Terminaciones -ción, -cia, -cio, verbos -cer, -cir</td><td style="padding:6px; border:1px solid #334155;"><em>canción, gracia, conocer</em></td></tr>
+                        <tr><td style="padding:6px; border:1px solid #334155;"><strong>S</strong></td><td style="padding:6px; border:1px solid #334155;">Terminaciones -és, -esa, -ismo, -ista, -oso, -osa</td><td style="padding:6px; border:1px solid #334155;"><em>francés, cristianismo, hermosa</em></td></tr>
+                        <tr><td style="padding:6px; border:1px solid #334155;"><strong>Z</strong></td><td style="padding:6px; border:1px solid #334155;">Terminaciones -anza, -azo, -eza, -ez, verbos -izar</td><td style="padding:6px; border:1px solid #334155;"><em>esperanza, balazo, tristeza</em></td></tr>
+                        <tr><td style="padding:6px; border:1px solid #334155;"><strong>V</strong></td><td style="padding:6px; border:1px solid #334155;">Palabras con eva-, eve-, evi-, evo-, terminaciones -ivo, -iva</td><td style="padding:6px; border:1px solid #334155;"><em>evitar, activo, nueva</em></td></tr>
+                        <tr><td style="padding:6px; border:1px solid #334155;"><strong>B</strong></td><td style="padding:6px; border:1px solid #334155;">Prefijos bu-, bur-, bus-, terminaciones -bilidad, verbos -bir</td><td style="padding:6px; border:1px solid #334155;"><em>bueno, habilidad, escribir</em></td></tr>
+                        <tr><td style="padding:6px; border:1px solid #334155;"><strong>G</strong></td><td style="padding:6px; border:1px solid #334155;">Terminaciones -logía, -gía, -gión, verbos -ger, -gir</td><td style="padding:6px; border:1px solid #334155;"><em>biología, región, proteger</em></td></tr>
+                        <tr><td style="padding:6px; border:1px solid #334155;"><strong>J</strong></td><td style="padding:6px; border:1px solid #334155;">Terminaciones -aje, -eje, -jería, verbos -jar, -jer, -jir</td><td style="padding:6px; border:1px solid #334155;"><em>coraje, relojería, hojear</em></td></tr>
+                        <tr><td style="padding:6px; border:1px solid #334155;"><strong>H</strong></td><td style="padding:6px; border:1px solid #334155;">Formas de haber, hacer, hallar; palabras con hue-, hie-, etc.</td><td style="padding:6px; border:1px solid #334155;"><em>he, hice, hueso, hielo</em></td></tr>
+                    </tbody>
+                </table>
+                <p style="text-align:center; color:#94a3b8; font-size:12px; margin-top:10px;">📋 Fuente: elaboración propia basada en el PDF</p>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- FEYNMAN                                                    -->
+        <!-- ========================================================== -->
+        <section id="feynman-final">
+            <div class="feynman" style="margin-top:30px;">
+                <h4>🗣️ Explica este tema (Método Feynman)</h4>
+                <p><em>"Imagina que le enseñas a un niño de 5 años: ¿por qué a veces se usa 'c' y otras 's' o 'z'?"</em></p>
+                <textarea id="feynmanTexto" placeholder="Escribe tu explicación aquí..."></textarea>
+                <button onclick="guardarFeynman()">💾 Guardar explicación</button>
+                <p id="feynmanGuardado" style="color:#22c55e; margin-top:8px; display:none;">✅ Explicación guardada</p>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- REFERENCIAS BIBLIOGRÁFICAS                                 -->
+        <!-- ========================================================== -->
+        <section id="referencias">
+            <h2>📚 Referencias Bibliográficas</h2>
+            <div class="referencias">
+                <ul style="list-style-type: none; padding-left: 0;">
+                    <li>1. Academia Boliviana de la Lengua. (2014). <em>La ortografía a tu alcance. Grafemática I</em>. La Paz: Luna Llena S.A.</li>
+                    <li>2. Real Academia Española. (2010). <em>Ortografía de la Lengua Española</em>. Madrid: Asociación de Academias de la Lengua Española.</li>
+                    <li>3. Ortega, W. (2005). <em>Ortografía Programada</em> (2ª ed.). México: McGraw Hill.</li>
+                    <li>4. Forgione, J. D. (1993). <em>Ortografía Intuitiva</em> (24ª ed.). Buenos Aires: Kapelusz.</li>
+                    <li>5. Miranda Campos, A. <em>Comunicación, Ortografía, Verbos y Redacción</em>. Alfa Editores.</li>
+                    <li>6. Kipus editores. (2009). <em>Literatura y Comunicación</em> (3 Secundaria, 2ª ed.). Cochabamba: Grupo Editorial Kipus.</li>
+                    <li>7. Amusquivar Fernández, L. (2013). <em>Grafemática</em>. La Paz: Artes Gráficas Catacora.</li>
+                    <li>8. Academia Boliviana de la Lengua. (2014). <em>La ortografía a tu alcance. Grafemática II, IV, VI, VII, IX, XII, XV</em>. La Paz: Luna Llena S.A.</li>
+                </ul>
+                <p style="color:#94a3b8; font-size:12px; margin-top:10px; text-align:center;">
+                    📖 Estas referencias sustentan el contenido desarrollado en esta página.
+                </p>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- MENÚ DE TEMAS                                              -->
+        <!-- ========================================================== -->
+        <div style="text-align:center; margin-top:30px; padding:20px; border-top:2px solid #334155;">
+            <a href="../temas.html" class="btn-menu" style="
+                display:inline-block;
+                padding:12px 35px;
+                background:var(--primary-color);
+                color:white;
+                border-radius:10px;
+                font-weight:600;
+                text-decoration:none;
+                transition:0.3s;
+            ">📋 Menú de temas</a>
+        </div>
+
+    </main>
+</div>
+
+<!-- ============================================================ -->
+<!-- 4. FOOTER                                                     -->
+<!-- ============================================================ -->
+<footer class="footer-global">
+    <p>📖 LinguaStudy · Simulador de Estudio · 2026</p>
+</footer>
+
+<!-- ============================================================ -->
+<!-- 5. JAVASCRIPT                                                 -->
+<!-- ============================================================ -->
+<script>
+
+    // ========================================================
+    // 1. PROGRESO
+    // ========================================================
+    let progreso = 0;
+    const secciones = document.querySelectorAll('.contenido > section, .contenido > section section');
+    const barra = document.getElementById('barraProgreso');
+    const porcentajeTexto = document.getElementById('porcentajeProgreso');
+
+    function actualizarProgreso() {
+        let vistas = 0;
+        secciones.forEach(sec => {
+            const rect = sec.getBoundingClientRect();
+            if (rect.top < window.innerHeight * 0.7) vistas++;
+        });
+        progreso = Math.round((vistas / secciones.length) * 100);
+        barra.style.width = progreso + '%';
+        porcentajeTexto.textContent = progreso;
+    }
+
+    window.addEventListener('scroll', actualizarProgreso);
+    window.addEventListener('load', actualizarProgreso);
+
+    // ========================================================
+    // 2. FLASHCARDS (12 en total)
+    // ========================================================
+    let flashcardsAcertadas = 0;
+    let flashcardsTotales = 0;
+    let totalFlashcards = 12;
+
+    function actualizarFlashcardsGlobal() {
+        document.getElementById('flashcardsCompletadas').textContent = flashcardsAcertadas;
+        document.querySelectorAll('[id^="flashcardProgreso"]').forEach(el => {
+            el.textContent = flashcardsAcertadas;
+        });
+        document.querySelectorAll('[id^="flashcardTotal"]').forEach(el => {
+            el.textContent = totalFlashcards;
+        });
+    }
+
+    function flashcardAcertada() {
+        flashcardsAcertadas++;
+        flashcardsTotales++;
+        actualizarFlashcardsGlobal();
+        alert('✅ ¡Bien!');
+    }
+
+    function flashcardFallada() {
+        flashcardsTotales++;
+        actualizarFlashcardsGlobal();
+        alert('❌ Revísalo después.');
+    }
+
+    actualizarFlashcardsGlobal();
+
+    // ========================================================
+    // 3. FEYNMAN
+    // ========================================================
+    function guardarFeynman() {
+        const texto = document.getElementById('feynmanTexto').value;
+        if (texto.trim().length > 0) {
+            localStorage.setItem('feynman_grafematica', texto);
+            document.getElementById('feynmanGuardado').style.display = 'block';
+            setTimeout(() => {
+                document.getElementById('feynmanGuardado').style.display = 'none';
+            }, 3000);
+        } else {
+            alert('✍️ Escribe algo antes de guardar.');
+        }
+    }
+
+    // ========================================================
+    // 4. MINI EXAMEN
+    // ========================================================
+    function corregirExamen() {
+        const preguntas = document.querySelectorAll('.pregunta');
+        let correctas = 0;
+        const respuestasCorrectas = [1, 0, 1, 3, 1, 1, 1, 0, 0, 2];
+
+        preguntas.forEach((p, i) => {
+            const seleccionada = p.querySelector('input:checked');
+            const respuestaDiv = p.querySelector('.respuesta-correcta');
+            respuestaDiv.style.display = 'block';
+
+            if (seleccionada && parseInt(seleccionada.value) === respuestasCorrectas[i]) {
+                correctas++;
+                seleccionada.parentElement.style.color = '#22c55e';
+            } else if (seleccionada) {
+                seleccionada.parentElement.style.color = '#ef4444';
+            }
+        });
+
+        document.getElementById('resultadoExamen').textContent =
+            `📊 Resultado: ${correctas}/10 correctas (${(correctas/10)*100}%)`;
+    }
+
+    // ========================================================
+    // 5. POMODORO
+    // ========================================================
+    let pomodoroActivo = false;
+    let pomodoroTiempo = 25 * 60;
+    let pomodoroIntervalo = null;
+    let pomodoroContador = 1;
+
+    function actualizarPomodoroDisplay() {
+        const min = String(Math.floor(pomodoroTiempo / 60)).padStart(2, '0');
+        const seg = String(pomodoroTiempo % 60).padStart(2, '0');
+        document.getElementById('pomodoroMinutos').textContent = min;
+        document.getElementById('pomodoroSegundos').textContent = seg;
+    }
+
+    function iniciarPomodoro() {
+        if (pomodoroActivo) return;
+        pomodoroActivo = true;
+        pomodoroIntervalo = setInterval(() => {
+            pomodoroTiempo--;
+            actualizarPomodoroDisplay();
+            if (pomodoroTiempo <= 0) {
+                clearInterval(pomodoroIntervalo);
+                pomodoroActivo = false;
+                alert('⏰ ¡Tiempo completado! Descansa 5 minutos.');
+                pomodoroContador++;
+                document.getElementById('pomodoroContador').textContent = pomodoroContador;
+                pomodoroTiempo = 25 * 60;
+                actualizarPomodoroDisplay();
+            }
+        }, 1000);
+    }
+
+    function pausarPomodoro() {
+        clearInterval(pomodoroIntervalo);
+        pomodoroActivo = false;
+    }
+
+    function reiniciarPomodoro() {
+        clearInterval(pomodoroIntervalo);
+        pomodoroActivo = false;
+        pomodoroTiempo = 25 * 60;
+        actualizarPomodoroDisplay();
+    }
+
+    // ========================================================
+    // 6. ÍNDICE - RESALTADO DE SECCIÓN ACTIVA
+    // ========================================================
+    const enlaces = document.querySelectorAll('.indice a');
+
+    window.addEventListener('scroll', () => {
+        let actual = '';
+        secciones.forEach(sec => {
+            const rect = sec.getBoundingClientRect();
+            if (rect.top < 200) {
+                actual = sec.getAttribute('id');
+            }
+        });
+        enlaces.forEach(enlace => {
+            enlace.parentElement.classList.remove('activo');
+            if (enlace.getAttribute('href') === '#' + actual) {
+                enlace.parentElement.classList.add('activo');
+            }
+        });
+    });
+
+    // ========================================================
+    // 7. SCROLL SUAVE
+    // ========================================================
+    document.querySelectorAll('.indice a').forEach(enlace => {
+        enlace.addEventListener('click', (e) => {
+            e.preventDefault();
+            const target = document.querySelector(enlace.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+
+    // ========================================================
+    // 8. TIEMPO DE ESTUDIO (simulado)
+    // ========================================================
+    let tiempoEstudio = 0;
+    setInterval(() => {
+        tiempoEstudio++;
+        document.getElementById('tiempoEstudio').textContent = tiempoEstudio;
+    }, 60000);
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1653 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Química - Tema 3: Modelo Atómico Actual y Aplicaciones</title>
+    <link rel="stylesheet" href="tema-base.css">
+    <style>
+        /* ================================================================
+           PERSONALIZACIÓN PARA QUÍMICA (TEMA 3)
+           ================================================================ */
+        :root {
+            --primary-color: #7c3aed;    /* Púrpura */
+            --secondary-color: #a78bfa;  /* Púrpura claro */
+            --accent-color: #8b5cf6;
+        }
+
+        .tema-header h1::before { content: "⚗️ "; }
+        .indice ul li.activo a { background: var(--primary-color); border-left-color: var(--secondary-color); }
+        .barra-interna { background: linear-gradient(90deg, var(--primary-color), var(--secondary-color)); }
+        .logo { color: var(--secondary-color); }
+        .nav-global a:hover { color: var(--secondary-color); background: #334155; }
+        .contenido h2 { color: var(--secondary-color); }
+        .indice h3 { color: var(--secondary-color); }
+        .flashcard h4 { color: var(--secondary-color); }
+        .examen button { background: var(--primary-color); }
+        .examen button:hover { background: #6d28d9; }
+        .pomodoro h3 { color: var(--primary-color); }
+        .pomodoro-timer { color: var(--secondary-color); }
+        .mapa-mental h4 { color: var(--secondary-color); }
+        .mapa-nodo.principal { background: var(--primary-color); }
+
+        .definicion-destacada {
+            background: #1e293b;
+            border-left: 4px solid var(--secondary-color);
+            padding: 16px 20px;
+            border-radius: 12px;
+            margin: 16px 0;
+        }
+        .definicion-destacada p { margin: 0; color: #f1f5f9; }
+        .definicion-destacada strong { color: var(--secondary-color); }
+
+        .dato-curioso {
+            background: #0f172a;
+            border: 1px solid var(--secondary-color);
+            border-radius: 12px;
+            padding: 14px 18px;
+            margin: 16px 0;
+        }
+        .dato-curioso p { margin: 0; color: #cbd5e1; }
+        .dato-curioso strong { color: var(--secondary-color); }
+
+        .autoevaluacion {
+            background: #1e293b;
+            border: 2px solid var(--secondary-color);
+            border-radius: 14px;
+            padding: 20px;
+            margin: 25px 0;
+        }
+        .autoevaluacion h3 { color: var(--secondary-color); }
+        .autoevaluacion li { padding: 8px 0; border-bottom: 1px solid #334155; color: #cbd5e1; }
+        .autoevaluacion li:last-child { border-bottom: none; }
+        .autoevaluacion li strong { color: #f1f5f9; }
+
+        .referencias {
+            background: #0f172a;
+            border-left: 4px solid var(--secondary-color);
+            border-radius: 14px;
+            padding: 20px;
+            margin: 25px 0;
+        }
+        .referencias li { font-size: 13px; color: #94a3b8; margin-bottom: 6px; }
+        .referencias h4 { color: var(--secondary-color); margin-bottom: 12px; }
+
+        .active-recall {
+            background: #0f172a;
+            border: 2px solid #ef4444;
+            border-radius: 14px;
+            padding: 20px;
+            margin: 25px 0;
+        }
+        .active-recall h4 { color: #ef4444; }
+
+        .resumen-rapido { border-left: 5px solid var(--secondary-color) !important; }
+
+        .tabla-fila span:first-child { color: var(--secondary-color); min-width: 150px; }
+        .tabla-fila span:nth-child(2) { color: #e2e8f0; flex: 2; }
+
+        .tabla-compleja {
+            overflow-x: auto;
+            margin: 16px 0;
+        }
+        .tabla-compleja table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+            color: #e2e8f0;
+            background: #0f172a;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .tabla-compleja th {
+            background: #1e293b;
+            color: var(--secondary-color);
+            padding: 10px 12px;
+            text-align: left;
+            border-bottom: 2px solid #334155;
+        }
+        .tabla-compleja td {
+            padding: 8px 12px;
+            border-bottom: 1px solid #334155;
+        }
+        .tabla-compleja tr:last-child td { border-bottom: none; }
+        .tabla-compleja strong { color: var(--secondary-color); }
+
+        @media (max-width: 768px) {
+            .tabla-fila { flex-direction: column; }
+            .tabla-fila span { min-width: auto; }
+        }
+
+        /* Estilos para fórmulas y ecuaciones */
+        .formula {
+            background: #0f172a;
+            border-radius: 10px;
+            padding: 12px 18px;
+            margin: 12px 0;
+            text-align: center;
+            font-size: 18px;
+            color: #f1f5f9;
+            border: 1px solid #334155;
+        }
+        .formula strong { color: var(--secondary-color); }
+        .formula .highlight { color: var(--secondary-color); font-weight: bold; }
+
+        /* Estilo para notación de configuración electrónica */
+        .config-electronica {
+            background: #0f172a;
+            border-radius: 10px;
+            padding: 12px 18px;
+            margin: 12px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 16px;
+            color: #f1f5f9;
+            border: 1px solid var(--secondary-color);
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ============================================================ -->
+<!-- 1. HEADER GLOBAL                                              -->
+<!-- ============================================================ -->
+<header class="header-global">
+    <div class="logo">⚗️ ChemStudy</div>
+    <nav class="nav-global">
+        <a href="../index.html">🏠 Inicio</a>
+        <a href="../temas.html">📚 Temas</a>
+        <a href="../Primer mini examen/examenGUjaja.html">📝 Examen</a>
+    </nav>
+</header>
+
+<!-- ============================================================ -->
+<!-- 2. PROGRESO DEL TEMA                                          -->
+<!-- ============================================================ -->
+<div class="tema-header">
+    <h1>Química - Tema 3: El modelo atómico actual y sus aplicaciones</h1>
+    <div class="progreso">
+        <span>Progreso: <span id="porcentajeProgreso">0</span>%</span>
+        <div class="barra">
+            <div class="barra-interna" id="barraProgreso" style="width: 0%;"></div>
+        </div>
+    </div>
+    <div class="tema-meta">
+        <span>⏱️ <span id="tiempoEstudio">0</span> min estudiados</span>
+        <span>📇 <span id="flashcardsCompletadas">0</span> flashcards</span>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- 3. CUERPO: ÍNDICE + CONTENIDO                                -->
+<!-- ============================================================ -->
+<div class="contenedor-estudio">
+
+    <!-- ===================== -->
+    <!-- 3.1 ÍNDICE (sticky)   -->
+    <!-- ===================== -->
+    <aside class="indice">
+        <h3>📌 Índice</h3>
+        <ul>
+            <li class="activo"><a href="#resumen">⭐ Resumen</a></li>
+            <li><a href="#pomodoro">⏱️ Pomodoro</a></li>
+            <li><a href="#introduccion">1. Introducción</a></li>
+            <li><a href="#antecedentes">2. Antecedentes históricos</a></li>
+            <li><a href="#dalton">2.1 Modelo de Dalton</a></li>
+            <li><a href="#thomson">2.2 Modelo de Thomson</a></li>
+            <li><a href="#rutherford">2.3 Modelo de Rutherford</a></li>
+            <li><a href="#proton">2.4 Descubrimiento del protón</a></li>
+            <li><a href="#neutron">2.5 Descubrimiento del neutrón</a></li>
+            <li><a href="#modelo-actual">3. Modelo atómico actual</a></li>
+            <li><a href="#bohr">3.1 Modelo de Bohr</a></li>
+            <li><a href="#sommerfeld">3.2 Modelo de Sommerfeld</a></li>
+            <li><a href="#schrodinger">3.3 Modelo de Schrödinger</a></li>
+            <li><a href="#propiedades">4. Propiedades de los átomos</a></li>
+            <li><a href="#isotopos">5. Isótopos, isóbaros, isótonos</a></li>
+            <li><a href="#cuanticos">6. Números cuánticos</a></li>
+            <li><a href="#configuracion">7. Configuración electrónica</a></li>
+            <li><a href="#tabla-periodica">8. Tabla periódica</a></li>
+            <li><a href="#propiedades-periodicas">9. Propiedades periódicas</a></li>
+            <li><a href="#autoevaluacion">10. Autoevaluación</a></li>
+            <li><a href="#examen">11. Mini Examen</a></li>
+            <li><a href="#cuadro-resumen">📊 Cuadro resumen</a></li>
+            <li><a href="#referencias">📚 Referencias</a></li>
+        </ul>
+    </aside>
+
+    <!-- ===================== -->
+    <!-- 3.2 CONTENIDO          -->
+    <!-- ===================== -->
+    <main class="contenido">
+
+        <!-- ========================================================== -->
+        <!-- RESUMEN RÁPIDO                                              -->
+        <!-- ========================================================== -->
+        <section id="resumen" class="resumen-rapido">
+            <h2>⭐ Resumen Rápido</h2>
+            <p><strong>Modelo atómico actual y aplicaciones</strong> — evolución histórica del átomo hasta el modelo cuántico actual.</p>
+            <ul>
+                <li><strong>Dalton (1803):</strong> átomo indivisible, esfera maciza.</li>
+                <li><strong>Thomson (1904):</strong> descubrió el electrón (e⁻), modelo "budín de pasas".</li>
+                <li><strong>Rutherford (1911):</strong> descubrió el núcleo atómico (protón), átomo con espacio vacío.</li>
+                <li><strong>Bohr (1913):</strong> electrones en niveles de energía cuantizados, saltos cuánticos.</li>
+                <li><strong>Schrödinger (1926):</strong> modelo cuántico, orbitales y nubes de probabilidad, números cuánticos (n, l, m, m<sub>s</sub>).</li>
+                <li><strong>Partículas subatómicas:</strong> electrón (e⁻), protón (p⁺), neutrón (n⁰).</li>
+                <li><strong>Configuración electrónica:</strong> distribución de electrones en orbitales según Aufbau, Pauli y Hund.</li>
+                <li><strong>Tabla periódica:</strong> organizada por número atómico (Z), períodos y grupos, con propiedades periódicas (radio, electronegatividad, energía de ionización, afinidad electrónica).</li>
+            </ul>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- POMODORO                                                    -->
+        <!-- ========================================================== -->
+        <section id="pomodoro" class="pomodoro">
+            <h3>⏱️ Pomodoro · Enfoque de estudio</h3>
+            <p style="color:#94a3b8; font-size:14px; margin-bottom:12px;">
+                Estudia por 25 minutos, descansa 5. Repite 4 ciclos y toma un descanso largo de 15-30 min.
+            </p>
+            <div class="pomodoro-timer">
+                <span id="pomodoroMinutos">25</span>:<span id="pomodoroSegundos">00</span>
+            </div>
+            <div class="pomodoro-botones">
+                <button onclick="iniciarPomodoro()">▶ Iniciar</button>
+                <button onclick="pausarPomodoro()">⏸ Pausar</button>
+                <button onclick="reiniciarPomodoro()">⏹ Reiniciar</button>
+            </div>
+            <p>🍅 Pomodoro #<span id="pomodoroContador">1</span> de hoy</p>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- 1. INTRODUCCIÓN                                            -->
+        <!-- ========================================================== -->
+        <section id="introduccion">
+            <h2>1. Introducción</h2>
+            <p>Desde la antigua Grecia, Leucipo y Demócrito de Abdera ya plantearon la idea del átomo, aunque fue refutada por Aristóteles. No fue hasta el siglo XVIII cuando los químicos aceptaron la teoría corpuscular (partículas microscópicas e impenetrables con movimiento). En el siglo XIX, la revolución química con los aportes de Helmont, Boyle, Priestley y Lavoisier abolió la teoría del flogisto.</p>
+            <p>La <strong>segunda revolución química</strong> comenzó con la <strong>teoría atómica de Dalton</strong>, quien interpretó, analizó e integró las leyes ponderales de la materia.</p>
+            <p>Un <strong>cuerpo</strong> es una porción limitada de materia, divisible mecánicamente (trituración, pulverización) en partículas visibles. Dividiendo más se obtienen <strong>moléculas</strong> (cantidad mínima de materia que existe por sí sola y conserva las propiedades de la sustancia). Dividiendo aún más se llega al <strong>átomo</strong>, límite de divisibilidad por medios químicos. Hoy sabemos que el átomo se puede dividir en <strong>partículas subatómicas</strong> (electrones, protones, neutrones, fotones, positrones, quarks).</p>
+            <div class="dato-curioso">
+                <p>💡 <strong>Dato:</strong> Actualmente se conocen más de 200 partículas subatómicas, aunque las más relevantes para la química son el electrón, protón y neutrón.</p>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- 2. ANTECEDENTES HISTÓRICOS                                 -->
+        <!-- ========================================================== -->
+        <section id="antecedentes">
+            <h2>2. Antecedentes históricos del modelo atómico</h2>
+
+            <!-- IMAGEN: Evolución de los modelos atómicos -->
+            <div class="imagen-placeholder">
+                <img src="imagenes/quimi1.png"
+                    alt="Estructura interna del hueso: tejido compacto y esponjoso" 
+                    style="max-width:100%; border-radius:8px;">
+                    <p style="margin-top:8px; color:#94a3b8; font-size:13px;"></p>
+                <p>🖼️ <strong>IMAGEN:</strong> Evolución de los modelos atómicos (fig. 1 del PDF) - <em>Fuente: Características del Modelo Atómico de Dalton</em></p>
+            </div>
+
+            <div class="dato-curioso">
+                <p>📜 <strong>Contexto histórico:</strong> Las leyes ponderales (Lavoisier, Proust, Dalton) sentaron las bases de la estequiometría y la teoría atómica moderna.</p>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- 2.1 MODELO DE DALTON                                       -->
+        <!-- ========================================================== -->
+        <section id="dalton">
+            <h3>2.1 Modelo atómico de Dalton (1803)</h3>
+
+            <p><strong>John Dalton</strong> (1766-1844) postuló la <strong>"Ley de las proporciones múltiples"</strong>, que establece que los elementos se pueden combinar en más de una proporción para formar compuestos distintos, y las proporciones de los elementos presentes en estos compuestos se expresan en números enteros y sencillos. Esta es una regla estequiométrica fundamental. Al conjunto de estas leyes se les conoce como <strong>leyes ponderales</strong> o leyes de las combinaciones químicas.</p>
+            <p>Dalton padecía <strong>acromatopsia</strong> (incapacidad para distinguir colores, especialmente rojo y verde), enfermedad que posteriormente se llamó <strong>daltonismo</strong> en su honor. Él mismo describió su padecimiento gracias a sus estudios de la visión de colores.</p>
+
+            <div class="definicion-destacada">
+                <p><strong>Postulados de Dalton</strong> (obra: <em>Un nuevo sistema de la filosofía química</em>):</p>
+                <ul style="margin-top:8px; color:#e2e8f0;">
+                    <li>"Los elementos están formados por partículas extremadamente pequeñas llamadas <strong>átomos</strong>."</li>
+                    <li>"Todos los átomos de un mismo elemento son idénticos, tienen igual tamaño, masa y propiedades fisicoquímicas."</li>
+                    <li>"Los compuestos están formados por átomos de más de un elemento." (Extensión de la ley de Proust y confirmación de la ley de proporciones múltiples).</li>
+                    <li>"Una reacción química implica sólo la separación, combinación o reordenamiento de los átomos; nunca supone la creación o destrucción de los mismos." (Enunciado de la ley de conservación de la masa).</li>
+                </ul>
+            </div>
+
+            <p>Dalton presentó una <strong>tabla de símbolos y masas atómicas relativas</strong> de átomos y moléculas, considerando que cada elemento químico tenía un peso atómico característico.</p>
+
+            <!-- IMAGEN: Símbolos de Dalton -->
+            <div class="imagen-placeholder">
+                <img src="imagenes/quimi2.png"
+                    alt="Estructura interna del hueso: tejido compacto y esponjoso" 
+                    style="max-width:100%; border-radius:8px;">
+                    <p style="margin-top:8px; color:#94a3b8; font-size:13px;">
+                <p>🖼️ <strong>IMAGEN:</strong> John Dalton y su tabla de elementos (fig. 3 del PDF) - <em>Fuente: Portal Académico CCH UNAM</em></p>
+            </div>
+
+            <!-- IMAGEN: Modelo de Dalton -->
+            <div class="imagen-placeholder">
+                <img src="imagenes/quimi3.png"
+                    alt="Estructura interna del hueso: tejido compacto y esponjoso" 
+                    style="max-width:100%; border-radius:8px;">
+                    <p style="margin-top:8px; color:#94a3b8; font-size:13px;">
+                <p>🖼️ <strong>IMAGEN:</strong> Modelo atómico de Dalton (fig. 2 del PDF) - <em>Fuente: Portal Académico CCH UNAM</em></p>
+            </div>
+
+            <!-- ========================================================== -->
+            <!-- FLASHCARD (1)                                               -->
+            <!-- ========================================================== -->
+            <div class="flashcard">
+                <h4>📇 Flashcard · Repaso Rápido</h4>
+                <p style="font-size:13px; color:#94a3b8; margin-bottom:10px;">💡 Toca la tarjeta para ver la respuesta. Luego indica si lo sabías o no.</p>
+                <div class="flashcard-inner" onclick="this.querySelector('.flashcard-respuesta').style.display='block'">
+                    <p><strong>"Modelo atómico de Dalton"</strong></p>
+                    <p class="flashcard-respuesta" style="display:none;">Átomo como esfera maciza, indivisible e indestructible. Los átomos de un mismo elemento son idénticos; los de diferentes elementos tienen diferente masa. Las reacciones químicas implican reordenamiento de átomos.</p>
+                </div>
+                <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:10px;">
+                    <button onclick="flashcardAcertada()">✅ Lo sabía</button>
+                    <button onclick="flashcardFallada()">❌ Lo olvidé</button>
+                </div>
+                <p style="font-size:13px; color:#64748b; margin-top:8px;">
+                    📊 Progreso: <span id="flashcardProgreso1">0</span> de <span id="flashcardTotal1">12</span> flashcards
+                </p>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- 2.2 MODELO DE THOMSON                                      -->
+        <!-- ========================================================== -->
+        <section id="thomson">
+            <h3>2.2 Modelo atómico de Thomson (1904)</h3>
+
+            <h4>a) Antecedentes: rayos catódicos</h4>
+            <p>Desde Tales de Mileto se observaron fenómenos eléctricos relacionados con la materia. <strong>Humphry Davy</strong> observó la descomposición de sustancias frente a corriente eléctrica. <strong>Michael Faraday</strong> estableció la relación cuantitativa entre electricidad y materia (electrólisis).</p>
+            <p><strong>William Crookes</strong> descubrió que al transmitir una descarga de bajo voltaje a un gas en un tubo de vidrio con electrodos (tiras metálicas cubiertas de sulfuro de zinc), se obtenía una radiación luminosa verde en la pared opuesta al cátodo: los <strong>rayos catódicos</strong>.</p>
+
+            <!-- IMAGEN: Rayos catódicos -->
+            <div class="imagen-placeholder">
+                <img src="imagenes/quimi4.png"
+                    alt="Estructura interna del hueso: tejido compacto y esponjoso" 
+                    style="max-width:100%; border-radius:8px;">
+                    <p style="margin-top:8px; color:#94a3b8; font-size:13px;">
+                <p>🖼️ <strong>IMAGEN:</strong> Rayo catódico producido en un tubo de descarga (fig. 4 del PDF) - <em>Fuente: Libro-Quimica 2024 psa-46-70</em></p>
+            </div>
+
+            <h4>b) Descubrimiento del electrón</h4>
+            <p><strong>Joseph John Thomson</strong> (1856-1940), Premio Nobel de Física 1906, concluyó que los rayos catódicos eran partículas fundamentales de la materia, cargadas negativamente, capaces de ser emitidas e influenciadas por campos eléctricos o magnéticos. Las llamó <strong>"corpúsculos"</strong>; posteriormente <strong>George Stoney</strong> sugirió el nombre de <strong>electrón (e⁻)</strong>. Thomson estableció la <strong>relación carga/masa</strong> del electrón:</p>
+            <div class="formula">
+                <strong>e⁻ / m = 1.758820 × 10⁸ C/g</strong>
+            </div>
+            <p>Esta relación era independiente del tipo de gas, la composición de los electrodos o la fuente de corriente.</p>
+            <p>En 1909, <strong>Robert Millikan</strong> (Premio Nobel 1923) midió la carga del electrón mediante el <strong>experimento de la gota de aceite</strong>, determinando que la carga era un múltiplo entero de <strong>1.602 × 10⁻¹⁹ C</strong>.</p>
+
+            <!-- IMAGEN: Experimento de Millikan -->
+            <div class="imagen-placeholder">
+                <img src="imagenes/quimi5.jpeg"
+                    alt="Estructura interna del hueso: tejido compacto y esponjoso" 
+                    style="max-width:100%; border-radius:8px;">
+                    <p style="margin-top:8px; color:#94a3b8; font-size:13px;">
+                <p>🖼️ <strong>IMAGEN:</strong> Experimento de la gota de aceite de Millikan (fig. 5 del PDF) - <em>Fuente: BBVA OpenMind</em></p>
+            </div>
+
+            <div class="definicion-destacada">
+                <p><strong>Modelo de Thomson ("budín de pasas"):</strong> el átomo es una esfera con carga positiva uniformemente distribuida, con electrones (carga negativa) incrustados en ella para neutralizarla. Este modelo no tenía núcleo.</p>
+            </div>
+
+            <!-- IMAGEN: Modelo de Thomson -->
+            <div class="imagen-placeholder">
+                <img src="imagenes/quimi66.png"
+                    alt="Estructura interna del hueso: tejido compacto y esponjoso" 
+                    style="max-width:100%; border-radius:8px;">
+                    <p style="margin-top:8px; color:#94a3b8; font-size:13px;">
+                <p>🖼️ <strong>IMAGEN:</strong> Modelo atómico de Thomson (fig. 6 del PDF) - <em>Fuente: quimicafisica.com</em></p>
+            </div>
+
+            <!-- ========================================================== -->
+            <!-- FLASHCARD (2)                                               -->
+            <!-- ========================================================== -->
+            <div class="flashcard">
+                <h4>📇 Flashcard · Repaso Rápido</h4>
+                <p style="font-size:13px; color:#94a3b8; margin-bottom:10px;">💡 Toca la tarjeta para ver la respuesta. Luego indica si lo sabías o no.</p>
+                <div class="flashcard-inner" onclick="this.querySelector('.flashcard-respuesta').style.display='block'">
+                    <p><strong>"Modelo de Thomson"</strong></p>
+                    <p class="flashcard-respuesta" style="display:none;">El átomo es una esfera de carga positiva con electrones incrustados (modelo "budín de pasas"). Descubrió el electrón y determinó la relación e⁻/m.</p>
+                </div>
+                <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:10px;">
+                    <button onclick="flashcardAcertada()">✅ Lo sabía</button>
+                    <button onclick="flashcardFallada()">❌ Lo olvidé</button>
+                </div>
+                <p style="font-size:13px; color:#64748b; margin-top:8px;">
+                    📊 Progreso: <span id="flashcardProgreso2">0</span> de <span id="flashcardTotal2">12</span> flashcards
+                </p>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- 2.3 MODELO DE RUTHERFORD                                   -->
+        <!-- ========================================================== -->
+        <section id="rutherford">
+            <h3>2.3 Modelo atómico de Rutherford (1911)</h3>
+
+            <h4>a) Antecedentes: radiactividad y rayos X</h4>
+            <p><strong>Wilhelm Roentgen</strong> (1895) descubrió los <strong>rayos X</strong> (radiación electromagnética de alta energía) al estudiar tubos de rayos catódicos.</p>
+            <p><strong>Henri Becquerel</strong> descubrió accidentalmente que compuestos de uranio oscurecían placas fotográficas de manera espontánea. <strong>Pierre y Marie Curie</strong> definieron la <strong>radiactividad</strong> como la propiedad de algunos átomos de emitir radiaciones espontáneamente, transformándose en otros elementos. Descubrieron el polonio y el radio.</p>
+
+            <h4>Tipos de radiaciones:</h4>
+            <ul>
+                <li><strong>Rayos α (alfa):</strong> 2 protones + 2 neutrones (núcleo de helio). Carga positiva (+2), masa y volumen elevados, baja velocidad, bajo poder de penetración.</li>
+                <li><strong>Rayos β (beta negativos):</strong> haces de electrones (e⁻). 7000 veces más pequeños que los α, velocidad cercana a la luz, poder de penetración medio.</li>
+                <li><strong>Rayos β⁺ (positrones):</strong> partículas similares a electrones pero con carga positiva (+1).</li>
+                <li><strong>Rayos γ (gamma):</strong> radiación electromagnética de alta energía, sin masa, gran poder de penetración.</li>
+            </ul>
+
+            <!-- IMAGEN: Poder de penetración de radiaciones -->
+            <div class="imagen-placeholder">
+                <img src="imagenes/quimi6.png"
+                    alt="Estructura interna del hueso: tejido compacto y esponjoso" 
+                    style="max-width:100%; border-radius:8px;">
+                    <p style="margin-top:8px; color:#94a3b8; font-size:13px;">
+                <p>🖼️ <strong>IMAGEN:</strong> Poder de penetración de rayos α, β y γ (fig. 7 del PDF) - <em>Fuente: fullquimica.com</em></p>
+            </div>
+
+            <div class="dato-curioso">
+                <p>☢️ <strong>Dato:</strong> La <strong>vida media</strong> es el tiempo que tarda la mitad de una muestra de un isótopo radiactivo en desintegrarse. Se usa para datación y en medicina nuclear.</p>
+            </div>
+
+            <h4>b) Experimento de Rutherford (1910-1911)</h4>
+            <p><strong>Ernest Rutherford</strong>, junto con <strong>Hans Geiger</strong> y <strong>Ernest Marsden</strong>, bombardearon una lámina de oro con partículas α. Observaron que:</p>
+            <ul>
+                <li>La mayoría de las partículas atravesaban la lámina sin desviarse.</li>
+                <li>Algunas se desviaban en ángulos pequeños.</li>
+                <li>Muy pocas (1 en 20,000) rebotaban en dirección opuesta.</li>
+            </ul>
+            <p>Rutherford concluyó que el átomo tiene un <strong>núcleo</strong> central denso y con carga positiva, donde se concentra el 99.9% de la masa atómica. Los electrones giran alrededor del núcleo en órbitas, con gran espacio vacío entre ellos. Este modelo es similar a un <strong>sistema planetario</strong>.</p>
+
+            <!-- IMAGEN: Experimento de Rutherford -->
+            <div class="imagen-placeholder">
+                <img src="imagenes/quimi7.png"
+                    alt="Estructura interna del hueso: tejido compacto y esponjoso" 
+                    style="max-width:100%; border-radius:8px;">
+                    <p style="margin-top:8px; color:#94a3b8; font-size:13px;">
+                <p>🖼️ <strong>IMAGEN:</strong> Experimento de dispersión de partículas alfa y modelo atómico de Rutherford (fig. 9 del PDF) - <em>Fuente: rolscience.net</em></p>
+            </div>
+
+            <!-- ========================================================== -->
+            <!-- FLASHCARD (3)                                               -->
+            <!-- ========================================================== -->
+            <div class="flashcard">
+                <h4>📇 Flashcard · Repaso Rápido</h4>
+                <p style="font-size:13px; color:#94a3b8; margin-bottom:10px;">💡 Toca la tarjeta para ver la respuesta. Luego indica si lo sabías o no.</p>
+                <div class="flashcard-inner" onclick="this.querySelector('.flashcard-respuesta').style.display='block'">
+                    <p><strong>"Modelo de Rutherford"</strong></p>
+                    <p class="flashcard-respuesta" style="display:none;">Átomo con núcleo central pequeño, denso y positivo (protón), con electrones girando alrededor en un gran espacio vacío. Descubrió el núcleo atómico.</p>
+                </div>
+                <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:10px;">
+                    <button onclick="flashcardAcertada()">✅ Lo sabía</button>
+                    <button onclick="flashcardFallada()">❌ Lo olvidé</button>
+                </div>
+                <p style="font-size:13px; color:#64748b; margin-top:8px;">
+                    📊 Progreso: <span id="flashcardProgreso3">0</span> de <span id="flashcardTotal3">12</span> flashcards
+                </p>
+            </div>
+
+            <!-- Active Recall -->
+            <div class="active-recall">
+                <h4>❓ Active Recall</h4>
+                <p style="color:#cbd5e1;"><strong>¿Qué observación clave llevó a Rutherford a proponer la existencia del núcleo atómico?</strong></p>
+                <details style="margin-top:10px; cursor:pointer; color:#94a3b8;">
+                    <summary style="font-weight:bold; color:#38bdf8;">👆 Ver respuesta</summary>
+                    <p style="color:#22c55e; margin-top:8px; padding:12px; background:#1e293b; border-radius:8px;">
+                        Que algunas partículas α (1 en 20,000) rebotaban en dirección opuesta al incidir sobre la lámina de oro, indicando que chocaban contra un centro denso y positivo: el núcleo.
+                    </p>
+                </details>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- 2.4 DESCUBRIMIENTO DEL PROTÓN                              -->
+        <!-- ========================================================== -->
+        <section id="proton">
+            <h3>2.4 Descubrimiento del protón (p⁺)</h3>
+            <p>En 1886, <strong>Eugen Goldstein</strong> modificó el tubo de rayos catódicos perforando el cátodo (tubo de rayos canales) y observó rayos que se desviaban en dirección opuesta a los electrones en presencia de campos eléctricos y magnéticos. Supuso que eran partículas con carga positiva, denominadas posteriormente <strong>protones</strong>.</p>
+
+            <!-- IMAGEN: Rayos canales -->
+            <div class="imagen-placeholder">
+                <img src="imagenes/quimi8.png"
+                    alt="Estructura interna del hueso: tejido compacto y esponjoso" 
+                    style="max-width:100%; border-radius:8px;">
+                    <p style="margin-top:8px; color:#94a3b8; font-size:13px;">
+                <p>🖼️ <strong>IMAGEN:</strong> Rayos catódicos que demuestran la presencia de protones (fig. 8 del PDF) - <em>Fuente: fullquimica.com</em></p>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- 2.5 DESCUBRIMIENTO DEL NEUTRÓN                             -->
+        <!-- ========================================================== -->
+        <section id="neutron">
+            <h3>2.5 Descubrimiento del neutrón (n⁰)</h3>
+            <p>En 1932, <strong>James Chadwick</strong> bombardeó una lámina de berilio con partículas α y observó la emisión de una radiación de alta energía. Demostró que esta radiación consistía en partículas eléctricamente neutras con masa ligeramente mayor que la del protón: los <strong>neutrones</strong>.</p>
+            <div class="formula">
+                <span class="highlight">Masa del neutrón (n⁰) = 1.67493 × 10⁻²⁴ g</span><br>
+                <span class="highlight">Carga del neutrón = 0 C</span>
+            </div>
+
+            <h4>Tabla 1: Partículas subatómicas fundamentales</h4>
+            <div class="tabla-compleja">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Partícula</th>
+                            <th>Masa (g)</th>
+                            <th>Carga (C)</th>
+                            <th>Carga (unidades)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>Electrón (e⁻)</strong></td><td>9.010938 × 10⁻²⁸</td><td>-1.6022 × 10⁻¹⁹</td><td>-1</td></tr>
+                        <tr><td><strong>Protón (p⁺)</strong></td><td>1.67262 × 10⁻²⁴</td><td>+1.6022 × 10⁻¹⁹</td><td>+1</td></tr>
+                        <tr><td><strong>Neutrón (n⁰)</strong></td><td>1.67493 × 10⁻²⁴</td><td>0</td><td>0</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>También existen otras partículas subatómicas como los <strong>positrones</strong> (descubiertos por Carl David Anderson en 1932) y los <strong>quarks</strong> (componentes de protones y neutrones).</p>
+
+            <!-- ========================================================== -->
+            <!-- FLASHCARD (4)                                               -->
+            <!-- ========================================================== -->
+            <div class="flashcard">
+                <h4>📇 Flashcard · Repaso Rápido</h4>
+                <p style="font-size:13px; color:#94a3b8; margin-bottom:10px;">💡 Toca la tarjeta para ver la respuesta. Luego indica si lo sabías o no.</p>
+                <div class="flashcard-inner" onclick="this.querySelector('.flashcard-respuesta').style.display='block'">
+                    <p><strong>"Partículas subatómicas"</strong></p>
+                    <p class="flashcard-respuesta" style="display:none;">Electrón (e⁻): carga -1, masa 9.11×10⁻²⁸ g. Protón (p⁺): carga +1, masa 1.6726×10⁻²⁴ g. Neutrón (n⁰): carga 0, masa 1.6749×10⁻²⁴ g.</p>
+                </div>
+                <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:10px;">
+                    <button onclick="flashcardAcertada()">✅ Lo sabía</button>
+                    <button onclick="flashcardFallada()">❌ Lo olvidé</button>
+                </div>
+                <p style="font-size:13px; color:#64748b; margin-top:8px;">
+                    📊 Progreso: <span id="flashcardProgreso4">0</span> de <span id="flashcardTotal4">12</span> flashcards
+                </p>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- 3. MODELO ATÓMICO ACTUAL                                   -->
+        <!-- ========================================================== -->
+        <section id="modelo-actual">
+            <h2>3. Modelo atómico actual</h2>
+
+            <!-- ========================================================== -->
+            <!-- 3.1 MODELO DE BOHR                                        -->
+            <!-- ========================================================== -->
+            <section id="bohr">
+                <h3>3.1 Modelo atómico de Bohr (1913)</h3>
+
+                <p><strong>Max Planck</strong> (1900) propuso que la energía emitida o absorbida por los cuerpos no era continua, sino que se dividía en <strong>"paquetes"</strong> llamados <strong>cuantos</strong>.</p>
+                <p>En 1913, <strong>Niels Bohr</strong>, basado en la teoría cuántica de Planck y en el análisis del espectro de emisión del hidrógeno, propuso un modelo donde:</p>
+                <ul>
+                    <li>Los electrones existen solo en <strong>niveles de energía</strong> (órbitas) definidos y cuantizados.</li>
+                    <li>Un electrón puede saltar de un nivel a otro <strong>absorbiendo o emitiendo energía</strong> (fotones).</li>
+                    <li>La energía de los fotones emitidos corresponde a la diferencia de energía entre los niveles.</li>
+                </ul>
+                <p>Bohr introdujo la idea de <strong>nubes de probabilidad</strong> (regiones donde es más probable encontrar un electrón), que luego sería perfeccionada por Schrödinger.</p>
+
+                <!-- IMAGEN: Modelo de Bohr -->
+                <div class="imagen-placeholder">
+                    <img src="imagenes/quimi9.png"
+                    alt="Estructura interna del hueso: tejido compacto y esponjoso" 
+                    style="max-width:100%; border-radius:8px;">
+                    <p style="margin-top:8px; color:#94a3b8; font-size:13px;">
+                    <p>🖼️ <strong>IMAGEN:</strong> Modelo atómico de Bohr (fig. 10 del PDF) - <em>Fuente: significados.online</em></p>
+                </div>
+
+                <!-- ========================================================== -->
+                <!-- FLASHCARD (5)                                               -->
+                <!-- ========================================================== -->
+                <div class="flashcard">
+                    <h4>📇 Flashcard · Repaso Rápido</h4>
+                    <p style="font-size:13px; color:#94a3b8; margin-bottom:10px;">💡 Toca la tarjeta para ver la respuesta. Luego indica si lo sabías o no.</p>
+                    <div class="flashcard-inner" onclick="this.querySelector('.flashcard-respuesta').style.display='block'">
+                        <p><strong>"Modelo de Bohr"</strong></p>
+                        <p class="flashcard-respuesta" style="display:none;">Electrones en órbitas circulares con niveles de energía cuantizados. Saltos entre niveles emiten o absorben energía (fotones). Explica los espectros atómicos.</p>
+                    </div>
+                    <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:10px;">
+                        <button onclick="flashcardAcertada()">✅ Lo sabía</button>
+                        <button onclick="flashcardFallada()">❌ Lo olvidé</button>
+                    </div>
+                    <p style="font-size:13px; color:#64748b; margin-top:8px;">
+                        📊 Progreso: <span id="flashcardProgreso5">0</span> de <span id="flashcardTotal5">12</span> flashcards
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========================================================== -->
+            <!-- 3.2 MODELO DE SOMMERFELD                                   -->
+            <!-- ========================================================== -->
+            <section id="sommerfeld">
+                <h3>3.2 Modelo atómico de Sommerfeld (1916)</h3>
+                <p><strong>Arnold Sommerfeld</strong> modificó el modelo de Bohr añadiendo <strong>órbitas elípticas</strong> además de circulares, lo que llevó a la comprensión de <strong>niveles y subniveles</strong> de energía.</p>
+                <p><strong>Werner Heisenberg</strong> (1926) postuló el <strong>Principio de Incertidumbre</strong>: no es posible conocer simultáneamente la posición y la cantidad de movimiento de una partícula subatómica con precisión absoluta. Por lo tanto, solo se pueden usar <strong>probabilidades</strong> para describir el comportamiento de los electrones.</p>
+            </section>
+
+            <!-- ========================================================== -->
+            <!-- 3.3 MODELO DE SCHRÖDINGER                                  -->
+            <!-- ========================================================== -->
+            <section id="schrodinger">
+                <h3>3.3 Modelo atómico de Schrödinger (1926)</h3>
+                <p><strong>Erwin Schrödinger</strong> estructuró un <strong>modelo cuántico</strong> basado en la ecuación de onda, que tomaba en cuenta:</p>
+                <ul>
+                    <li>El número de protones en el núcleo.</li>
+                    <li>El tamaño del átomo.</li>
+                    <li>Los niveles de energía de Bohr.</li>
+                    <li>El efecto de los demás electrones.</li>
+                </ul>
+                <p>Schrödinger construyó gráficas tridimensionales que representan <strong>orbitales</strong> (regiones donde la probabilidad de encontrar un electrón es máxima). Estos orbitales se describen mediante <strong>números cuánticos</strong> (n, l, m, m<sub>s</sub>). Este modelo permitió comprender los enlaces químicos y la estabilidad molecular.</p>
+                <p>Los orbitales tienen formas características: <strong>s</strong> (esférica), <strong>p</strong> (dipolar), <strong>d</strong> (tetralobular) y <strong>f</strong> (forma compleja).</p>
+            </section>
+
+            <!-- ========================================================== -->
+            <!-- MAPA MENTAL: Evolución de los modelos                      -->
+            <!-- ========================================================== -->
+            <div class="mapa-mental">
+                <h4>🧠 Mapa Mental: Evolución de los Modelos Atómicos</h4>
+                <div class="mapa">
+                    <div class="mapa-nodo principal">⚛️ ÁTOMO</div>
+                    <div class="mapa-hijos" style="flex-wrap: wrap; gap: 15px;">
+                        <div class="mapa-nodo" style="min-width: 100px;">Dalton (1803)<br><small>Esfera maciza e indivisible</small></div>
+                        <div class="mapa-nodo" style="min-width: 100px;">Thomson (1904)<br><small>Electrón · "Budín de pasas"</small></div>
+                        <div class="mapa-nodo" style="min-width: 100px;">Rutherford (1911)<br><small>Núcleo · Protón · Espacio vacío</small></div>
+                        <div class="mapa-nodo" style="min-width: 100px;">Bohr (1913)<br><small>Niveles cuantizados</small></div>
+                        <div class="mapa-nodo" style="min-width: 100px;">Sommerfeld (1916)<br><small>Órbitas elípticas · Subniveles</small></div>
+                        <div class="mapa-nodo" style="min-width: 100px;">Schrödinger (1926)<br><small>Orbitales · Números cuánticos</small></div>
+                    </div>
+                </div>
+                <p style="text-align:center; color:#94a3b8; font-size:13px; margin-top:10px;">
+                    🔹 La comprensión del átomo ha evolucionado desde una esfera maciza hasta un modelo cuántico de probabilidades.
+                </p>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- 4. PROPIEDADES DE LOS ÁTOMOS                                -->
+        <!-- ========================================================== -->
+        <section id="propiedades">
+            <h2>4. Propiedades de los átomos</h2>
+
+            <p>El núcleo contiene protones y neutrones; los electrones giran alrededor en regiones definidas. Los electrones de la capa más externa son los responsables de las propiedades químicas.</p>
+
+            <h3>4.1 Número atómico (Z) y número de masa (A)</h3>
+            <ul>
+                <li><strong>Número atómico (Z):</strong> número de protones en el núcleo. En un átomo neutro, Z = número de electrones. Identifica al elemento.</li>
+                <li><strong>Número de masa (A):</strong> suma de protones (Z) y neutrones (N) en el núcleo. A = Z + N. También llamado <strong>nucleones</strong>.</li>
+            </ul>
+            <div class="formula">
+                <strong>A = Z + N</strong>
+            </div>
+
+            <div class="tabla-compleja">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Elemento</th>
+                            <th>A (Nº masa)</th>
+                            <th>Z (Nº atómico)</th>
+                            <th>N = A - Z (neutrones)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><sup>35</sup>Cl (Cloro)</td><td>35</td><td>17</td><td>18</td></tr>
+                        <tr><td><sup>23</sup>Na (Sodio)</td><td>23</td><td>11</td><td>12</td></tr>
+                        <tr><td><sup>12</sup>C (Carbono)</td><td>12</td><td>6</td><td>6</td></tr>
+                        <tr><td><sup>235</sup>U (Uranio)</td><td>235</td><td>92</td><td>143</td></tr>
+                        <tr><td><sup>1</sup>H (Hidrógeno)</td><td>1</td><td>1</td><td>0</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>4.2 Peso atómico (masa atómica relativa)</h3>
+            <p>La <strong>unidad de masa atómica (uma)</strong> o <strong>dalton (Da)</strong> se define como la doceava parte de la masa de un átomo de <sup>12</sup>C:</p>
+            <div class="formula">
+                1 uma = (masa de un átomo de <sup>12</sup>C) / 12 = 1.660539 × 10⁻²⁴ g
+            </div>
+            <p>El <strong>peso atómico</strong> de un elemento es el promedio ponderado de las masas de sus isótopos naturales, considerando sus abundancias relativas.</p>
+            <div class="formula">
+                Masa atómica de E = [(masa E₁ × abundancia E₁) + (masa E₂ × abundancia E₂) + ...] / 100
+            </div>
+
+            <h3>4.3 Ejemplo: Cálculo del peso atómico del cloro</h3>
+            <div class="tabla-compleja">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Isótopo</th>
+                            <th>Masa atómica (uma)</th>
+                            <th>Abundancia (%)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><sup>35</sup>Cl</td><td>34.9689</td><td>75.76</td></tr>
+                        <tr><td><sup>37</sup>Cl</td><td>36.9659</td><td>24.24</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="formula">
+                Peso atómico Cl = (34.9689 × 75.76 + 36.9659 × 24.24) / 100 = <span class="highlight">35.4529 uma</span>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- 5. ISÓTOPOS, ISÓBAROS, ISÓTONOS                            -->
+        <!-- ========================================================== -->
+        <section id="isotopos">
+            <h2>5. Isótopos, isóbaros, isótonos</h2>
+
+            <h3>5.1 Isótopos</h3>
+            <p>Átomos de un mismo elemento (mismo Z) con diferente número de neutrones (diferente A). Ejemplo: <sup>1</sup>H, <sup>2</sup>H (deuterio), <sup>3</sup>H (tritio). Los isótopos tienen propiedades químicas muy similares (mismo número de electrones) pero diferentes propiedades físicas (masa).</p>
+
+            <!-- IMAGEN: Representación de isótopos -->
+            <div class="imagen-placeholder">
+                <img src="imagenes/quimi10.png"
+                    alt="Estructura interna del hueso: tejido compacto y esponjoso" 
+                    style="max-width:100%; border-radius:8px;">
+                    <p style="margin-top:8px; color:#94a3b8; font-size:13px;">
+                <p>🖼️ <strong>IMAGEN:</strong> Forma de representar los elementos químicos (fig. 11 del PDF) - <em>Fuente: fullquimica.com</em></p>
+            </div>
+
+            <h3>5.2 Isóbaros</h3>
+            <p>Elementos diferentes (diferente Z) con el mismo número de masa (A). Ejemplo: <sup>40</sup>Ar (Z=18) y <sup>40</sup>Ca (Z=20).</p>
+
+            <!-- IMAGEN: Isóbaros -->
+            <div class="imagen-placeholder">
+                <img src="imagenes/quimi11.png"
+                    alt="Estructura interna del hueso: tejido compacto y esponjoso" 
+                    style="max-width:100%; border-radius:8px;">
+                    <p style="margin-top:8px; color:#94a3b8; font-size:13px;">
+                <p>🖼️ <strong>IMAGEN:</strong> Ejemplos de isóbaros (fig. 14 del PDF) - <em>Fuente: fullquimica.com</em></p>
+            </div>
+
+            <h3>5.3 Isótonos</h3>
+            <p>Elementos diferentes (diferente Z y A) con el mismo número de neutrones (N). Ejemplo: <sup>14</sup>C (6 protones, 8 neutrones) y <sup>16</sup>O (8 protones, 8 neutrones).</p>
+
+            <!-- IMAGEN: Isótonos -->
+            <div class="imagen-placeholder">
+                <img src="imagenes/quimi12.png"
+                    alt="Estructura interna del hueso: tejido compacto y esponjoso" 
+                    style="max-width:100%; border-radius:8px;">
+                    <p style="margin-top:8px; color:#94a3b8; font-size:13px;">
+                <p>🖼️ <strong>IMAGEN:</strong> Ejemplos de isótonos (fig. 15 del PDF) - <em>Fuente: fullquimica.com</em></p>
+            </div>
+
+            <h3>5.4 Aplicaciones de los isótopos radiactivos</h3>
+            <ul>
+                <li><strong>Radioinmunoanálisis:</strong> medición de hormonas, enzimas, virus, fármacos con alta sensibilidad usando radioisótopos.</li>
+                <li><strong>Radiofármacos:</strong> diagnósticos por imagen (centelleografía, tomografía) de tiroides, hígado, riñón, corazón, pulmón, etc. Ejemplos: <sup>51</sup>Cr (bazo), <sup>75</sup>Se (páncreas), <sup>57</sup>Co (anemia).</li>
+                <li><strong>Radioterapia:</strong> tratamiento del cáncer con rayos γ de <sup>60</sup>Co.</li>
+                <li><strong>Datación:</strong> <sup>14</sup>C para datación arqueológica.</li>
+            </ul>
+            <p>El <strong>símbolo de radiactividad</strong> recomendado por la OIEA (Agencia Internacional de Energía Atómica) advierte sobre la presencia de materiales radiactivos.</p>
+
+            <!-- IMAGEN: Símbolo de radiactividad -->
+            <div class="imagen-placeholder">
+                <img src="imagenes/quimi13.png"
+                    alt="Estructura interna del hueso: tejido compacto y esponjoso" 
+                    style="max-width:100%; border-radius:8px;">
+                    <p style="margin-top:8px; color:#94a3b8; font-size:13px;">
+                <p>🖼️ <strong>IMAGEN:</strong> Símbolo complementario de radiactividad según la OIEA (fig. 13 del PDF) - <em>Fuente: iaea.org</em></p>
+            </div>
+
+            <!-- ========================================================== -->
+            <!-- FLASHCARD (6)                                               -->
+            <!-- ========================================================== -->
+            <div class="flashcard">
+                <h4>📇 Flashcard · Repaso Rápido</h4>
+                <p style="font-size:13px; color:#94a3b8; margin-bottom:10px;">💡 Toca la tarjeta para ver la respuesta. Luego indica si lo sabías o no.</p>
+                <div class="flashcard-inner" onclick="this.querySelector('.flashcard-respuesta').style.display='block'">
+                    <p><strong>"Diferencia entre isótopos, isóbaros e isótonos"</strong></p>
+                    <p class="flashcard-respuesta" style="display:none;">Isótopos: mismo Z, diferente A (mismo elemento). Isóbaros: mismo A, diferente Z (elementos diferentes). Isótonos: mismo N (neutrones), diferente Z y A.</p>
+                </div>
+                <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:10px;">
+                    <button onclick="flashcardAcertada()">✅ Lo sabía</button>
+                    <button onclick="flashcardFallada()">❌ Lo olvidé</button>
+                </div>
+                <p style="font-size:13px; color:#64748b; margin-top:8px;">
+                    📊 Progreso: <span id="flashcardProgreso6">0</span> de <span id="flashcardTotal6">12</span> flashcards
+                </p>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- 6. NÚMEROS CUÁNTICOS                                       -->
+        <!-- ========================================================== -->
+        <section id="cuanticos">
+            <h2>6. Números cuánticos</h2>
+
+            <p>Los números cuánticos describen la posición y energía de los electrones en un átomo según el modelo de Schrödinger.</p>
+
+            <h3>6.1 Número cuántico principal (n)</h3>
+            <p>Indica el <strong>nivel de energía</strong> y el tamaño del orbital. Valores: 1, 2, 3, ... (enteros positivos). n = 1 es el nivel más cercano al núcleo (menos energético).</p>
+
+            <!-- IMAGEN: Niveles de energía -->
+            <div class="imagen-placeholder">
+                <img src="imagenes/quimi14.png"
+                    alt="Estructura interna del hueso: tejido compacto y esponjoso" 
+                    style="max-width:100%; border-radius:8px;">
+                    <p style="margin-top:8px; color:#94a3b8; font-size:13px;">
+                <p>🖼️ <strong>IMAGEN:</strong> Número cuántico principal (fig. 16 del PDF) - <em>Fuente: infogram.com</em></p>
+            </div>
+
+            <h3>6.2 Número cuántico angular (l)</h3>
+            <p>Indica la <strong>forma</strong> del orbital. Valores: de 0 a n-1. Se designa con letras:</p>
+            <ul>
+                <li><strong>l = 0</strong> → orbital <strong>s</strong> (esférico)</li>
+                <li><strong>l = 1</strong> → orbital <strong>p</strong> (dipolar, forma de lóbulo)</li>
+                <li><strong>l = 2</strong> → orbital <strong>d</strong> (tetralobular)</li>
+                <li><strong>l = 3</strong> → orbital <strong>f</strong> (forma compleja)</li>
+            </ul>
+
+            <!-- IMAGEN: Formas de orbitales -->
+            <div class="imagen-placeholder">
+                <img src="imagenes/quimi15.png"
+                
+                    alt="Estructura interna del hueso: tejido compacto y esponjoso" 
+                    style="max-width:100%; border-radius:8px;">
+                <img src="imagenes/quimi16.png" alt="" style="max-width: 100%; border-radius: 8px;">
+                    <p style="margin-top:8px; color:#94a3b8; font-size:13px;">
+                <p>🖼️ <strong>IMAGEN:</strong> Formas de orbitales s, p, d (fig. 17 y 18 del PDF) - <em>Fuente: fullquimica.com</em></p>
+            </div>
+
+            <h3>6.3 Número cuántico magnético (m<sub>l</sub>)</h3>
+            <p>Indica la <strong>orientación</strong> del orbital en el espacio. Valores: desde -l hasta +l. Para l=0 (s), solo m=0. Para l=1 (p), m = -1, 0, +1 (tres orientaciones: px, py, pz).</p>
+
+            <h3>6.4 Número cuántico de espín (m<sub>s</sub>)</h3>
+            <p>Indica el <strong>giro</strong> del electrón sobre su eje. Solo dos valores posibles: <strong>+½</strong> (↑) y <strong>-½</strong> (↓). Dos electrones en el mismo orbital deben tener espines opuestos (Principio de Exclusión de Pauli).</p>
+
+            <!-- IMAGEN: Espín del electrón -->
+            <div class="imagen-placeholder">
+                <img src="imagenes/quimi17.png"
+                    alt="Estructura interna del hueso: tejido compacto y esponjoso" 
+                    style="max-width:100%; border-radius:8px;">
+                    <p style="margin-top:8px; color:#94a3b8; font-size:13px;">
+                <p>🖼️ <strong>IMAGEN:</strong> Número cuántico de espín (fig. 19 del PDF) - <em>Fuente: McMurry, Química General</em></p>
+            </div>
+
+            <div class="tabla-compleja">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Número cuántico</th>
+                            <th>Símbolo</th>
+                            <th>Valores posibles</th>
+                            <th>Indica</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>Principal</strong></td><td>n</td><td>1, 2, 3, ...</td><td>Nivel de energía (tamaño del orbital)</td></tr>
+                        <tr><td><strong>Angular (secundario)</strong></td><td>l</td><td>0 a n-1</td><td>Forma del orbital (s, p, d, f)</td></tr>
+                        <tr><td><strong>Magnético</strong></td><td>m<sub>l</sub></td><td>-l ... 0 ... +l</td><td>Orientación del orbital</td></tr>
+                        <tr><td><strong>Espín</strong></td><td>m<sub>s</sub></td><td>+½, -½</td><td>Giro del electrón</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- ========================================================== -->
+            <!-- FLASHCARD (7)                                               -->
+            <!-- ========================================================== -->
+            <div class="flashcard">
+                <h4>📇 Flashcard · Repaso Rápido</h4>
+                <p style="font-size:13px; color:#94a3b8; margin-bottom:10px;">💡 Toca la tarjeta para ver la respuesta. Luego indica si lo sabías o no.</p>
+                <div class="flashcard-inner" onclick="this.querySelector('.flashcard-respuesta').style.display='block'">
+                    <p><strong>"Números cuánticos"</strong></p>
+                    <p class="flashcard-respuesta" style="display:none;">n (tamaño/nivel), l (forma del orbital), m<sub>l</sub> (orientación), m<sub>s</sub> (espín). Describen la ubicación y energía de los electrones.</p>
+                </div>
+                <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:10px;">
+                    <button onclick="flashcardAcertada()">✅ Lo sabía</button>
+                    <button onclick="flashcardFallada()">❌ Lo olvidé</button>
+                </div>
+                <p style="font-size:13px; color:#64748b; margin-top:8px;">
+                    📊 Progreso: <span id="flashcardProgreso7">0</span> de <span id="flashcardTotal7">12</span> flashcards
+                </p>
+            </div>
+
+            <!-- Active Recall -->
+            <div class="active-recall">
+                <h4>❓ Active Recall</h4>
+                <p style="color:#cbd5e1;"><strong>¿Qué información proporciona cada uno de los cuatro números cuánticos?</strong></p>
+                <details style="margin-top:10px; cursor:pointer; color:#94a3b8;">
+                    <summary style="font-weight:bold; color:#38bdf8;">👆 Ver respuesta</summary>
+                    <p style="color:#22c55e; margin-top:8px; padding:12px; background:#1e293b; border-radius:8px;">
+                        n: nivel de energía (tamaño), l: forma del orbital, m<sub>l</sub>: orientación en el espacio, m<sub>s</sub>: giro del electrón.
+                    </p>
+                </details>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- 7. CONFIGURACIÓN ELECTRÓNICA                               -->
+        <!-- ========================================================== -->
+        <section id="configuracion">
+            <h2>7. Configuración electrónica</h2>
+
+            <div class="definicion-destacada">
+                <p><strong>Configuración electrónica:</strong> distribución de los electrones en los orbitales de un átomo en su estado fundamental (basal).</p>
+            </div>
+
+            <h3>7.1 Principios de llenado</h3>
+            <ul>
+                <li><strong>Principio de Aufbau (construcción):</strong> los electrones ocupan los orbitales de menor energía primero.</li>
+                <li><strong>Principio de Exclusión de Pauli (1925):</strong> en un átomo no pueden existir dos electrones con los mismos cuatro números cuánticos. Cada orbital alberga máximo 2 electrones con espines opuestos.</li>
+                <li><strong>Regla de Hund (máxima multiplicidad):</strong> los electrones se distribuyen en orbitales de igual energía (degenerados) ocupando primero todos los orbitales con espines paralelos antes de aparearse.</li>
+            </ul>
+
+            <h3>7.2 Diagrama de Moeller (regla de las diagonales)</h3>
+            <p>El <strong>diagrama de Moeller</strong> muestra el orden de llenado de los orbitales según su energía creciente:</p>
+            <div style="background:#0f172a; border-radius:12px; padding:16px; margin:12px 0; text-align:center; font-family:'Courier New',monospace; color:#a78bfa; border:1px solid #334155;">
+                <div style="display:inline-block; text-align:left; font-size:14px; line-height:1.8;">
+                    1s<br>
+                    2s &nbsp; 2p<br>
+                    3s &nbsp; 3p &nbsp; 3d<br>
+                    4s &nbsp; 4p &nbsp; 4d &nbsp; 4f<br>
+                    5s &nbsp; 5p &nbsp; 5d &nbsp; 5f<br>
+                    6s &nbsp; 6p &nbsp; 6d<br>
+                    7s &nbsp; 7p
+                </div>
+                <p style="color:#94a3b8; font-size:12px; margin-top:8px;">⬆️ Las diagonales indican el orden de llenado: 1s → 2s → 2p → 3s → 3p → 4s → 3d → 4p → 5s → 4d → 5p → 6s → 4f → 5d → 6p → 7s → 5f → 6d → 7p</p>
+            </div>
+
+            <h3>7.3 Ejemplo: Configuración electrónica del Manganeso (Mn, Z=25)</h3>
+            <p>Siguiendo el diagrama de Moeller:</p>
+            <div class="config-electronica">
+                1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d⁵
+            </div>
+            <p>O bien, usando el gas noble anterior (Ar):</p>
+            <div class="config-electronica">
+                [Ar] 4s² 3d⁵
+            </div>
+
+            <h3>7.4 Capacidad de los subniveles</h3>
+            <div class="tabla-compleja">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Subnivel (l)</th>
+                            <th>Orbitales</th>
+                            <th>Nº de orbitales (2l+1)</th>
+                            <th>Electrones máximos (2 × orbitales)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>s (0)</td><td>1</td><td>1</td><td>2</td></tr>
+                        <tr><td>p (1)</td><td>px, py, pz</td><td>3</td><td>6</td></tr>
+                        <tr><td>d (2)</td><td>5</td><td>5</td><td>10</td></tr>
+                        <tr><td>f (3)</td><td>7</td><td>7</td><td>14</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- ========================================================== -->
+            <!-- FLASHCARD (8)                                               -->
+            <!-- ========================================================== -->
+            <div class="flashcard">
+                <h4>📇 Flashcard · Repaso Rápido</h4>
+                <p style="font-size:13px; color:#94a3b8; margin-bottom:10px;">💡 Toca la tarjeta para ver la respuesta. Luego indica si lo sabías o no.</p>
+                <div class="flashcard-inner" onclick="this.querySelector('.flashcard-respuesta').style.display='block'">
+                    <p><strong>"Principio de Aufbau"</strong></p>
+                    <p class="flashcard-respuesta" style="display:none;">Los electrones llenan los orbitales en orden creciente de energía. Se usa el diagrama de Moeller para determinar el orden: 1s → 2s → 2p → 3s → 3p → 4s → 3d → ...</p>
+                </div>
+                <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:10px;">
+                    <button onclick="flashcardAcertada()">✅ Lo sabía</button>
+                    <button onclick="flashcardFallada()">❌ Lo olvidé</button>
+                </div>
+                <p style="font-size:13px; color:#64748b; margin-top:8px;">
+                    📊 Progreso: <span id="flashcardProgreso8">0</span> de <span id="flashcardTotal8">12</span> flashcards
+                </p>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- 8. TABLA PERIÓDICA                                         -->
+        <!-- ========================================================== -->
+        <section id="tabla-periodica">
+            <h2>8. Tabla periódica de los elementos</h2>
+
+            <h3>8.1 Antecedentes</h3>
+            <ul>
+                <li><strong>Jöns Jacob Berzelius (1830):</strong> propuso usar iniciales del nombre en latín para simbolizar elementos (ej. S = Sulfur, Cu = Cuprum, Fe = Ferrum, Au = Aurum).</li>
+                <li><strong>Johann Döbereiner (1817):</strong> propuso las <strong>tríadas</strong>: grupos de tres elementos con propiedades similares y masas atómicas relacionadas (ej. Li, Na, K; Ca, Sr, Ba).</li>
+                <li><strong>Dmitri Mendeleiev (1869):</strong> organizó los elementos por masa atómica y propiedades químicas, dejando espacios para elementos aún no descubiertos. Predijo sus propiedades. Su <strong>Ley periódica</strong> establece que las propiedades de los elementos son función periódica de su masa atómica.</li>
+                <li><strong>Henry Moseley (1913):</strong> ordenó los elementos por <strong>número atómico (Z)</strong>, corrigiendo la ley periódica: "las propiedades físicas y químicas de los elementos son función periódica de sus números atómicos".</li>
+            </ul>
+
+            <div class="dato-curioso">
+                <p>📅 <strong>Efeméride:</strong> La Asamblea General de la ONU proclamó 2019 como el <strong>Año Internacional de la Tabla Periódica</strong> (IYPT 2019) por el 150º aniversario de la creación de Mendeleiev. Se reconocieron los elementos 113 (Nihonio), 115 (Moscovio), 117 (Teneso) y 118 (Oganesón).</p>
+            </div>
+
+            <h3>8.2 Consideraciones para la tabla periódica</h3>
+            <ul>
+                <li><strong>Principio de ordenamiento:</strong> por número atómico creciente.</li>
+                <li><strong>Principio de Aufbau:</strong> configuración electrónica determina la ubicación.</li>
+                <li><strong>Principio de Exclusión de Pauli</strong> y <strong>Regla de Hund</strong>.</li>
+            </ul>
+
+            <h3>8.3 Estructura de la tabla periódica</h3>
+            <ul>
+                <li><strong>Períodos (7):</strong> filas horizontales. Indican el nivel de energía (n).</li>
+                <li><strong>Grupos (18):</strong> columnas verticales. Elementos con propiedades similares y misma configuración electrónica en la capa más externa.</li>
+                <li><strong>Bloques:</strong> s, p, d, f según el último orbital ocupado.</li>
+                <li><strong>Lantánidos y actínidos:</strong> elementos de transición interna (bloque f), situados aparte para no alargar la tabla.</li>
+            </ul>
+
+            <h3>8.4 Categorías de elementos según IUPAC</h3>
+            <ul>
+                <li><strong>Rosa:</strong> peso atómico es un intervalo (variación natural en muestras).</li>
+                <li><strong>Amarillo:</strong> dos o más isótopos que determinan el peso atómico, pero sin intervalo definido.</li>
+                <li><strong>Azul:</strong> solo isótopos estables, peso atómico constante.</li>
+                <li><strong>Blanco:</strong> elementos sin peso atómico estándar (todos sus isótopos son radiactivos).</li>
+            </ul>
+
+            <!-- IMAGEN: Tabla periódica de isótopos IUPAC -->
+            <div class="imagen-placeholder">
+                <img src="imagenes/quimi18.png"
+                    alt="Estructura interna del hueso: tejido compacto y esponjoso" 
+                    style="max-width:100%; border-radius:8px;">
+                    <p style="margin-top:8px; color:#94a3b8; font-size:13px;">
+                <p>🖼️ <strong>IMAGEN:</strong> Tabla periódica de los isótopos IUPAC (fig. 21 del PDF) - <em>Fuente: Real Sociedad Española de Química</em></p>
+            </div>
+
+            <!-- ========================================================== -->
+            <!-- FLASHCARD (9)                                               -->
+            <!-- ========================================================== -->
+            <div class="flashcard">
+                <h4>📇 Flashcard · Repaso Rápido</h4>
+                <p style="font-size:13px; color:#94a3b8; margin-bottom:10px;">💡 Toca la tarjeta para ver la respuesta. Luego indica si lo sabías o no.</p>
+                <div class="flashcard-inner" onclick="this.querySelector('.flashcard-respuesta').style.display='block'">
+                    <p><strong>"Tabla periódica de Mendeleiev"</strong></p>
+                    <p class="flashcard-respuesta" style="display:none;">Organizó los elementos por masa atómica y propiedades químicas, dejando espacios para elementos no descubiertos. Predijo propiedades de elementos aún no conocidos.</p>
+                </div>
+                <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:10px;">
+                    <button onclick="flashcardAcertada()">✅ Lo sabía</button>
+                    <button onclick="flashcardFallada()">❌ Lo olvidé</button>
+                </div>
+                <p style="font-size:13px; color:#64748b; margin-top:8px;">
+                    📊 Progreso: <span id="flashcardProgreso9">0</span> de <span id="flashcardTotal9">12</span> flashcards
+                </p>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- 9. PROPIEDADES PERIÓDICAS                                  -->
+        <!-- ========================================================== -->
+        <section id="propiedades-periodicas">
+            <h2>9. Propiedades periódicas</h2>
+
+            <h3>9.1 Radio atómico</h3>
+            <p>Mitad de la distancia entre los núcleos de dos átomos del mismo elemento enlazados. <strong>Disminuye</strong> de izquierda a derecha en un período (aumenta la carga nuclear y los electrones son atraídos más fuertemente). <strong>Aumenta</strong> de arriba hacia abajo en un grupo (nuevos niveles de energía).</p>
+
+            <!-- IMAGEN: Radio atómico -->
+            <div class="imagen-placeholder">
+                <img src="imagenes/quimi2.png"
+                    alt="Estructura interna del hueso: tejido compacto y esponjoso" 
+                    style="max-width:100%; border-radius:8px;">
+                    <p style="margin-top:8px; color:#94a3b8; font-size:13px;">
+                <p>🖼️ <strong>IMAGEN:</strong> Radios atómicos de los elementos (fig. 13 del PDF) - <em>Fuente: quimicas.net</em></p>
+            </div>
+
+            <h3>9.2 Radio iónico</h3>
+            <ul>
+                <li><strong>Iones negativos (aniones):</strong> mayores que el átomo neutro (ganan electrones, aumentan la repulsión).</li>
+                <li><strong>Iones positivos (cationes):</strong> menores que el átomo neutro (pierden electrones, la carga nuclear atrae más a los restantes).</li>
+            </ul>
+
+            <h3>9.3 Electronegatividad</h3>
+            <p>Capacidad de un átomo para atraer electrones hacia sí cuando está enlazado. <strong>Aumenta</strong> de izquierda a derecha y de abajo hacia arriba en la tabla. El <strong>flúor</strong> es el elemento más electronegativo (4.0 en la escala de Pauling).</p>
+
+            <h3>9.4 Energía de ionización</h3>
+            <p>Energía necesaria para remover un electrón de un átomo en estado gaseoso. <strong>Aumenta</strong> de izquierda a derecha y de abajo hacia arriba. La primera energía de ionización es la necesaria para remover el electrón más externo; la segunda, el siguiente, etc.</p>
+
+            <h3>9.5 Afinidad electrónica</h3>
+            <p>Energía liberada cuando un átomo en estado gaseoso acepta un electrón. <strong>Aumenta</strong> de izquierda a derecha. Los halógenos tienen alta afinidad electrónica.</p>
+
+            <div class="dato-curioso">
+                <p>⚡ <strong>Dato:</strong> La reactividad de los átomos depende de estas propiedades. Los metales alcalinos (grupo IA) son muy reactivos porque tienen baja energía de ionización; los halógenos (grupo VIIA) son muy reactivos porque tienen alta electronegatividad y afinidad electrónica.</p>
+            </div>
+
+            <!-- ========================================================== -->
+            <!-- FLASHCARD (10)                                              -->
+            <!-- ========================================================== -->
+            <div class="flashcard">
+                <h4>📇 Flashcard · Repaso Rápido</h4>
+                <p style="font-size:13px; color:#94a3b8; margin-bottom:10px;">💡 Toca la tarjeta para ver la respuesta. Luego indica si lo sabías o no.</p>
+                <div class="flashcard-inner" onclick="this.querySelector('.flashcard-respuesta').style.display='block'">
+                    <p><strong>"Tendencias periódicas"</strong></p>
+                    <p class="flashcard-respuesta" style="display:none;">Electronegatividad, energía de ionización y afinidad electrónica aumentan hacia la derecha y hacia arriba. Radio atómico aumenta hacia la izquierda y hacia abajo.</p>
+                </div>
+                <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:10px;">
+                    <button onclick="flashcardAcertada()">✅ Lo sabía</button>
+                    <button onclick="flashcardFallada()">❌ Lo olvidé</button>
+                </div>
+                <p style="font-size:13px; color:#64748b; margin-top:8px;">
+                    📊 Progreso: <span id="flashcardProgreso10">0</span> de <span id="flashcardTotal10">12</span> flashcards
+                </p>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- 10. AUTOEVALUACIÓN                                         -->
+        <!-- ========================================================== -->
+        <section id="autoevaluacion">
+            <h2>10. Preguntas de Autoevaluación</h2>
+
+            <div class="autoevaluacion">
+                <h3>📝 Preguntas del PDF</h3>
+                <ol style="list-style-type: decimal; padding-left: 20px;">
+                    <li><strong>¿Cuál de las siguientes configuraciones electrónicas le correspondería al cloro? (Cl, Z=17)</strong><br>
+                        a) 1s²2s²3s²2p⁶3p⁵<br>
+                        b) 1s²2s²2p⁶3s²3p⁶4s¹<br>
+                        c) 1s²2s²2p⁶3p⁶4s¹<br>
+                        d) 1s²2s²2p⁶3s²3p⁶4s³<br>
+                        e) 1s²2s²2p⁶3s²3p⁵
+                    </li>
+                    <li><strong>¿A cuál de los siguientes elementos corresponde la configuración [Ar]3d¹⁰4s²4p⁵?</strong><br>
+                        a) Fluor<br> b) Cloro<br> c) Iodo<br> d) Bromo<br> e) Neón
+                    </li>
+                    <li><strong>El modelo atómico de Rutherford permitió el descubrimiento del:</strong><br>
+                        a) Espín<br> b) Número atómico<br> c) Electrón diferencial<br> d) Núcleo atómico<br> e) Orbital atómico
+                    </li>
+                    <li><strong>El número de masa representa:</strong><br>
+                        a) El número de protones<br> b) El número de electrones<br> c) La suma de electrones y neutrones<br> d) El número de neutrones<br> e) Nucleones
+                    </li>
+                    <li><strong>¿Qué científico estableció los postulados del átomo indivisible?</strong><br>
+                        a) John Dalton<br> b) Michael Faraday<br> c) Joseph Thomson<br> d) Robert Millikan<br> e) Ernest Rutherford
+                    </li>
+                    <li><strong>El experimento que permitió establecer la relación carga/masa del electrón fue:</strong><br>
+                        a) Irradiación con rayos gamma y alfa<br> b) Tubos de rayos canales<br> c) Gota de aceite<br> d) Irradiación de una lámina fina de oro<br> e) Tubos de rayos catódicos
+                    </li>
+                    <li><strong>La radiación que no se ve afectada por campos eléctricos y magnéticos es:</strong><br>
+                        a) Partículas β<br> b) Partículas α<br> c) Positrones<br> d) Rayos gamma<br> e) Nucleones
+                    </li>
+                    <li><strong>¿Qué número cuántico indica la orientación de los orbitales?</strong><br>
+                        a) n<br> b) m<sub>l</sub><br> c) m<sub>s</sub><br> d) l<br> e) s, p, d, f
+                    </li>
+                    <li><strong>¿A quién se atribuye la creación de la Tabla Periódica?</strong><br>
+                        a) IUPAC<br> b) Dmitri Mendeleiev<br> c) John Dalton<br> d) Niels Bohr<br> e) Johann Döbereiner
+                    </li>
+                    <li><strong>La energía necesaria para remover un electrón de un átomo en estado gaseoso se denomina:</strong><br>
+                        a) Energía atómica<br> b) Energía nuclear<br> c) Energía de ionización<br> d) Electronegatividad<br> e) Afinidad electrónica
+                    </li>
+                </ol>
+
+                <details style="margin-top:15px; cursor:pointer; color:#94a3b8;">
+                    <summary style="font-weight:bold; color:#38bdf8;">👆 Ver respuestas sugeridas</summary>
+                    <div style="background:#0f172a; padding:15px; border-radius:10px; margin-top:10px; color:#e2e8f0; font-size:14px;">
+                        <p><strong>1.</strong> e) 1s²2s²2p⁶3s²3p⁵ (el cloro tiene 17 electrones).</p>
+                        <p><strong>2.</strong> d) Bromo (Z=35, termina en 4p⁵).</p>
+                        <p><strong>3.</strong> d) Núcleo atómico (descubierto por Rutherford).</p>
+                        <p><strong>4.</strong> e) Nucleones (suma de protones y neutrones).</p>
+                        <p><strong>5.</strong> a) John Dalton (postuló el átomo indivisible).</p>
+                        <p><strong>6.</strong> e) Tubos de rayos catódicos (Thomson determinó e⁻/m).</p>
+                        <p><strong>7.</strong> d) Rayos gamma (radiación electromagnética sin carga).</p>
+                        <p><strong>8.</strong> b) m<sub>l</sub> (número cuántico magnético).</p>
+                        <p><strong>9.</strong> b) Dmitri Mendeleiev (creó la tabla periódica en 1869).</p>
+                        <p><strong>10.</strong> c) Energía de ionización.</p>
+                    </div>
+                </details>
+            </div>
+
+            <!-- ========================================================== -->
+            <!-- Ejercicio práctico                                          -->
+            <!-- ========================================================== -->
+            <div class="autoevaluacion" style="margin-top:20px; border-color: #f59e0b;">
+                <h3 style="color:#f59e0b;">📝 Ejercicio práctico: Cálculo de peso atómico</h3>
+                <p style="color:#94a3b8; margin-bottom:12px;">Completa la siguiente tabla calculando el peso atómico de cada elemento a partir de sus isótopos y abundancias:</p>
+                <div class="tabla-compleja">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Elemento</th>
+                                <th>Isótopos naturales</th>
+                                <th>Masa atómica del isótopo</th>
+                                <th>Abundancia (%)</th>
+                                <th>Peso atómico</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td rowspan="3"><strong>Potasio</strong></td>
+                                <td>Potasio-39</td><td>38.9637</td><td>93.26</td>
+                                <td rowspan="3" style="color:var(--secondary-color); font-weight:bold;">39.0983 uma</td>
+                            </tr>
+                            <tr><td>Potasio-40</td><td>39.9640</td><td>0.0117</td></tr>
+                            <tr><td>Potasio-41</td><td>40.9618</td><td>6.73</td></tr>
+                            <tr>
+                                <td rowspan="6"><strong>Calcio</strong></td>
+                                <td>Calcio-40</td><td>39.9626</td><td>96.94</td>
+                                <td rowspan="6" style="color:var(--secondary-color); font-weight:bold;">40.078 uma</td>
+                            </tr>
+                            <tr><td>Calcio-42</td><td>41.9586</td><td>0.647</td></tr>
+                            <tr><td>Calcio-43</td><td>42.9588</td><td>0.135</td></tr>
+                            <tr><td>Calcio-44</td><td>43.9555</td><td>2.086</td></tr>
+                            <tr><td>Calcio-46</td><td>45.9537</td><td>0.004</td></tr>
+                            <tr><td>Calcio-48</td><td>47.9525</td><td>0.187</td></tr>
+                            <tr>
+                                <td rowspan="4"><strong>Azufre</strong></td>
+                                <td>Azufre-32</td><td>31.9721</td><td>94.99</td>
+                                <td rowspan="4" style="color:var(--secondary-color); font-weight:bold;">32.065 uma</td>
+                            </tr>
+                            <tr><td>Azufre-33</td><td>32.9714</td><td>0.75</td></tr>
+                            <tr><td>Azufre-34</td><td>33.9679</td><td>4.25</td></tr>
+                            <tr><td>Azufre-36</td><td>35.9671</td><td>0.01</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p style="color:#94a3b8; font-size:13px; margin-top:8px;">💡 Usa la fórmula: (masa₁ × abundancia₁ + masa₂ × abundancia₂ + ...) / 100</p>
+            </div>
+
+            <!-- ========================================================== -->
+            <!-- Ejercicio: Número atómico, masa y neutrones                -->
+            <!-- ========================================================== -->
+            <div class="autoevaluacion" style="margin-top:20px; border-color: #f59e0b;">
+                <h3 style="color:#f59e0b;">📝 Ejercicio: Número atómico, masa y neutrones</h3>
+                <p style="color:#94a3b8; margin-bottom:12px;">Completa la siguiente tabla usando la tabla periódica:</p>
+                <div class="tabla-compleja">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Elemento</th>
+                                <th>Nº de protones</th>
+                                <th>Nº de electrones</th>
+                                <th>Nº de neutrones</th>
+                                <th>Nº atómico (Z)</th>
+                                <th>Nº de masa (A)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>? (Z=11, A=23)</strong></td><td>11</td><td>11</td><td>12</td><td>11</td><td>23</td></tr>
+                            <tr><td><strong>? (Z=28, A=64)</strong></td><td>28</td><td>28</td><td>36</td><td>28</td><td>64</td></tr>
+                            <tr><td><strong>? (Z=47, A=108)</strong></td><td>47</td><td>47</td><td>61</td><td>47</td><td>108</td></tr>
+                            <tr><td><strong>? (Z=18, A=40)</strong></td><td>18</td><td>18</td><td>22</td><td>18</td><td>40</td></tr>
+                            <tr><td><strong>? (Z=6, A=14)</strong></td><td>6</td><td>6</td><td>8</td><td>6</td><td>14</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p style="color:#94a3b8; font-size:13px; margin-top:8px;">💡 Recuerda: en un átomo neutro, Z = protones = electrones, y A = Z + N (neutrones).</p>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- 11. MINI EXAMEN                                            -->
+        <!-- ========================================================== -->
+        <section id="examen">
+            <h2>11. Mini Examen (10 preguntas)</h2>
+            <p>Responde y haz clic en <strong>"Ver respuestas"</strong>.</p>
+
+            <div class="examen">
+                <!-- Pregunta 1 -->
+                <div class="pregunta">
+                    <p><strong>1. ¿Quién propuso el modelo atómico de "budín de pasas"?</strong></p>
+                    <label><input type="radio" name="q1" value="0"> A) Dalton</label>
+                    <label><input type="radio" name="q1" value="1"> B) Thomson</label>
+                    <label><input type="radio" name="q1" value="2"> C) Rutherford</label>
+                    <label><input type="radio" name="q1" value="3"> D) Bohr</label>
+                    <div class="respuesta-correcta" style="display:none;">✅ Correcta: B) Thomson</div>
+                </div>
+                <!-- Pregunta 2 -->
+                <div class="pregunta">
+                    <p><strong>2. ¿Qué descubrió Rutherford en su experimento con láminas de oro?</strong></p>
+                    <label><input type="radio" name="q2" value="0"> A) El electrón</label>
+                    <label><input type="radio" name="q2" value="1"> B) El núcleo atómico</label>
+                    <label><input type="radio" name="q2" value="2"> C) El neutrón</label>
+                    <label><input type="radio" name="q2" value="3"> D) Los niveles de energía</label>
+                    <div class="respuesta-correcta" style="display:none;">✅ Correcta: B) El núcleo atómico</div>
+                </div>
+                <!-- Pregunta 3 -->
+                <div class="pregunta">
+                    <p><strong>3. ¿Cuál es la carga del neutrón?</strong></p>
+                    <label><input type="radio" name="q3" value="0"> A) +1</label>
+                    <label><input type="radio" name="q3" value="1"> B) -1</label>
+                    <label><input type="radio" name="q3" value="2"> C) 0</label>
+                    <label><input type="radio" name="q3" value="3"> D) +2</label>
+                    <div class="respuesta-correcta" style="display:none;">✅ Correcta: C) 0</div>
+                </div>
+                <!-- Pregunta 4 -->
+                <div class="pregunta">
+                    <p><strong>4. ¿Qué número cuántico indica la forma del orbital?</strong></p>
+                    <label><input type="radio" name="q4" value="0"> A) n</label>
+                    <label><input type="radio" name="q4" value="1"> B) l</label>
+                    <label><input type="radio" name="q4" value="2"> C) m<sub>l</sub></label>
+                    <label><input type="radio" name="q4" value="3"> D) m<sub>s</sub></label>
+                    <div class="respuesta-correcta" style="display:none;">✅ Correcta: B) l</div>
+                </div>
+                <!-- Pregunta 5 -->
+                <div class="pregunta">
+                    <p><strong>5. ¿Cuántos electrones puede albergar un orbital d como máximo?</strong></p>
+                    <label><input type="radio" name="q5" value="0"> A) 2</label>
+                    <label><input type="radio" name="q5" value="1"> B) 6</label>
+                    <label><input type="radio" name="q5" value="2"> C) 10</label>
+                    <label><input type="radio" name="q5" value="3"> D) 14</label>
+                    <div class="respuesta-correcta" style="display:none;">✅ Correcta: C) 10</div>
+                </div>
+                <!-- Pregunta 6 -->
+                <div class="pregunta">
+                    <p><strong>6. ¿Qué es un isótopo?</strong></p>
+                    <label><input type="radio" name="q6" value="0"> A) Átomos con mismo A y diferente Z</label>
+                    <label><input type="radio" name="q6" value="1"> B) Átomos con mismo Z y diferente A</label>
+                    <label><input type="radio" name="q6" value="2"> C) Átomos con mismo N y diferente Z</label>
+                    <label><input type="radio" name="q6" value="3"> D) Átomos con mismo número de electrones</label>
+                    <div class="respuesta-correcta" style="display:none;">✅ Correcta: B) Átomos con mismo Z y diferente A</div>
+                </div>
+                <!-- Pregunta 7 -->
+                <div class="pregunta">
+                    <p><strong>7. ¿Quién organizó los elementos en la primera tabla periódica basada en la masa atómica?</strong></p>
+                    <label><input type="radio" name="q7" value="0"> A) Moseley</label>
+                    <label><input type="radio" name="q7" value="1"> B) Mendeleiev</label>
+                    <label><input type="radio" name="q7" value="2"> C) Döbereiner</label>
+                    <label><input type="radio" name="q7" value="3"> D) Berzelius</label>
+                    <div class="respuesta-correcta" style="display:none;">✅ Correcta: B) Mendeleiev</div>
+                </div>
+                <!-- Pregunta 8 -->
+                <div class="pregunta">
+                    <p><strong>8. ¿Qué propiedad periódica aumenta de izquierda a derecha en un período?</strong></p>
+                    <label><input type="radio" name="q8" value="0"> A) Radio atómico</label>
+                    <label><input type="radio" name="q8" value="1"> B) Electronegatividad</label>
+                    <label><input type="radio" name="q8" value="2"> C) Carácter metálico</label>
+                    <label><input type="radio" name="q8" value="3"> D) Tamaño iónico</label>
+                    <div class="respuesta-correcta" style="display:none;">✅ Correcta: B) Electronegatividad</div>
+                </div>
+                <!-- Pregunta 9 -->
+                <div class="pregunta">
+                    <p><strong>9. ¿Cuál es la configuración electrónica del fósforo (P, Z=15)?</strong></p>
+                    <label><input type="radio" name="q9" value="0"> A) 1s²2s²2p⁶3s²3p³</label>
+                    <label><input type="radio" name="q9" value="1"> B) 1s²2s²2p⁶3s²3p⁴</label>
+                    <label><input type="radio" name="q9" value="2"> C) 1s²2s²2p⁶3s²3p⁵</label>
+                    <label><input type="radio" name="q9" value="3"> D) 1s²2s²2p⁶3s²3p²</label>
+                    <div class="respuesta-correcta" style="display:none;">✅ Correcta: A) 1s²2s²2p⁶3s²3p³</div>
+                </div>
+                <!-- Pregunta 10 -->
+                <div class="pregunta">
+                    <p><strong>10. ¿Qué partícula fue descubierta por James Chadwick en 1932?</strong></p>
+                    <label><input type="radio" name="q10" value="0"> A) Protón</label>
+                    <label><input type="radio" name="q10" value="1"> B) Electrón</label>
+                    <label><input type="radio" name="q10" value="2"> C) Neutrón</label>
+                    <label><input type="radio" name="q10" value="3"> D) Positrón</label>
+                    <div class="respuesta-correcta" style="display:none;">✅ Correcta: C) Neutrón</div>
+                </div>
+
+                <button onclick="corregirExamen()">✅ Ver respuestas</button>
+                <div id="resultadoExamen" style="margin-top:15px; font-weight:bold;"></div>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- FEYNMAN                                                    -->
+        <!-- ========================================================== -->
+        <section id="feynman-final">
+            <div class="feynman" style="margin-top:30px;">
+                <h4>🗣️ Explica este tema (Método Feynman)</h4>
+                <p><em>"Imagina que le enseñas a un niño de 5 años: ¿qué es un átomo y cómo ha cambiado nuestra idea de él a lo largo de la historia?"</em></p>
+                <textarea id="feynmanTexto" placeholder="Escribe tu explicación aquí..."></textarea>
+                <button onclick="guardarFeynman()">💾 Guardar explicación</button>
+                <p id="feynmanGuardado" style="color:#22c55e; margin-top:8px; display:none;">✅ Explicación guardada</p>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- CUADRO RESUMEN                                             -->
+        <!-- ========================================================== -->
+        <section id="cuadro-resumen" style="margin-top:30px;">
+            <h2>📊 Cuadro Resumen: Modelos Atómicos</h2>
+            <div style="background:#1e293b; border-radius:14px; padding:16px; overflow-x:auto;">
+                <table style="width:100%; border-collapse:collapse; color:#e2e8f0; font-size:13px;">
+                    <thead>
+                        <tr style="background:#0f172a; color:#38bdf8;">
+                            <th style="padding:8px; border:1px solid #334155;">Modelo</th>
+                            <th style="padding:8px; border:1px solid #334155;">Año</th>
+                            <th style="padding:8px; border:1px solid #334155;">Científico</th>
+                            <th style="padding:8px; border:1px solid #334155;">Descripción</th>
+                            <th style="padding:8px; border:1px solid #334155;">Aportación clave</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td style="padding:6px; border:1px solid #334155;"><strong>Dalton</strong></td><td style="padding:6px; border:1px solid #334155;">1803</td><td style="padding:6px; border:1px solid #334155;">John Dalton</td><td style="padding:6px; border:1px solid #334155;">Esfera maciza, indivisible e indestructible</td><td style="padding:6px; border:1px solid #334155;">Teoría atómica, leyes ponderales</td></tr>
+                        <tr><td style="padding:6px; border:1px solid #334155;"><strong>Thomson</strong></td><td style="padding:6px; border:1px solid #334155;">1904</td><td style="padding:6px; border:1px solid #334155;">J.J. Thomson</td><td style="padding:6px; border:1px solid #334155;">"Budín de pasas", electrones incrustados en carga positiva</td><td style="padding:6px; border:1px solid #334155;">Descubrimiento del electrón, relación e⁻/m</td></tr>
+                        <tr><td style="padding:6px; border:1px solid #334155;"><strong>Rutherford</strong></td><td style="padding:6px; border:1px solid #334155;">1911</td><td style="padding:6px; border:1px solid #334155;">E. Rutherford</td><td style="padding:6px; border:1px solid #334155;">Núcleo central positivo, electrones orbitando, espacio vacío</td><td style="padding:6px; border:1px solid #334155;">Descubrimiento del núcleo atómico</td></tr>
+                        <tr><td style="padding:6px; border:1px solid #334155;"><strong>Bohr</strong></td><td style="padding:6px; border:1px solid #334155;">1913</td><td style="padding:6px; border:1px solid #334155;">Niels Bohr</td><td style="padding:6px; border:1px solid #334155;">Niveles de energía cuantizados, saltos cuánticos</td><td style="padding:6px; border:1px solid #334155;">Explicación de espectros atómicos</td></tr>
+                        <tr><td style="padding:6px; border:1px solid #334155;"><strong>Sommerfeld</strong></td><td style="padding:6px; border:1px solid #334155;">1916</td><td style="padding:6px; border:1px solid #334155;">A. Sommerfeld</td><td style="padding:6px; border:1px solid #334155;">Órbitas elípticas y circulares, subniveles</td><td style="padding:6px; border:1px solid #334155;">Niveles y subniveles de energía</td></tr>
+                        <tr><td style="padding:6px; border:1px solid #334155;"><strong>Schrödinger</strong></td><td style="padding:6px; border:1px solid #334155;">1926</td><td style="padding:6px; border:1px solid #334155;">E. Schrödinger</td><td style="padding:6px; border:1px solid #334155;">Orbitales, nubes de probabilidad, números cuánticos</td><td style="padding:6px; border:1px solid #334155;">Modelo cuántico actual</td></tr>
+                    </tbody>
+                </table>
+                <p style="text-align:center; color:#94a3b8; font-size:12px; margin-top:10px;">📋 Fuente: elaboración propia basada en el PDF</p>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- REFERENCIAS BIBLIOGRÁFICAS                                 -->
+        <!-- ========================================================== -->
+        <section id="referencias">
+            <h2>📚 Referencias Bibliográficas</h2>
+            <div class="referencias">
+                <ul style="list-style-type: none; padding-left: 0;">
+                    <li>1. Sandi Serruco, M. C. (2024). <em>El modelo atómico actual y sus aplicaciones</em>. Libro-Quimica 2024 psa-46-70.</li>
+                    <li>2. Chang, R. (2010). <em>Química</em> (10ª ed.). México: McGraw-Hill.</li>
+                    <li>3. Brown, T. L., LeMay, H. E., Bursten, B. E., & Murphy, C. J. (2009). <em>Química: La ciencia central</em> (11ª ed.). México: Pearson.</li>
+                    <li>4. Petrucci, R. H., Herring, F. G., Madura, J. D., & Bissonnette, C. (2011). <em>Química general</em> (10ª ed.). Madrid: Pearson.</li>
+                    <li>5. IUPAC. (2019). <em>Periodic Table of the Elements</em>. Recuperado de https://iupac.org/what-we-do/periodic-table-of-elements/</li>
+                </ul>
+                <p style="color:#94a3b8; font-size:12px; margin-top:10px; text-align:center;">
+                    📖 Estas referencias amplían y sustentan el contenido desarrollado.
+                </p>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- MENÚ DE TEMAS                                              -->
+        <!-- ========================================================== -->
+        <div style="text-align:center; margin-top:30px; padding:20px; border-top:2px solid #334155;">
+            <a href="../temas.html" class="btn-menu" style="
+                display:inline-block;
+                padding:12px 35px;
+                background:var(--primary-color);
+                color:white;
+                border-radius:10px;
+                font-weight:600;
+                text-decoration:none;
+                transition:0.3s;
+            ">📋 Menú de temas</a>
+        </div>
+
+    </main>
+</div>
+
+<!-- ============================================================ -->
+<!-- 4. FOOTER                                                     -->
+<!-- ============================================================ -->
+<footer class="footer-global">
+    <p>⚗️ ChemStudy · Simulador de Estudio · 2026</p>
+</footer>
+
+<!-- ============================================================ -->
+<!-- 5. JAVASCRIPT                                                 -->
+<!-- ============================================================ -->
+<script>
+
+    // ========================================================
+    // 1. PROGRESO
+    // ========================================================
+    let progreso = 0;
+    const secciones = document.querySelectorAll('.contenido > section, .contenido > section section');
+    const barra = document.getElementById('barraProgreso');
+    const porcentajeTexto = document.getElementById('porcentajeProgreso');
+
+    function actualizarProgreso() {
+        let vistas = 0;
+        secciones.forEach(sec => {
+            const rect = sec.getBoundingClientRect();
+            if (rect.top < window.innerHeight * 0.7) vistas++;
+        });
+        progreso = Math.round((vistas / secciones.length) * 100);
+        barra.style.width = progreso + '%';
+        porcentajeTexto.textContent = progreso;
+    }
+
+    window.addEventListener('scroll', actualizarProgreso);
+    window.addEventListener('load', actualizarProgreso);
+
+    // ========================================================
+    // 2. FLASHCARDS (12 en total)
+    // ========================================================
+    let flashcardsAcertadas = 0;
+    let flashcardsTotales = 0;
+    let totalFlashcards = 12;
+
+    function actualizarFlashcardsGlobal() {
+        document.getElementById('flashcardsCompletadas').textContent = flashcardsAcertadas;
+        document.querySelectorAll('[id^="flashcardProgreso"]').forEach(el => {
+            el.textContent = flashcardsAcertadas;
+        });
+        document.querySelectorAll('[id^="flashcardTotal"]').forEach(el => {
+            el.textContent = totalFlashcards;
+        });
+    }
+
+    function flashcardAcertada() {
+        flashcardsAcertadas++;
+        flashcardsTotales++;
+        actualizarFlashcardsGlobal();
+        alert('✅ ¡Bien!');
+    }
+
+    function flashcardFallada() {
+        flashcardsTotales++;
+        actualizarFlashcardsGlobal();
+        alert('❌ Revísalo después.');
+    }
+
+    actualizarFlashcardsGlobal();
+
+    // ========================================================
+    // 3. FEYNMAN
+    // ========================================================
+    function guardarFeynman() {
+        const texto = document.getElementById('feynmanTexto').value;
+        if (texto.trim().length > 0) {
+            localStorage.setItem('feynman_modelo_atomico', texto);
+            document.getElementById('feynmanGuardado').style.display = 'block';
+            setTimeout(() => {
+                document.getElementById('feynmanGuardado').style.display = 'none';
+            }, 3000);
+        } else {
+            alert('✍️ Escribe algo antes de guardar.');
+        }
+    }
+
+    // ========================================================
+    // 4. MINI EXAMEN
+    // ========================================================
+    function corregirExamen() {
+        const preguntas = document.querySelectorAll('.pregunta');
+        let correctas = 0;
+        const respuestasCorrectas = [1, 1, 2, 1, 2, 1, 1, 1, 0, 2];
+
+        preguntas.forEach((p, i) => {
+            const seleccionada = p.querySelector('input:checked');
+            const respuestaDiv = p.querySelector('.respuesta-correcta');
+            respuestaDiv.style.display = 'block';
+
+            if (seleccionada && parseInt(seleccionada.value) === respuestasCorrectas[i]) {
+                correctas++;
+                seleccionada.parentElement.style.color = '#22c55e';
+            } else if (seleccionada) {
+                seleccionada.parentElement.style.color = '#ef4444';
+            }
+        });
+
+        document.getElementById('resultadoExamen').textContent =
+            `📊 Resultado: ${correctas}/10 correctas (${(correctas/10)*100}%)`;
+    }
+
+    // ========================================================
+    // 5. POMODORO
+    // ========================================================
+    let pomodoroActivo = false;
+    let pomodoroTiempo = 25 * 60;
+    let pomodoroIntervalo = null;
+    let pomodoroContador = 1;
+
+    function actualizarPomodoroDisplay() {
+        const min = String(Math.floor(pomodoroTiempo / 60)).padStart(2, '0');
+        const seg = String(pomodoroTiempo % 60).padStart(2, '0');
+        document.getElementById('pomodoroMinutos').textContent = min;
+        document.getElementById('pomodoroSegundos').textContent = seg;
+    }
+
+    function iniciarPomodoro() {
+        if (pomodoroActivo) return;
+        pomodoroActivo = true;
+        pomodoroIntervalo = setInterval(() => {
+            pomodoroTiempo--;
+            actualizarPomodoroDisplay();
+            if (pomodoroTiempo <= 0) {
+                clearInterval(pomodoroIntervalo);
+                pomodoroActivo = false;
+                alert('⏰ ¡Tiempo completado! Descansa 5 minutos.');
+                pomodoroContador++;
+                document.getElementById('pomodoroContador').textContent = pomodoroContador;
+                pomodoroTiempo = 25 * 60;
+                actualizarPomodoroDisplay();
+            }
+        }, 1000);
+    }
+
+    function pausarPomodoro() {
+        clearInterval(pomodoroIntervalo);
+        pomodoroActivo = false;
+    }
+
+    function reiniciarPomodoro() {
+        clearInterval(pomodoroIntervalo);
+        pomodoroActivo = false;
+        pomodoroTiempo = 25 * 60;
+        actualizarPomodoroDisplay();
+    }
+
+    // ========================================================
+    // 6. ÍNDICE - RESALTADO DE SECCIÓN ACTIVA
+    // ========================================================
+    const enlaces = document.querySelectorAll('.indice a');
+
+    window.addEventListener('scroll', () => {
+        let actual = '';
+        secciones.forEach(sec => {
+            const rect = sec.getBoundingClientRect();
+            if (rect.top < 200) {
+                actual = sec.getAttribute('id');
+            }
+        });
+        enlaces.forEach(enlace => {
+            enlace.parentElement.classList.remove('activo');
+            if (enlace.getAttribute('href') === '#' + actual) {
+                enlace.parentElement.classList.add('activo');
+            }
+        });
+    });
+
+    // ========================================================
+    // 7. SCROLL SUAVE
+    // ========================================================
+    document.querySelectorAll('.indice a').forEach(enlace => {
+        enlace.addEventListener('click', (e) => {
+            e.preventDefault();
+            const target = document.querySelector(enlace.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+
+    // ========================================================
+    // 8. TIEMPO DE ESTUDIO (simulado)
+    // ========================================================
+    let tiempoEstudio = 0;
+    setInterval(() => {
+        tiempoEstudio++;
+        document.getElementById('tiempoEstudio').textContent = tiempoEstudio;
+    }, 60000);
+
+</script>
+
+</body>
+</html>

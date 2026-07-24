@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Física - Tema 3: Cinemática en una dimensión</title>
+    <link rel="stylesheet" href="tema-base.css">
+    <style>
+        /* ================================================================
+           PERSONALIZACIÓN PARA FÍSICA (TEMA 3)
+           ================================================================ */
+        :root {
+            --primary-color: #dc2626;    /* Rojo */
+            --secondary-color: #f87171;  /* Rojo claro */
+            --accent-color: #ef4444;
+        }
+
+        .tema-header h1::before { content: "⚡ "; }
+        .indice ul li.activo a { background: var(--primary-color); border-left-color: var(--secondary-color); }
+        .barra-interna { background: linear-gradient(90deg, var(--primary-color), var(--secondary-color)); }
+        .logo { color: var(--secondary-color); }
+        .nav-global a:hover { color: var(--secondary-color); background: #334155; }
+        .contenido h2 { color: var(--secondary-color); }
+        .indice h3 { color: var(--secondary-color); }
+        .flashcard h4 { color: var(--secondary-color); }
+        .examen button { background: var(--primary-color); }
+        .examen button:hover { background: #b91c1c; }
+        .pomodoro h3 { color: var(--primary-color); }
+        .pomodoro-timer { color: var(--secondary-color); }
+        .mapa-mental h4 { color: var(--secondary-color); }
+        .mapa-nodo.principal { background: var(--primary-color); }
+
+        .definicion-destacada {
+            background: #1e293b;
+            border-left: 4px solid var(--secondary-color);
+            padding: 16px 20px;
+            border-radius: 12px;
+            margin: 16px 0;
+        }
+        .definicion-destacada p { margin: 0; color: #f1f5f9; }
+        .definicion-destacada strong { color: var(--secondary-color); }
+
+        .dato-curioso {
+            background: #0f172a;
+            border: 1px solid var(--secondary-color);
+            border-radius: 12px;
+            padding: 14px 18px;
+            margin: 16px 0;
+        }
+        .dato-curioso p { margin: 0; color: #cbd5e1; }
+        .dato-curioso strong { color: var(--secondary-color); }
+
+        .autoevaluacion {
+            background: #1e293b;
+            border: 2px solid var(--secondary-color);
+            border-radius: 14px;
+            padding: 20px;
+            margin: 25px 0;
+        }
+        .autoevaluacion h3 { color: var(--secondary-color); }
+        .autoevaluacion li { padding: 8px 0; border-bottom: 1px solid #334155; color: #cbd5e1; }
+        .autoevaluacion li:last-child { border-bottom: none; }
+        .autoevaluacion li strong { color: #f1f5f9; }
+
+        .referencias {
+            background: #0f172a;
+            border-left: 4px solid var(--secondary-color);
+            border-radius: 14px;
+            padding: 20px;
+            margin: 25px 0;
+        }
+        .referencias li { font-size: 13px; color: #94a3b8; margin-bottom: 6px; }
+        .referencias h4 { color: var(--secondary-color); margin-bottom: 12px; }
+
+        .active-recall {
+            background: #0f172a;
+            border: 2px solid #ef4444;
+            border-radius: 14px;
+            padding: 20px;
+            margin: 25px 0;
+        }
+        .active-recall h4 { color: #ef4444; }
+
+        .resumen-rapido { border-left: 5px solid var(--secondary-color) !important; }
+
+        .tabla-fila span:first-child { color: var(--secondary-color); min-width: 150px; }
+        .tabla-fila span:nth-child(2) { color: #e2e8f0; flex: 2; }
+
+        .tabla-compleja {
+            overflow-x: auto;
+            margin: 16px 0;
+        }
+        .tabla-compleja table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+            color: #e2e8f0;
+            background: #0f172a;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .tabla-compleja th {
+            background: #1e293b;
+            color: var(--secondary-color);
+            padding: 10px 12px;
+            text-align: left;
+            border-bottom: 2px solid #334155;
+        }
+        .tabla-compleja td {
+            padding: 8px 12px;
+            border-bottom: 1px solid #334155;
+        }
+        .tabla-compleja tr:last-child td { border-bottom: none; }
+        .tabla-compleja strong { color: var(--secondary-color); }
+
+        .formula-destacada {
+            background: #0f172a;
+            border-radius: 10px;
+            padding: 12px 16px;
+            margin: 10px 0;
+            text-align: center;
+            font-size: 20px;
+            color: #f1f5f9;
+            border: 1px solid var(--secondary-color);
+            font-family: 'Times New Roman', serif;
+        }
+        .formula-destacada .highlight { color: var(--secondary-color); font-weight: bold; }
+
+        .ejercicio-resuelto {
+            background: #1e293b;
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin: 16px 0;
+            border-left: 4px solid var(--secondary-color);
+        }
+        .ejercicio-resuelto p { margin: 4px 0; color: #cbd5e1; }
+        .ejercicio-resuelto strong { color: var(--secondary-color); }
+        .ejercicio-resuelto .solucion {
+            background: #0f172a;
+            padding: 10px 14px;
+            border-radius: 8px;
+            margin-top: 8px;
+            color: #e2e8f0;
+        }
+
+        @media (max-width: 768px) {
+            .tabla-fila { flex-direction: column; }
+            .tabla-fila span { min-width: auto; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ============================================================ -->
+<!-- 1. HEADER GLOBAL                                              -->
+<!-- ============================================================ -->
+<header class="header-global">
+    <div class="logo">⚡ PhysStudy</div>
+    <nav class="nav-global">
+        <a href="../index.html">🏠 Inicio</a>
+        <a href="../temas.html">📚 Temas</a>
+        <a href="../Primer mini examen/examenGUjaja.html">📝 Examen</a>
+    </nav>
+</header>
+
+<!-- ============================================================ -->
+<!-- 2. PROGRESO DEL TEMA                                          -->
+<!-- ============================================================ -->
+<div class="tema-header">
+    <h1>Física - Tema 3: Cinemática en una dimensión</h1>
+    <div class="progreso">
+        <span>Progreso: <span id="porcentajeProgreso">0</span>%</span>
+        <div class="barra">
+            <div class="barra-interna" id="barraProgreso" style="width: 0%;"></div>
+        </div>
+    </div>
+    <div class="tema-meta">
+        <span>⏱️ <span id="tiempoEstudio">0</span> min estudiados</span>
+        <span>📇 <span id="flashcardsCompletadas">0</span> flashcards</span>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- 3. CUERPO: ÍNDICE + CONTENIDO                                -->
+<!-- ============================================================ -->
+<div class="contenedor-estudio">
+
+    <!-- ===================== -->
+    <!-- 3.1 ÍNDICE (sticky)   -->
+    <!-- ===================== -->
+    <aside class="indice">
+        <h3>📌 Índice</h3>
+        <ul>
+            <li class="activo"><a href="#resumen">⭐ Resumen</a></li>
+            <li><a href="#pomodoro">⏱️ Pomodoro</a></li>
+            <li><a href="#introduccion">1. Introducción</a></li>
+            <li><a href="#conceptos">2. Conceptos clave</a></li>
+            <li><a href="#sistema-referencia">2.1 Sistema de referencia</a></li>
+            <li><a href="#desplazamiento">2.2 Desplazamiento y distancia</a></li>
+            <li><a href="#velocidad">2.3 Velocidad y rapidez</a></li>
+            <li><a href="#aceleracion">2.4 Aceleración</a></li>
+            <li><a href="#mur">3. Movimiento uniforme (MUR)</a></li>
+            <li><a href="#graficas-mur">3.1 Gráficas MUR</a></li>
+            <li><a href="#mua">4. Movimiento uniformemente acelerado (MUA)</a></li>
+            <li><a href="#ecuaciones-mua">4.1 Ecuaciones MUA</a></li>
+            <li><a href="#graficas-mua">4.2 Gráficas MUA</a></li>
+            <li><a href="#caida-libre">5. Caída libre</a></li>
+            <li><a href="#ecuaciones-caida">5.1 Ecuaciones y simetría</a></li>
+            <li><a href="#ejemplos">6. Ejemplos resueltos</a></li>
+            <li><a href="#autoevaluacion">7. Autoevaluación</a></li>
+            <li><a href="#examen">8. Mini Examen</a></li>
+            <li><a href="#cuadro-resumen">📊 Cuadro resumen</a></li>
+            <li><a href="#referencias">📚 Referencias</a></li>
+        </ul>
+    </aside>
+
+    <!-- ===================== -->
+    <!-- 3.2 CONTENIDO          -->
+    <!-- ===================== -->
+    <main class="contenido">
+
+        <!-- ========================================================== -->
+        <!-- RESUMEN RÁPIDO                                              -->
+        <!-- ========================================================== -->
+        <section id="resumen" class="resumen-rapido">
+            <h2>⭐ Resumen Rápido</h2>
+            <p><strong>Cinemática:</strong> estudio del movimiento sin considerar sus causas.</p>
+            <ul>
+                <li><strong>Movimiento:</strong> cambio de posición con el tiempo. Depende del sistema de referencia.</li>
+                <li><strong>Desplazamiento (Δx):</strong> cambio de posición (vectorial). <strong>Distancia:</strong> longitud de la trayectoria (escalar).</li>
+                <li><strong>Velocidad media:</strong> Δx/Δt (vectorial). <strong>Rapidez media:</strong> distancia/Δt (escalar).</li>
+                <li><strong>Aceleración media:</strong> cambio de velocidad / Δt.</li>
+                <li><strong>MUR:</strong> velocidad constante. <em>x = x₀ + v·t</em> (pendiente = v).</li>
+                <li><strong>MUA:</strong> aceleración constante. Ecuaciones: <em>v = v₀ + at</em>, <em>x = v₀t + ½at²</em>, <em>v² = v₀² + 2aΔx</em>.</li>
+                <li><strong>Caída libre:</strong> MUA con a = g = 9.8 m/s² hacia abajo. Movimiento simétrico (tiempo de subida = tiempo de bajada).</li>
+            </ul>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- POMODORO                                                    -->
+        <!-- ========================================================== -->
+        <section id="pomodoro" class="pomodoro">
+            <h3>⏱️ Pomodoro · Enfoque de estudio</h3>
+            <p style="color:#94a3b8; font-size:14px; margin-bottom:12px;">
+                Estudia por 25 minutos, descansa 5. Repite 4 ciclos y toma un descanso largo de 15-30 min.
+            </p>
+            <div class="pomodoro-timer">
+                <span id="pomodoroMinutos">25</span>:<span id="pomodoroSegundos">00</span>
+            </div>
+            <div class="pomodoro-botones">
+                <button onclick="iniciarPomodoro()">▶ Iniciar</button>
+                <button onclick="pausarPomodoro()">⏸ Pausar</button>
+                <button onclick="reiniciarPomodoro()">⏹ Reiniciar</button>
+            </div>
+            <p>🍅 Pomodoro #<span id="pomodoroContador">1</span> de hoy</p>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- 1. INTRODUCCIÓN                                            -->
+        <!-- ========================================================== -->
+        <section id="introduccion">
+            <h2>1. Introducción</h2>
+            <p>Todo en el Universo se mueve constantemente. Aunque parezcas estático, la Tierra gira sobre su eje, orbita alrededor del Sol, y el Sol se mueve respecto al centro de la Vía Láctea. La <strong>Física</strong> estudia el movimiento a través de la <strong>Mecánica</strong>, que se divide en:</p>
+            <ul>
+                <li><strong>Cinemática:</strong> describe el movimiento sin considerar las causas (fuerzas).</li>
+                <li><strong>Dinámica:</strong> estudia las causas del movimiento y sus cambios.</li>
+            </ul>
+            <p>En este tema nos centramos en el <strong>movimiento en una dimensión</strong> (horizontal o vertical). Definiremos posición, desplazamiento, velocidad y aceleración, y estudiaremos dos casos particulares: movimiento con velocidad constante (MUR) y con aceleración constante (MUA y caída libre).</p>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- 2. CONCEPTOS CLAVE                                          -->
+        <!-- ========================================================== -->
+        <section id="conceptos">
+            <h2>2. Conceptos clave</h2>
+
+            <section id="sistema-referencia">
+                <h3>2.1 Sistema de referencia</h3>
+                <div class="definicion-destacada">
+                    <p><strong>Sistema de referencia:</strong> conjunto de ejes coordenados (usualmente x, y, z) desde el cual se observa y mide el movimiento. El movimiento es relativo: un objeto puede estar en reposo respecto a un sistema y en movimiento respecto a otro.</p>
+                </div>
+                <p>En la figura 1, la persona A está en reposo respecto a la caja, pero en movimiento según la persona B (sistema fijo). Para describir el movimiento, debemos especificar el sistema de referencia. En la mecánica clásica, a menudo usamos sistemas de referencia "fijos" (por ejemplo, el suelo).</p>
+                <!-- IMAGEN: Sistemas de referencia -->
+                <div class="imagen-placeholder">
+                    <img src="imagenes/fisica1.png"
+                    alt="Estructura interna del hueso: tejido compacto y esponjoso" 
+                    style="max-width:100%; border-radius:8px;">
+                    <p style="margin-top:8px; color:#94a3b8; font-size:13px;">
+                    🖼️ <strong>IMAGEN:</strong> Dos sistemas de referencia: A (móvil) y B (fijo) (fig. 1 del PDF) - <em>Fuente: fisicafacilito.blogspot.com</em></p>
+                </div>
+            </section>
+
+            <section id="desplazamiento">
+                <h3>2.2 Desplazamiento y distancia recorrida</h3>
+                <div class="definicion-destacada">
+                    <p><strong>Desplazamiento (Δx):</strong> es el cambio de posición de un objeto. Se define como la diferencia entre la posición final (x) y la posición inicial (x₀):</p>
+                    <p style="font-size:20px; text-align:center; margin-top:6px;"><strong>Δx = x − x₀</strong></p>
+                    <p>Es una <strong>magnitud vectorial</strong> (tiene dirección y sentido). En una dimensión, el signo positivo indica desplazamiento hacia la derecha (o arriba) y negativo hacia la izquierda (o abajo).</p>
+                </div>
+                <!-- IMAGEN: Desplazamientos -->
+                <div class="imagen-placeholder">
+                    <p>🖼️ <strong>IMAGEN:</strong> Desplazamientos positivo y negativo respecto a un sistema de referencia (fig. 3 del PDF)</p>
+                </div>
+                <div class="definicion-destacada" style="border-left-color: #f59e0b;">
+                    <p><strong>Distancia recorrida (d):</strong> es la longitud total de la trayectoria seguida por el móvil. Es una <strong>magnitud escalar</strong> (solo importa la cantidad, no la dirección).</p>
+                </div>
+                <p>Por ejemplo, si un objeto se mueve 3 m a la derecha y luego 3 m a la izquierda, el desplazamiento total es 0, pero la distancia recorrida es 6 m.</p>
+            </section>
+
+            <section id="velocidad">
+                <h3>2.3 Velocidad y rapidez</h3>
+                <div class="definicion-destacada">
+                    <p><strong>Velocidad media (</strong><span style="font-size:20px;">v̄</span><strong>):</strong> cociente entre el desplazamiento y el intervalo de tiempo.</p>
+                    <p style="font-size:20px; text-align:center; margin-top:6px;"><strong>v̄ = Δx / Δt = (x − x₀) / (t − t₀)</strong></p>
+                    <p>Es un <strong>vector</strong>. Sus unidades en el SI son m/s.</p>
+                </div>
+                <div class="definicion-destacada" style="border-left-color: #f59e0b;">
+                    <p><strong>Rapidez media (|v|):</strong> cociente entre la distancia recorrida y el intervalo de tiempo.</p>
+                    <p style="font-size:20px; text-align:center; margin-top:6px;"><strong>|v| = d / Δt</strong></p>
+                    <p>Es una <strong>magnitud escalar</strong> (siempre positiva).</p>
+                </div>
+                <p>Unidades comunes: m/s, km/h, ft/s, nudos (milla náutica/h).</p>
+                <div class="dato-curioso">
+                    <p>💡 <strong>Dato:</strong> La velocidad de la luz en el vacío es 3.00 × 10⁸ m/s, la mayor velocidad posible en el universo. El sonido viaja a unos 340 m/s en el aire.</p>
+                </div>
+            </section>
+
+            <section id="aceleracion">
+                <h3>2.4 Aceleración media</h3>
+                <div class="definicion-destacada">
+                    <p><strong>Aceleración media (</strong><span style="font-size:20px;">ā</span><strong>):</strong> cambio de la velocidad en un intervalo de tiempo.</p>
+                    <p style="font-size:20px; text-align:center; margin-top:6px;"><strong>ā = Δv / Δt = (v − v₀) / (t − t₀)</strong></p>
+                    <p>Es un <strong>vector</strong>. Sus unidades son m/s² (o ft/s², etc.). La aceleración indica la rapidez con que cambia la velocidad.</p>
+                </div>
+                <p>Si la aceleración tiene el mismo sentido que la velocidad, el objeto acelera (aumenta su rapidez). Si es opuesto, desacelera (frena).</p>
+            </section>
+
+            <!-- ========================================================== -->
+            <!-- FLASHCARD (1)                                               -->
+            <!-- ========================================================== -->
+            <div class="flashcard">
+                <h4>📇 Flashcard · Repaso Rápido</h4>
+                <p style="font-size:13px; color:#94a3b8; margin-bottom:10px;">💡 Toca la tarjeta para ver la respuesta. Luego indica si lo sabías o no.</p>
+                <div class="flashcard-inner" onclick="this.querySelector('.flashcard-respuesta').style.display='block'">
+                    <p><strong>"Diferencia entre velocidad y rapidez"</strong></p>
+                    <p class="flashcard-respuesta" style="display:none;">La <strong>velocidad</strong> es vectorial (desplazamiento/tiempo) y puede ser negativa. La <strong>rapidez</strong> es escalar (distancia/tiempo) y siempre positiva.</p>
+                </div>
+                <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:10px;">
+                    <button onclick="flashcardAcertada()">✅ Lo sabía</button>
+                    <button onclick="flashcardFallada()">❌ Lo olvidé</button>
+                </div>
+                <p style="font-size:13px; color:#64748b; margin-top:8px;">
+                    📊 Progreso: <span id="flashcardProgreso1">0</span> de <span id="flashcardTotal1">12</span> flashcards
+                </p>
+            </div>
+
+            <!-- Active Recall -->
+            <div class="active-recall">
+                <h4>❓ Active Recall</h4>
+                <p style="color:#cbd5e1;"><strong>¿Qué es un sistema de referencia y por qué es importante?</strong></p>
+                <details style="margin-top:10px; cursor:pointer; color:#94a3b8;">
+                    <summary style="font-weight:bold; color:#38bdf8;">👆 Ver respuesta</summary>
+                    <p style="color:#22c55e; margin-top:8px; padding:12px; background:#1e293b; border-radius:8px;">
+                        Es un conjunto de ejes desde el cual se observa el movimiento. El movimiento es relativo: la descripción depende del sistema de referencia elegido. Por ejemplo, un pasajero está en reposo respecto al tren, pero en movimiento respecto al suelo.
+                    </p>
+                </details>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- 3. MOVIMIENTO UNIFORME RECTILÍNEO (MUR)                    -->
+        <!-- ========================================================== -->
+        <section id="mur">
+            <h2>3. Movimiento Uniforme Rectilíneo (MUR)</h2>
+            <div class="definicion-destacada">
+                <p><strong>MUR:</strong> movimiento en línea recta con <strong>velocidad constante</strong>. El objeto recorre desplazamientos iguales en tiempos iguales. La aceleración es cero.</p>
+            </div>
+            <p>Ecuación fundamental:</p>
+            <div class="formula-destacada">
+                <strong>x = x₀ + v · Δt</strong>
+            </div>
+            <p>donde v es la velocidad constante (puede ser positiva o negativa según el sentido). Si el origen de tiempos es t₀ = 0, entonces:</p>
+            <div class="formula-destacada">
+                <strong>x = x₀ + v · t</strong>
+            </div>
+            <p>Esta es la ecuación de una línea recta en la gráfica <strong>x vs t</strong>, donde la pendiente es la velocidad.</p>
+
+            <!-- ========================================================== -->
+            <!-- 3.1 GRÁFICAS MUR                                           -->
+            <!-- ========================================================== -->
+            <section id="graficas-mur">
+                <h3>3.1 Gráficas del MUR</h3>
+                <!-- IMAGEN: Gráfica x vs t MUR -->
+                <div class="imagen-placeholder">
+                    <img src="imagenes/fisica2.png"
+                    alt="Estructura interna del hueso: tejido compacto y esponjoso" 
+                    style="max-width:100%; border-radius:8px;">
+                    <p style="margin-top:8px; color:#94a3b8; font-size:13px;">
+                    🖼️ <strong>IMAGEN:</strong> Gráfica posición-tiempo para MUR (fig. 4 del PDF) - <em>Fuente: Serway, Jewett</em></p>
+                </div>
+                <!-- IMAGEN: Gráficas v vs t y a vs t -->
+                <div class="imagen-placeholder">
+                    <img src="imagenes/fisica3.png"
+                    alt="Estructura interna del hueso: tejido compacto y esponjoso" 
+                    style="max-width:100%; border-radius:8px;">
+                    <p style="margin-top:8px; color:#94a3b8; font-size:13px;">
+                    🖼️ <strong>IMAGEN:</strong> Gráficas velocidad-tiempo y aceleración-tiempo para MUR (fig. 5 del PDF)</p>
+                </div>
+                <p>En la gráfica <strong>v vs t</strong>, la velocidad es constante (recta horizontal). En <strong>a vs t</strong>, la aceleración es cero.</p>
+            </section>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- 4. MOVIMIENTO UNIFORMEMENTE ACELERADO (MUA)                -->
+        <!-- ========================================================== -->
+        <section id="mua">
+            <h2>4. Movimiento Uniformemente Acelerado (MUA)</h2>
+            <div class="definicion-destacada">
+                <p><strong>MUA:</strong> movimiento en línea recta con <strong>aceleración constante</strong>. La velocidad cambia de manera uniforme (aumenta o disminuye en la misma proporción por unidad de tiempo).</p>
+            </div>
+
+            <!-- ========================================================== -->
+            <!-- 4.1 ECUACIONES MUA                                         -->
+            <!-- ========================================================== -->
+            <section id="ecuaciones-mua">
+                <h3>4.1 Ecuaciones del MUA</h3>
+                <p>Si la aceleración es constante (a) y el tiempo inicial es t₀ = 0, se cumplen las siguientes relaciones:</p>
+                <div class="formula-destacada">
+                    <strong>v = v₀ + a · t</strong> (velocidad en función del tiempo)
+                </div>
+                <div class="formula-destacada">
+                    <strong>x = x₀ + v₀ · t + ½ · a · t²</strong> (posición en función del tiempo)
+                </div>
+                <div class="formula-destacada">
+                    <strong>v² = v₀² + 2 · a · (x − x₀)</strong> (relación independiente del tiempo)
+                </div>
+                <div class="formula-destacada">
+                    <strong>x − x₀ = ½ · (v₀ + v) · t</strong> (posición usando velocidades media)
+                </div>
+                <p>Estas ecuaciones son válidas para cualquier movimiento con aceleración constante, incluyendo caída libre (con a = ±g).</p>
+            </section>
+
+            <!-- ========================================================== -->
+            <!-- 4.2 GRÁFICAS MUA                                           -->
+            <!-- ========================================================== -->
+            <section id="graficas-mua">
+                <h3>4.2 Gráficas del MUA</h3>
+                <!-- IMAGEN: Gráficas MUA -->
+                <div class="imagen-placeholder">
+                    <img src="imagenes/fisica4.png"
+                    alt="Estructura interna del hueso: tejido compacto y esponjoso" 
+                    style="max-width:100%; border-radius:8px;">
+                    <p style="margin-top:8px; color:#94a3b8; font-size:13px;">
+                    🖼️ <strong>IMAGEN:</strong> Gráficas posición, velocidad y aceleración vs tiempo para MUA (fig. 6 del PDF) - <em>Fuente: elaboración propia</em></p>
+                </div>
+                <ul>
+                    <li><strong>x vs t:</strong> parábola (curva cuadrática). La concavidad indica el signo de la aceleración.</li>
+                    <li><strong>v vs t:</strong> línea recta con pendiente igual a la aceleración.</li>
+                    <li><strong>a vs t:</strong> recta horizontal (aceleración constante).</li>
+                </ul>
+            </section>
+
+            <!-- ========================================================== -->
+            <!-- FLASHCARD (2)                                               -->
+            <!-- ========================================================== -->
+            <div class="flashcard">
+                <h4>📇 Flashcard · Repaso Rápido</h4>
+                <p style="font-size:13px; color:#94a3b8; margin-bottom:10px;">💡 Toca la tarjeta para ver la respuesta. Luego indica si lo sabías o no.</p>
+                <div class="flashcard-inner" onclick="this.querySelector('.flashcard-respuesta').style.display='block'">
+                    <p><strong>"Ecuaciones del MUA"</strong></p>
+                    <p class="flashcard-respuesta" style="display:none;">v = v₀ + at, x = x₀ + v₀t + ½at², v² = v₀² + 2aΔx, Δx = ½(v₀+v)t.</p>
+                </div>
+                <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:10px;">
+                    <button onclick="flashcardAcertada()">✅ Lo sabía</button>
+                    <button onclick="flashcardFallada()">❌ Lo olvidé</button>
+                </div>
+                <p style="font-size:13px; color:#64748b; margin-top:8px;">
+                    📊 Progreso: <span id="flashcardProgreso2">0</span> de <span id="flashcardTotal2">12</span> flashcards
+                </p>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- 5. CAÍDA LIBRE                                             -->
+        <!-- ========================================================== -->
+        <section id="caida-libre">
+            <h2>5. Caída libre</h2>
+            <div class="definicion-destacada">
+                <p><strong>Caída libre:</strong> movimiento de un objeto bajo la acción exclusiva de la gravedad, sin resistencia del aire. Es un caso particular de MUA con aceleración <strong>g = 9.8 m/s²</strong> hacia abajo (aproximadamente constante cerca de la superficie terrestre). En el sistema inglés, g = 32 ft/s².</p>
+            </div>
+            <p>Galileo demostró que todos los cuerpos, independientemente de su masa, caen con la misma aceleración en ausencia de rozamiento.</p>
+
+            <!-- IMAGEN: Caída libre -->
+            <div class="imagen-placeholder">
+                <p>🖼️ <strong>IMAGEN:</strong> a) Posición de una pelota en caída libre; b) Tubo de Newton (fig. 7 del PDF) - <em>Fuente: Wikipedia, Giancoli</em></p>
+            </div>
+
+            <!-- ========================================================== -->
+            <!-- 5.1 ECUACIONES Y SIMETRÍA                                  -->
+            <!-- ========================================================== -->
+            <section id="ecuaciones-caida">
+                <h3>5.1 Ecuaciones y movimiento simétrico</h3>
+                <p>Para la caída libre, usamos el eje vertical (y). Si tomamos hacia arriba como positivo, la aceleración es <strong>a = −g</strong>. Las ecuaciones son:</p>
+                <div class="formula-destacada">
+                    <strong>v = v₀ − g·t</strong>
+                </div>
+                <div class="formula-destacada">
+                    <strong>y = v₀·t − ½·g·t²</strong>
+                </div>
+                <div class="formula-destacada">
+                    <strong>v² = v₀² − 2·g·(y − y₀)</strong>
+                </div>
+                <p>Si se lanza un objeto verticalmente hacia arriba, el movimiento es simétrico:</p>
+                <ul>
+                    <li><strong>Altura máxima (y<sub>máx</sub>):</strong> cuando v = 0. <span style="color:var(--secondary-color); font-weight:bold;">y<sub>máx</sub> = v₀² / (2g)</span></li>
+                    <li><strong>Tiempo de subida (t<sub>s</sub>):</strong> t<sub>s</sub> = v₀ / g</li>
+                    <li><strong>Tiempo total de vuelo (t<sub>t</sub>):</strong> t<sub>t</sub> = 2·v₀ / g (si regresa al mismo nivel)</li>
+                </ul>
+                <p>El tiempo de subida es igual al de bajada (en ausencia de rozamiento).</p>
+            </section>
+
+            <!-- ========================================================== -->
+            <!-- FLASHCARD (3)                                               -->
+            <!-- ========================================================== -->
+            <div class="flashcard">
+                <h4>📇 Flashcard · Repaso Rápido</h4>
+                <p style="font-size:13px; color:#94a3b8; margin-bottom:10px;">💡 Toca la tarjeta para ver la respuesta. Luego indica si lo sabías o no.</p>
+                <div class="flashcard-inner" onclick="this.querySelector('.flashcard-respuesta').style.display='block'">
+                    <p><strong>"¿Cuál es la altura máxima en caída libre?"</strong></p>
+                    <p class="flashcard-respuesta" style="display:none;">y<sub>máx</sub> = v₀² / (2g). Se alcanza cuando la velocidad final se hace cero (v = 0).</p>
+                </div>
+                <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:10px;">
+                    <button onclick="flashcardAcertada()">✅ Lo sabía</button>
+                    <button onclick="flashcardFallada()">❌ Lo olvidé</button>
+                </div>
+                <p style="font-size:13px; color:#64748b; margin-top:8px;">
+                    📊 Progreso: <span id="flashcardProgreso3">0</span> de <span id="flashcardTotal3">12</span> flashcards
+                </p>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- 6. EJEMPLOS RESUELTOS                                      -->
+        <!-- ========================================================== -->
+        <section id="ejemplos">
+            <h2>6. Ejemplos resueltos</h2>
+
+            <div class="ejercicio-resuelto">
+                <p><strong>Ejemplo 1 (MUR):</strong> Un atleta recorre 1.00 km de ida y vuelta. Tiempo de ida: 5.5 min, vuelta: 4.5 min. Calcule rapidez y velocidad medias para ida y total.</p>
+                <details style="margin-top:8px; cursor:pointer; color:#94a3b8;">
+                    <summary style="font-weight:bold; color:var(--secondary-color);">👆 Ver solución</summary>
+                    <div class="solucion">
+                        <p><strong>Ida:</strong> d = 1000 m, Δt = 330 s. Rapidez = 1000/330 = 3.03 m/s. Velocidad = +3.03 m/s (hacia la derecha).</p>
+                        <p><strong>Total:</strong> d = 2000 m, Δt = 600 s. Rapidez = 2000/600 = 3.33 m/s. Desplazamiento total = 0, por lo que velocidad media = 0.</p>
+                    </div>
+                </details>
+            </div>
+
+            <div class="ejercicio-resuelto">
+                <p><strong>Ejemplo 2 (gráfica x vs t):</strong> Dada una gráfica de posición vs tiempo con 4 intervalos (0-10s, 10-15s, 15-20s, 20-25s), calcule desplazamientos y velocidades.</p>
+                <details style="margin-top:8px; cursor:pointer; color:#94a3b8;">
+                    <summary style="font-weight:bold; color:var(--secondary-color);">👆 Ver solución</summary>
+                    <div class="solucion">
+                        <p><strong>Intervalo I (0-10s):</strong> Δx = +20 m, v = 2 m/s.</p>
+                        <p><strong>Intervalo II (10-15s):</strong> Δx = 0, v = 0 (reposo).</p>
+                        <p><strong>Intervalo III (15-20s):</strong> Δx = −10 m, v = −2 m/s.</p>
+                        <p><strong>Intervalo IV (20-25s):</strong> Δx = 0, v = 0.</p>
+                    </div>
+                </details>
+            </div>
+
+            <div class="ejercicio-resuelto">
+                <p><strong>Ejemplo 3 (MUA):</strong> Un auto arranca del reposo con aceleración de 5 m/s². ¿Qué velocidad alcanza después de recorrer 100 ft? (1 ft = 0.305 m)</p>
+                <details style="margin-top:8px; cursor:pointer; color:#94a3b8;">
+                    <summary style="font-weight:bold; color:var(--secondary-color);">👆 Ver solución</summary>
+                    <div class="solucion">
+                        <p>Convertir 100 ft a metros: 100 × 0.305 = 30.5 m.</p>
+                        <p>Usamos v² = v₀² + 2aΔx = 0 + 2(5)(30.5) = 305 → v = 17.5 m/s.</p>
+                    </div>
+                </details>
+            </div>
+
+            <div class="ejercicio-resuelto">
+                <p><strong>Ejemplo 4 (caída libre):</strong> Se lanza una piedra verticalmente hacia arriba con v₀ = 9 m/s. Calcule tiempo de subida y altura máxima.</p>
+                <details style="margin-top:8px; cursor:pointer; color:#94a3b8;">
+                    <summary style="font-weight:bold; color:var(--secondary-color);">👆 Ver solución</summary>
+                    <div class="solucion">
+                        <p>t<sub>s</sub> = v₀/g = 9/9.8 = 0.918 s.</p>
+                        <p>y<sub>máx</sub> = v₀²/(2g) = 81/(19.6) = 4.13 m.</p>
+                    </div>
+                </details>
+            </div>
+
+            <div class="ejercicio-resuelto">
+                <p><strong>Ejemplo 5 (movimiento relativo):</strong> Dos autos A y B separados 100 m se mueven al encuentro con velocidades constantes de 80 m/s y 70 m/s respectivamente. Calcule tiempo de encuentro y posición.</p>
+                <details style="margin-top:8px; cursor:pointer; color:#94a3b8;">
+                    <summary style="font-weight:bold; color:var(--secondary-color);">👆 Ver solución</summary>
+                    <div class="solucion">
+                        <p>Ecuaciones: x<sub>A</sub> = 80t, x<sub>B</sub> = 100 − 70t.</p>
+                        <p>En el encuentro: 80t = 100 − 70t → 150t = 100 → t = 0.667 s.</p>
+                        <p>Posición: x = 80(0.667) = 53.3 m desde A.</p>
+                    </div>
+                </details>
+            </div>
+
+            <div class="ejercicio-resuelto">
+                <p><strong>Ejemplo 6 (policía y auto):</strong> Un auto a 30 m/s pasa un anuncio. 1 s después, un policía acelera a 3 m/s². ¿Cuánto tarda en alcanzarlo y cuál es su velocidad?</p>
+                <details style="margin-top:8px; cursor:pointer; color:#94a3b8;">
+                    <summary style="font-weight:bold; color:var(--secondary-color);">👆 Ver solución</summary>
+                    <div class="solucion">
+                        <p>Posición del auto: x<sub>auto</sub> = 30 + 30t (t=0 cuando el policía arranca).</p>
+                        <p>Posición del policía: x<sub>policía</sub> = ½(3)t² = 1.5t².</p>
+                        <p>Igualamos: 30 + 30t = 1.5t² → 1.5t² − 30t − 30 = 0 → t = 20.9 s (solución positiva).</p>
+                        <p>Velocidad del policía: v = at = 3(20.9) = 62.7 m/s.</p>
+                    </div>
+                </details>
+            </div>
+
+            <div class="ejercicio-resuelto">
+                <p><strong>Ejemplo 7 (caída libre con altura inicial):</strong> Desde una altura de 120 m se lanza una piedra hacia abajo con 5 m/s. Calcule tiempo de llegada al suelo y velocidad final.</p>
+                <details style="margin-top:8px; cursor:pointer; color:#94a3b8;">
+                    <summary style="font-weight:bold; color:var(--secondary-color);">👆 Ver solución</summary>
+                    <div class="solucion">
+                        <p>Ecuación: y = −120 = −5t − 4.9t² → 4.9t² + 5t − 120 = 0.</p>
+                        <p>t = 4.46 s (solución positiva).</p>
+                        <p>v = v₀ − gt = −5 − 9.8(4.46) = −48.7 m/s (el signo indica hacia abajo).</p>
+                    </div>
+                </details>
+            </div>
+
+            <!-- Mapa Mental -->
+            <div class="mapa-mental">
+                <h4>🧠 Mapa Mental: Cinemática en una dimensión</h4>
+                <div class="mapa">
+                    <div class="mapa-nodo principal">📐 CINEMÁTICA</div>
+                    <div class="mapa-hijos" style="flex-wrap: wrap; gap: 15px;">
+                        <div class="mapa-nodo" style="min-width: 100px;">Conceptos<br><small>Posición, desplazamiento, distancia, velocidad, aceleración</small></div>
+                        <div class="mapa-nodo" style="min-width: 100px;">MUR<br><small>v = cte, a = 0, x = x₀ + vt</small></div>
+                        <div class="mapa-nodo" style="min-width: 100px;">MUA<br><small>a = cte, v = v₀ + at, x = v₀t + ½at²</small></div>
+                        <div class="mapa-nodo" style="min-width: 100px;">Caída libre<br><small>a = g (9.8 m/s²), y<sub>máx</sub> = v₀²/2g</small></div>
+                    </div>
+                </div>
+                <p style="text-align:center; color:#94a3b8; font-size:13px; margin-top:10px;">
+                    🔹 El movimiento se describe con ecuaciones y gráficas; la elección del sistema de referencia es clave.
+                </p>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- 7. AUTOEVALUACIÓN                                          -->
+        <!-- ========================================================== -->
+        <section id="autoevaluacion">
+            <h2>7. Preguntas de Autoevaluación</h2>
+
+            <div class="autoevaluacion">
+                <h3>📝 Ejercicios propuestos (PDF)</h3>
+                <ol style="list-style-type: decimal; padding-left: 20px;">
+                    <li><strong>Usted conduce a su casa desde la escuela a 95 km/h durante 130 km. Luego llueve y baja a 65 km/h. Llega después de 3h 20 min. a) ¿Rapidez promedio? b) ¿Distancia total?</strong></li>
+                    <li><strong>Un objeto se mueve a velocidad constante y recorre 20 m en 4 s. a) ¿Velocidad? b) ¿Tiempo para 75 m?</strong></li>
+                    <li><strong>Un corredor pasa por un punto a 20 m en 4 s. a) ¿Velocidad? b) ¿Posición después de 10 s adicionales?</strong></li>
+                    <li><strong>Un tren de 120 m y una moto viajan en el mismo sentido. La moto va al doble de velocidad. ¿Qué distancia recorre la moto desde que alcanza hasta que rebasa al tren?</strong></li>
+                    <li><strong>¿Cuál es la distancia de frenado para una aceleración máxima de 250 m/s² desde 105 km/h?</strong></li>
+                    <li><strong>Una piedra se lanza hacia abajo con 5 m/s desde un risco y golpea el suelo después de 3.25 s. ¿Velocidad con que llega?</strong></li>
+                    <li><strong>Se lanza una bola hacia arriba con 12 m/s. ¿Intervalo de tiempo entre que sale y vuelve a la mano?</strong></li>
+                    <li><strong>Dada una gráfica v-t (0-3s, 3-5s, 5-9s), calcule aceleraciones.</strong></li>
+                    <li><strong>Una pelota se lanza hacia arriba con 10 m/s desde 35 m de altura. ¿Cuánto tarda en llegar al suelo?</strong></li>
+                    <li><strong>Un estudiante lanza llaves verticalmente hacia arriba a su amigo en una ventana a 6 m. Las atrapa después de 1.70 s. ¿Velocidad inicial?</strong></li>
+                </ol>
+                <details style="margin-top:15px; cursor:pointer; color:#94a3b8;">
+                    <summary style="font-weight:bold; color:#38bdf8;">👆 Ver respuestas (selección)</summary>
+                    <div style="background:#0f172a; padding:15px; border-radius:10px; margin-top:10px; color:#e2e8f0; font-size:14px;">
+                        <p><strong>1.</strong> a) 85 km/h; b) 280 km (aprox).</p>
+                        <p><strong>2.</strong> a) 5 m/s; b) 15 s.</p>
+                        <p><strong>3.</strong> a) 5 m/s; b) 70 m (desde el punto inicial).</p>
+                        <p><strong>4.</strong> 240 m (la moto debe recorrer 120 m más que el tren).</p>
+                        <p><strong>5.</strong> 1.70 m (usando v² = 2ad).</p>
+                        <p><strong>6.</strong> −36.85 m/s (hacia abajo).</p>
+                        <p><strong>7.</strong> 2.45 s (t<sub>t</sub> = 2v₀/g).</p>
+                        <p><strong>8.</strong> (0-3s): 2.67 m/s²; (3-5s): 0; (5-9s): −5 m/s².</p>
+                        <p><strong>9.</strong> 3.9 s (resolver ecuación cuadrática).</p>
+                        <p><strong>10.</strong> 11.9 m/s (usando y = v₀t − ½gt²).</p>
+                    </div>
+                </details>
+            </div>
+
+            <!-- Feynman -->
+            <div class="feynman" style="margin-top:30px;">
+                <h4>🗣️ Explica este tema (Método Feynman)</h4>
+                <p><em>"Imagina que le enseñas a un niño de 5 años: ¿qué es el movimiento y cómo lo medimos?"</em></p>
+                <textarea id="feynmanTexto" placeholder="Escribe tu explicación aquí..."></textarea>
+                <button onclick="guardarFeynman()">💾 Guardar explicación</button>
+                <p id="feynmanGuardado" style="color:#22c55e; margin-top:8px; display:none;">✅ Explicación guardada</p>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- 8. MINI EXAMEN                                             -->
+        <!-- ========================================================== -->
+        <section id="examen">
+            <h2>8. Mini Examen (10 preguntas)</h2>
+            <p>Responde y haz clic en <strong>"Ver respuestas"</strong>.</p>
+
+            <div class="examen">
+                <!-- Pregunta 1 -->
+                <div class="pregunta">
+                    <p><strong>1. ¿Qué magnitud es vectorial?</strong></p>
+                    <label><input type="radio" name="q1" value="0"> A) Rapidez</label>
+                    <label><input type="radio" name="q1" value="1"> B) Distancia</label>
+                    <label><input type="radio" name="q1" value="2"> C) Velocidad</label>
+                    <label><input type="radio" name="q1" value="3"> D) Tiempo</label>
+                    <div class="respuesta-correcta" style="display:none;">✅ Correcta: C) Velocidad</div>
+                </div>
+                <!-- Pregunta 2 -->
+                <div class="pregunta">
+                    <p><strong>2. En el MUR, ¿qué gráfica es una recta horizontal?</strong></p>
+                    <label><input type="radio" name="q2" value="0"> A) x vs t</label>
+                    <label><input type="radio" name="q2" value="1"> B) v vs t</label>
+                    <label><input type="radio" name="q2" value="2"> C) a vs t</label>
+                    <label><input type="radio" name="q2" value="3"> D) B y C</label>
+                    <div class="respuesta-correcta" style="display:none;">✅ Correcta: D) B y C</div>
+                </div>
+                <!-- Pregunta 3 -->
+                <div class="pregunta">
+                    <p><strong>3. La ecuación x = x₀ + v₀t + ½at² corresponde a:</strong></p>
+                    <label><input type="radio" name="q3" value="0"> A) MUR</label>
+                    <label><input type="radio" name="q3" value="1"> B) MUA</label>
+                    <label><input type="radio" name="q3" value="2"> C) Caída libre</label>
+                    <label><input type="radio" name="q3" value="3"> D) B y C</label>
+                    <div class="respuesta-correcta" style="display:none;">✅ Correcta: D) B y C</div>
+                </div>
+                <!-- Pregunta 4 -->
+                <div class="pregunta">
+                    <p><strong>4. En la caída libre, la aceleración es:</strong></p>
+                    <label><input type="radio" name="q4" value="0"> A) variable</label>
+                    <label><input type="radio" name="q4" value="1"> B) cero</label>
+                    <label><input type="radio" name="q4" value="2"> C) g = 9.8 m/s²</label>
+                    <label><input type="radio" name="q4" value="3"> D) depende de la masa</label>
+                    <div class="respuesta-correcta" style="display:none;">✅ Correcta: C) g = 9.8 m/s²</div>
+                </div>
+                <!-- Pregunta 5 -->
+                <div class="pregunta">
+                    <p><strong>5. Si un objeto se lanza hacia arriba con v₀, el tiempo de subida es:</strong></p>
+                    <label><input type="radio" name="q5" value="0"> A) v₀/g</label>
+                    <label><input type="radio" name="q5" value="1"> B) 2v₀/g</label>
+                    <label><input type="radio" name="q5" value="2"> C) v₀²/(2g)</label>
+                    <label><input type="radio" name="q5" value="3"> D) g/v₀</label>
+                    <div class="respuesta-correcta" style="display:none;">✅ Correcta: A) v₀/g</div>
+                </div>
+                <!-- Pregunta 6 -->
+                <div class="pregunta">
+                    <p><strong>6. Un auto viaja a 20 m/s y frena con aceleración −4 m/s². ¿Cuánto tarda en detenerse?</strong></p>
+                    <label><input type="radio" name="q6" value="0"> A) 2 s</label>
+                    <label><input type="radio" name="q6" value="1"> B) 4 s</label>
+                    <label><input type="radio" name="q6" value="2"> C) 5 s</label>
+                    <label><input type="radio" name="q6" value="3"> D) 10 s</label>
+                    <div class="respuesta-correcta" style="display:none;">✅ Correcta: C) 5 s</div>
+                </div>
+                <!-- Pregunta 7 -->
+                <div class="pregunta">
+                    <p><strong>7. ¿Qué representa la pendiente de la gráfica x vs t en el MUR?</strong></p>
+                    <label><input type="radio" name="q7" value="0"> A) Aceleración</label>
+                    <label><input type="radio" name="q7" value="1"> B) Velocidad</label>
+                    <label><input type="radio" name="q7" value="2"> C) Desplazamiento</label>
+                    <label><input type="radio" name="q7" value="3"> D) Distancia</label>
+                    <div class="respuesta-correcta" style="display:none;">✅ Correcta: B) Velocidad</div>
+                </div>
+                <!-- Pregunta 8 -->
+                <div class="pregunta">
+                    <p><strong>8. Se deja caer una piedra desde el reposo. ¿Qué velocidad tiene después de 3 s? (g = 10 m/s²)</strong></p>
+                    <label><input type="radio" name="q8" value="0"> A) 10 m/s</label>
+                    <label><input type="radio" name="q8" value="1"> B) 20 m/s</label>
+                    <label><input type="radio" name="q8" value="2"> C) 30 m/s</label>
+                    <label><input type="radio" name="q8" value="3"> D) 40 m/s</label>
+                    <div class="respuesta-correcta" style="display:none;">✅ Correcta: C) 30 m/s</div>
+                </div>
+                <!-- Pregunta 9 -->
+                <div class="pregunta">
+                    <p><strong>9. En el MUA, la gráfica v vs t es:</strong></p>
+                    <label><input type="radio" name="q9" value="0"> A) Una parábola</label>
+                    <label><input type="radio" name="q9" value="1"> B) Una recta horizontal</label>
+                    <label><input type="radio" name="q9" value="2"> C) Una recta con pendiente a</label>
+                    <label><input type="radio" name="q9" value="3"> D) Una curva exponencial</label>
+                    <div class="respuesta-correcta" style="display:none;">✅ Correcta: C) Una recta con pendiente a</div>
+                </div>
+                <!-- Pregunta 10 -->
+                <div class="pregunta">
+                    <p><strong>10. Un objeto en caída libre desde el reposo recorre en el primer segundo una distancia de:</strong></p>
+                    <label><input type="radio" name="q10" value="0"> A) 4.9 m</label>
+                    <label><input type="radio" name="q10" value="1"> B) 9.8 m</label>
+                    <label><input type="radio" name="q10" value="2"> C) 19.6 m</label>
+                    <label><input type="radio" name="q10" value="3"> D) 0 m</label>
+                    <div class="respuesta-correcta" style="display:none;">✅ Correcta: A) 4.9 m</div>
+                </div>
+
+                <button onclick="corregirExamen()">✅ Ver respuestas</button>
+                <div id="resultadoExamen" style="margin-top:15px; font-weight:bold;"></div>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- CUADRO RESUMEN                                              -->
+        <!-- ========================================================== -->
+        <section id="cuadro-resumen" style="margin-top:30px;">
+            <h2>📊 Cuadro Resumen: Cinemática en una dimensión</h2>
+            <div style="background:#1e293b; border-radius:14px; padding:16px; overflow-x:auto;">
+                <table style="width:100%; border-collapse:collapse; color:#e2e8f0; font-size:13px;">
+                    <thead>
+                        <tr style="background:#0f172a; color:#38bdf8;">
+                            <th style="padding:8px; border:1px solid #334155;">Movimiento</th>
+                            <th style="padding:8px; border:1px solid #334155;">Características</th>
+                            <th style="padding:8px; border:1px solid #334155;">Ecuaciones</th>
+                            <th style="padding:8px; border:1px solid #334155;">Gráfica x vs t</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td style="padding:6px; border:1px solid #334155;"><strong>MUR</strong></td><td style="padding:6px; border:1px solid #334155;">v = cte, a = 0</td><td style="padding:6px; border:1px solid #334155;">x = x₀ + vt</td><td style="padding:6px; border:1px solid #334155;">Recta (pendiente v)</td></tr>
+                        <tr><td style="padding:6px; border:1px solid #334155;"><strong>MUA</strong></td><td style="padding:6px; border:1px solid #334155;">a = cte</td><td style="padding:6px; border:1px solid #334155;">v = v₀+at, x = v₀t+½at², v² = v₀²+2aΔx</td><td style="padding:6px; border:1px solid #334155;">Parábola</td></tr>
+                        <tr><td style="padding:6px; border:1px solid #334155;"><strong>Caída libre</strong></td><td style="padding:6px; border:1px solid #334155;">a = −g (si ↑ positivo)</td><td style="padding:6px; border:1px solid #334155;">Mismas que MUA con a = −g, y en lugar de x</td><td style="padding:6px; border:1px solid #334155;">Parábola vertical</td></tr>
+                    </tbody>
+                </table>
+                <p style="text-align:center; color:#94a3b8; font-size:12px; margin-top:10px;">📋 Fuente: elaboración propia basada en el PDF</p>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- REFERENCIAS BIBLIOGRÁFICAS                                 -->
+        <!-- ========================================================== -->
+        <section id="referencias">
+            <h2>📚 Referencias Bibliográficas</h2>
+            <div class="referencias">
+                <ul style="list-style-type: none; padding-left: 0;">
+                    <li>1. Serway, R. A., & Faughn, J. S. (2005). <em>Física. Volumen 1</em> (5ª ed.). México: Cengage Learning.</li>
+                    <li>2. Sears, Zemansky, Young, & Freedman. (2013). <em>Física Universitaria. Volumen I</em> (13ª ed.). México: Pearson Educación.</li>
+                    <li>3. Walker, J., Halliday, D., & Resnick, R. (2008). <em>Fundamentals of Physics</em> (8ª ed.). EE.UU: John Wiley & Sons.</li>
+                    <li>4. Tipler, P. A., & Mosca, G. (2005). <em>Física para la ciencia y la tecnología. Volumen 1</em> (5ª ed.). Barcelona: Reverté.</li>
+                    <li>5. Hewitt, P. (2007). <em>Física conceptual</em> (10ª ed.). México: Pearson Educación.</li>
+                    <li>6. Bauer, W., & Westfall, G. D. (2011). <em>Física para ingeniería y ciencia</em>. México: McGraw-Hill.</li>
+                    <li>7. Giancoli, D. (2006). <em>Física, Principios con aplicaciones. Volumen 1</em> (6ª ed.). México: Pearson Educación.</li>
+                </ul>
+                <p style="color:#94a3b8; font-size:12px; margin-top:10px; text-align:center;">
+                    📖 Estas referencias sustentan el contenido desarrollado en esta página.
+                </p>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- MENÚ DE TEMAS                                              -->
+        <!-- ========================================================== -->
+        <div style="text-align:center; margin-top:30px; padding:20px; border-top:2px solid #334155;">
+            <a href="../temas.html" class="btn-menu" style="
+                display:inline-block;
+                padding:12px 35px;
+                background:var(--primary-color);
+                color:white;
+                border-radius:10px;
+                font-weight:600;
+                text-decoration:none;
+                transition:0.3s;
+            ">📋 Menú de temas</a>
+        </div>
+
+    </main>
+</div>
+
+<!-- ============================================================ -->
+<!-- 4. FOOTER                                                     -->
+<!-- ============================================================ -->
+<footer class="footer-global">
+    <p>⚡ PhysStudy · Simulador de Estudio · 2026</p>
+</footer>
+
+<!-- ============================================================ -->
+<!-- 5. JAVASCRIPT                                                 -->
+<!-- ============================================================ -->
+<script>
+
+    // ========================================================
+    // 1. PROGRESO
+    // ========================================================
+    let progreso = 0;
+    const secciones = document.querySelectorAll('.contenido > section, .contenido > section section');
+    const barra = document.getElementById('barraProgreso');
+    const porcentajeTexto = document.getElementById('porcentajeProgreso');
+
+    function actualizarProgreso() {
+        let vistas = 0;
+        secciones.forEach(sec => {
+            const rect = sec.getBoundingClientRect();
+            if (rect.top < window.innerHeight * 0.7) vistas++;
+        });
+        progreso = Math.round((vistas / secciones.length) * 100);
+        barra.style.width = progreso + '%';
+        porcentajeTexto.textContent = progreso;
+    }
+
+    window.addEventListener('scroll', actualizarProgreso);
+    window.addEventListener('load', actualizarProgreso);
+
+    // ========================================================
+    // 2. FLASHCARDS (12 en total)
+    // ========================================================
+    let flashcardsAcertadas = 0;
+    let flashcardsTotales = 0;
+    let totalFlashcards = 12;
+
+    function actualizarFlashcardsGlobal() {
+        document.getElementById('flashcardsCompletadas').textContent = flashcardsAcertadas;
+        document.querySelectorAll('[id^="flashcardProgreso"]').forEach(el => {
+            el.textContent = flashcardsAcertadas;
+        });
+        document.querySelectorAll('[id^="flashcardTotal"]').forEach(el => {
+            el.textContent = totalFlashcards;
+        });
+    }
+
+    function flashcardAcertada() {
+        flashcardsAcertadas++;
+        flashcardsTotales++;
+        actualizarFlashcardsGlobal();
+        alert('✅ ¡Bien!');
+    }
+
+    function flashcardFallada() {
+        flashcardsTotales++;
+        actualizarFlashcardsGlobal();
+        alert('❌ Revísalo después.');
+    }
+
+    actualizarFlashcardsGlobal();
+
+    // ========================================================
+    // 3. FEYNMAN
+    // ========================================================
+    function guardarFeynman() {
+        const texto = document.getElementById('feynmanTexto').value;
+        if (texto.trim().length > 0) {
+            localStorage.setItem('feynman_cinematica', texto);
+            document.getElementById('feynmanGuardado').style.display = 'block';
+            setTimeout(() => {
+                document.getElementById('feynmanGuardado').style.display = 'none';
+            }, 3000);
+        } else {
+            alert('✍️ Escribe algo antes de guardar.');
+        }
+    }
+
+    // ========================================================
+    // 4. MINI EXAMEN
+    // ========================================================
+    function corregirExamen() {
+        const preguntas = document.querySelectorAll('.pregunta');
+        let correctas = 0;
+        const respuestasCorrectas = [2, 3, 3, 2, 0, 2, 1, 2, 2, 0];
+
+        preguntas.forEach((p, i) => {
+            const seleccionada = p.querySelector('input:checked');
+            const respuestaDiv = p.querySelector('.respuesta-correcta');
+            respuestaDiv.style.display = 'block';
+
+            if (seleccionada && parseInt(seleccionada.value) === respuestasCorrectas[i]) {
+                correctas++;
+                seleccionada.parentElement.style.color = '#22c55e';
+            } else if (seleccionada) {
+                seleccionada.parentElement.style.color = '#ef4444';
+            }
+        });
+
+        document.getElementById('resultadoExamen').textContent =
+            `📊 Resultado: ${correctas}/10 correctas (${(correctas/10)*100}%)`;
+    }
+
+    // ========================================================
+    // 5. POMODORO
+    // ========================================================
+    let pomodoroActivo = false;
+    let pomodoroTiempo = 25 * 60;
+    let pomodoroIntervalo = null;
+    let pomodoroContador = 1;
+
+    function actualizarPomodoroDisplay() {
+        const min = String(Math.floor(pomodoroTiempo / 60)).padStart(2, '0');
+        const seg = String(pomodoroTiempo % 60).padStart(2, '0');
+        document.getElementById('pomodoroMinutos').textContent = min;
+        document.getElementById('pomodoroSegundos').textContent = seg;
+    }
+
+    function iniciarPomodoro() {
+        if (pomodoroActivo) return;
+        pomodoroActivo = true;
+        pomodoroIntervalo = setInterval(() => {
+            pomodoroTiempo--;
+            actualizarPomodoroDisplay();
+            if (pomodoroTiempo <= 0) {
+                clearInterval(pomodoroIntervalo);
+                pomodoroActivo = false;
+                alert('⏰ ¡Tiempo completado! Descansa 5 minutos.');
+                pomodoroContador++;
+                document.getElementById('pomodoroContador').textContent = pomodoroContador;
+                pomodoroTiempo = 25 * 60;
+                actualizarPomodoroDisplay();
+            }
+        }, 1000);
+    }
+
+    function pausarPomodoro() {
+        clearInterval(pomodoroIntervalo);
+        pomodoroActivo = false;
+    }
+
+    function reiniciarPomodoro() {
+        clearInterval(pomodoroIntervalo);
+        pomodoroActivo = false;
+        pomodoroTiempo = 25 * 60;
+        actualizarPomodoroDisplay();
+    }
+
+    // ========================================================
+    // 6. ÍNDICE - RESALTADO DE SECCIÓN ACTIVA
+    // ========================================================
+    const enlaces = document.querySelectorAll('.indice a');
+
+    window.addEventListener('scroll', () => {
+        let actual = '';
+        secciones.forEach(sec => {
+            const rect = sec.getBoundingClientRect();
+            if (rect.top < 200) {
+                actual = sec.getAttribute('id');
+            }
+        });
+        enlaces.forEach(enlace => {
+            enlace.parentElement.classList.remove('activo');
+            if (enlace.getAttribute('href') === '#' + actual) {
+                enlace.parentElement.classList.add('activo');
+            }
+        });
+    });
+
+    // ========================================================
+    // 7. SCROLL SUAVE
+    // ========================================================
+    document.querySelectorAll('.indice a').forEach(enlace => {
+        enlace.addEventListener('click', (e) => {
+            e.preventDefault();
+            const target = document.querySelector(enlace.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+
+    // ========================================================
+    // 8. TIEMPO DE ESTUDIO (simulado)
+    // ========================================================
+    let tiempoEstudio = 0;
+    setInterval(() => {
+        tiempoEstudio++;
+        document.getElementById('tiempoEstudio').textContent = tiempoEstudio;
+    }, 60000);
+
+</script>
+
+</body>
+</html>

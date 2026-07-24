@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biología - Tema 2: Osteología</title>
+    <link rel="stylesheet" href="tema-base.css">
+    <style>
+        /* Personalización para Anatomía */
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #38bdf8;
+            --accent-color: #60a5fa;
+        }
+        .tema-header h1::before {
+            content: "🩺 ";
+        }
+        .indice ul li.activo a {
+            background: #2563eb;
+        }
+        /* Estilo para referencias bibliográficas */
+        .referencias {
+            background: #0f172a;
+            border-radius: 14px;
+            padding: 20px;
+            margin: 25px 0;
+            border-left: 4px solid #38bdf8;
+        }
+        .referencias li {
+            font-size: 13px;
+            color: #94a3b8;
+            margin-bottom: 6px;
+        }
+        .referencias h4 {
+            color: #38bdf8;
+            margin-bottom: 12px;
+        }
+        /* Estilo para definiciones destacadas */
+        .definicion-destacada {
+            background: #1e293b;
+            border-radius: 12px;
+            padding: 16px 20px;
+            border-left: 4px solid #f59e0b;
+            margin: 16px 0;
+        }
+        .definicion-destacada p {
+            margin: 0;
+            color: #f1f5f9;
+        }
+        .definicion-destacada strong {
+            color: #f59e0b;
+        }
+        /* Estilo para datos curiosos */
+        .dato-curioso {
+            background: #0f172a;
+            border-radius: 12px;
+            padding: 14px 18px;
+            border: 1px solid #8b5cf6;
+            margin: 16px 0;
+        }
+        .dato-curioso p {
+            margin: 0;
+            color: #cbd5e1;
+        }
+        .dato-curioso strong {
+            color: #8b5cf6;
+        }
+        /* Mejora para tablas */
+        .tabla-fila span:first-child {
+            font-weight: 600;
+            color: #38bdf8;
+            min-width: 150px;
+        }
+        .tabla-fila span:nth-child(2) {
+            color: #e2e8f0;
+            flex: 2;
+        }
+        /* Sección de preguntas de autoevaluación */
+        .autoevaluacion {
+            background: #1e293b;
+            border-radius: 14px;
+            padding: 20px;
+            border: 2px solid #f59e0b;
+            margin: 25px 0;
+        }
+        .autoevaluacion h3 {
+            color: #f59e0b;
+        }
+        .autoevaluacion li {
+            padding: 8px 0;
+            border-bottom: 1px solid #334155;
+            color: #cbd5e1;
+        }
+        .autoevaluacion li:last-child {
+            border-bottom: none;
+        }
+        .autoevaluacion li strong {
+            color: #f1f5f9;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ============================================================ -->
+<!-- 1. HEADER GLOBAL                                              -->
+<!-- ============================================================ -->
+<header class="header-global">
+    <div class="logo">🩺 MedStudy</div>
+    <nav class="nav-global">
+        <a href="../index.html">🏠 Inicio</a>
+        <a href="../temas.html">📚 Temas</a>
+        <a href="../Primer mini examen/examenGUjaja.html">📝 Examen</a>
+    </nav>
+</header>
+
+<!-- ============================================================ -->
+<!-- 2. PROGRESO DEL TEMA                                          -->
+<!-- ============================================================ -->
+<div class="tema-header">
+    <h1>Biología - Tema 2: Osteología</h1>
+    <div class="progreso">
+        <span>Progreso: <span id="porcentajeProgreso">0</span>%</span>
+        <div class="barra">
+            <div class="barra-interna" id="barraProgreso" style="width: 0%;"></div>
+        </div>
+    </div>
+    <div class="tema-meta">
+        <span>⏱️ <span id="tiempoEstudio">0</span> min estudiados</span>
+        <span>📇 <span id="flashcardsCompletadas">0</span> flashcards</span>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- 3. CUERPO: ÍNDICE + CONTENIDO                                -->
+<!-- ============================================================ -->
+<div class="contenedor-estudio">
+
+    <!-- ===================== -->
+    <!-- 3.1 ÍNDICE (sticky)   -->
+    <!-- ===================== -->
+    <aside class="indice">
+        <h3>📌 Índice</h3>
+        <ul>
+            <li class="activo"><a href="#resumen">⭐ Resumen</a></li>
+            <li><a href="#pomodoro">⏱️ Pomodoro</a></li>
+            <li><a href="#definicion">1. Definición</a></li>
+            <li><a href="#composicion">2. Composición</a></li>
+            <li><a href="#tipos-tejido">3. Tipos de Tejido</a></li>
+            <li><a href="#clasificacion">4. Clasificación</a></li>
+            <li><a href="#accidentes">5. Accidentes Óseos</a></li>
+            <li><a href="#vasculares">6. Agujeros Vasculares</a></li>
+            <li><a href="#esqueleto">7. Esqueleto Humano</a></li>
+            <li><a href="#funciones">8. Funciones</a></li>
+            <li><a href="#autoevaluacion">9. Autoevaluación</a></li>
+            <li><a href="#examen">10. Mini Examen</a></li>
+            <li><a href="#referencias">📚 Referencias</a></li>
+        </ul>
+    </aside>
+
+    <!-- ===================== -->
+    <!-- 3.2 CONTENIDO          -->
+    <!-- ===================== -->
+    <main class="contenido">
+
+        <!-- ========================================================== -->
+        <!-- RESUMEN RÁPIDO                                              -->
+        <!-- ========================================================== -->
+        <section id="resumen" class="resumen-rapido">
+            <h2>⭐ Resumen Rápido</h2>
+            <p><strong>Osteología</strong> = estudio de los <strong>huesos</strong>.</p>
+            <ul>
+                <li><strong>Composición:</strong> Orgánico (30-35%: colágeno + células) + Inorgánico (65-70%: hidroxiapatita)</li>
+                <li><strong>Tejidos:</strong> Compacto (80% - duro, osteonas) y Esponjoso (20% - poroso, trabéculas)</li>
+                <li><strong>Clasificación:</strong> Largos, cortos, planos, irregulares, neumáticos, sesamoideos</li>
+                <li><strong>Esqueleto:</strong> Axial (80 huesos) + Apendicular (126 huesos) = 206 huesos</li>
+                <li><strong>Funciones:</strong> Sostén, protección, palanca, depósito de calcio, hematopoyesis</li>
+            </ul>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- POMODORO                                                    -->
+        <!-- ========================================================== -->
+        <section id="pomodoro" class="pomodoro">
+            <h3>⏱️ Pomodoro · Enfoque de estudio</h3>
+            <p style="color:#94a3b8; font-size:14px; margin-bottom:12px;">
+                Estudia por 25 minutos, descansa 5. Repite 4 ciclos y toma un descanso largo de 15-30 min.
+            </p>
+            <div class="pomodoro-timer">
+                <span id="pomodoroMinutos">25</span>:<span id="pomodoroSegundos">00</span>
+            </div>
+            <div class="pomodoro-botones">
+                <button onclick="iniciarPomodoro()">▶ Iniciar</button>
+                <button onclick="pausarPomodoro()">⏸ Pausar</button>
+                <button onclick="reiniciarPomodoro()">⏹ Reiniciar</button>
+            </div>
+            <p>🍅 Pomodoro #<span id="pomodoroContador">1</span> de hoy</p>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- 1. DEFINICIÓN DE OSTEOLOGÍA                                -->
+        <!-- ========================================================== -->
+        <section id="definicion">
+            <h2>1. Definición de Osteología</h2>
+
+            <div class="definicion-destacada">
+                <p><strong>Hueso:</strong> es una variedad de tejido conectivo especializado, de consistencia dura (compacta) y color variable entre marrón y blanco terroso (blanco sucio). Esta coloración depende de la concentración del componente inorgánico o mineral.</p>
+            </div>
+
+            <p><strong>Osteología:</strong> del griego <em>osteon</em> = hueso, <em>logos</em> = estudio o tratado. Es la ciencia encargada del estudio de los huesos.</p>
+
+            <p><strong>Tejidos conectivos especializados:</strong> incluyen el tejido adiposo, cartilaginoso, óseo y la sangre.</p>
+
+            <div class="dato-curioso">
+                <p>💡 <strong>Dato curioso:</strong> El hueso es el único tejido del cuerpo humano que puede repararse completamente sin dejar cicatriz, gracias a su capacidad de regeneración.</p>
+            </div>
+
+            <div class="dato-curioso">
+                <p>📊 <strong>Dato estadístico:</strong> El esqueleto humano adulto pesa aproximadamente 10-11 kg (alrededor del 15-20% del peso corporal total).</p>
+            </div>
+
+            <!-- IMAGEN: Estructura interna del hueso -->
+            <div class="imagen-placeholder">
+                    <img src="imagenes/anatimia1.png"
+                    alt="Estructura interna del hueso: tejido compacto y esponjoso" 
+                    style="max-width:100%; border-radius:8px;">
+                    <p style="margin-top:8px; color:#94a3b8; font-size:13px;">
+                🖼️ <strong>IMAGEN:</strong> Estructura interna del hueso (tejido compacto y esponjoso) - <em>Fuente: Tórtora, Grabowski. Principios de Anatomía y Fisiología. 9ª edición</em></p>
+            </div>
+
+            <!-- IMAGEN: Hueso real -->
+            <div class="imagen-placeholder">
+                    <img src="imagenes/anatomia2.jpg"
+                    alt="Estructura interna del hueso: tejido compacto y esponjoso" 
+                    style="max-width:100%; border-radius:8px;">
+                    <p style="margin-top:8px; color:#94a3b8; font-size:13px;">
+                🖼️ <strong>IMAGEN:</strong> Hueso real (foto macroscópica) - <em>Fuente: elaboración propia</em></p>
+            </div>
+
+            <!-- ========================================================== -->
+            <!-- FLASHCARD después de Definición                             -->
+            <!-- ========================================================== -->
+            <div class="flashcard">
+                <h4>📇 Flashcard · Repaso Rápido</h4>
+                <p style="font-size:13px; color:#94a3b8; margin-bottom:10px;">
+                    💡 Toca la tarjeta para ver la respuesta. Luego indica si lo sabías o no.
+                </p>
+                <div class="flashcard-inner" onclick="this.querySelector('.flashcard-respuesta').style.display='block'">
+                    <p><strong>"Osteología"</strong></p>
+                    <p class="flashcard-respuesta" style="display:none;">Ciencia que estudia los huesos. Del griego <em>osteon</em> = hueso, <em>logos</em> = estudio.</p>
+                </div>
+                <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:10px;">
+                    <button onclick="flashcardAcertada()">✅ Lo sabía</button>
+                    <button onclick="flashcardFallada()">❌ Lo olvidé</button>
+                </div>
+                <p style="font-size:13px; color:#64748b; margin-top:8px;">
+                    📊 Progreso: <span id="flashcardProgreso">0</span> de <span id="flashcardTotal">6</span> flashcards
+                </p>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- 2. COMPOSICIÓN DEL HUESO                                    -->
+        <!-- ========================================================== -->
+        <section id="composicion">
+            <h2>2. Composición del Hueso</h2>
+
+            <p>El hueso está compuesto por dos fracciones principales: una <strong>orgánica</strong> (30-35%) y una <strong>inorgánica</strong> (65-70%), que en conjunto le otorgan sus propiedades de dureza y flexibilidad.</p>
+
+            <!-- ========== 2.1 COMPONENTE ORGÁNICO ========== -->
+            <h3>2.1. Componente Orgánico (30-35%)</h3>
+
+            <p>La <strong>matriz ósea u osteoide</strong> es una sustancia no mineralizada, secretada por los osteoblastos. Está compuesta por:</p>
+
+            <ul>
+                <li><strong>Colágeno tipo I (90%):</strong> proteína fibrilar que proporciona <strong>flexibilidad</strong> y resistencia a la tracción. Es la proteína más abundante en el cuerpo humano.</li>
+                <li><strong>Sustancia fundamental (10%):</strong> líquido que contiene:
+                    <ul>
+                        <li><strong>Osteocalcina:</strong> proteína fijadora de calcio</li>
+                        <li><strong>Osteonectina:</strong> glicoproteína que regula la mineralización</li>
+                        <li><strong>Proteoglucanos:</strong> moléculas que retienen agua</li>
+                        <li><strong>Sialoproteína:</strong> implicada en la adhesión celular</li>
+                        <li><strong>Proteínas morfogenéticas óseas (BMP):</strong> inducen la formación ósea</li>
+                        <li><strong>Proteolípidos y fosfoproteínas:</strong> participan en la mineralización</li>
+                    </ul>
+                </li>
+            </ul>
+
+            <h4>Células del hueso:</h4>
+
+            <div class="tabla">
+                <div class="tabla-fila" style="background:#0f172a; font-weight:bold; color:#38bdf8;">
+                    <span>Célula</span>
+                    <span>Función</span>
+                    <span>Ubicación</span>
+                </div>
+                <div class="tabla-fila">
+                    <span>🟢 <strong>Células Osteógenas</strong></span>
+                    <span>Células precursoras de osteoblastos y osteocitos. Presentes en "la superficie no resortiva de todos los huesos".</span>
+                    <span>Capa profunda del periostio y endostio</span>
+                </div>
+                <div class="tabla-fila">
+                    <span>🔵 <strong>Osteoblastos</strong></span>
+                    <span><strong>Construyen</strong> el hueso: sintetizan colágeno y sustancia fundamental (osteoide). Algunos se convierten en osteocitos.</span>
+                    <span>Periostio y endostio</span>
+                </div>
+                <div class="tabla-fila">
+                    <span>🟡 <strong>Osteocitos</strong></span>
+                    <span>Osteoblastos maduros atrapados en la matriz. <strong>Regulan</strong> calcio y fósforo. "Constituyen el parénquima o la masa ósea".</span>
+                    <span>Dentro de la matriz ósea (lagunas)</span>
+                </div>
+                <div class="tabla-fila">
+                    <span>🔴 <strong>Osteoclastos</strong></span>
+                    <span>Células muy grandes multinucleadas (fusión de 50 monocitos) que <strong>destruyen</strong> el hueso (resorción ósea) mediante enzimas que degradan la matriz orgánica e inorgánica.</span>
+                    <span>Superficie ósea (lagunas de Howship)</span>
+                </div>
+            </div>
+
+            <div class="dato-curioso">
+                <p>⚠️ <strong>Dato clínico:</strong> En la menopausia, la deficiencia de estrógenos activa más a los osteoclastos, lo que condiciona <strong>osteoporosis</strong>. La osteoporosis afecta a 1 de cada 3 mujeres y 1 de cada 5 hombres mayores de 50 años.</p>
+            </div>
+
+            <div class="dato-curioso">
+                <p>🔬 <strong>Dato fisiológico:</strong> El proceso de resorción ósea por osteoclastos es fundamental para el desarrollo, crecimiento, mantenimiento y reparación normal del hueso, y está controlado por mecanismos hormonales y celulares.</p>
+            </div>
+
+            <!-- IMAGEN: Células del hueso -->
+            <div class="imagen-placeholder">
+                                    <img src="imagenes/anatomia3.png"
+                    alt="Estructura interna del hueso: tejido compacto y esponjoso" 
+                    style="max-width:100%; border-radius:8px;">
+                    <p style="margin-top:8px; color:#94a3b8; font-size:13px;">
+                🖼️ <strong>IMAGEN:</strong> Componente orgánico celular del hueso - <em>Fuente: Tórtora, Grabowski. Principios de Anatomía y Fisiología. 9ª edición</em></p>
+            </div>
+
+            <!-- IMAGEN: Ciclo de remodelación ósea -->
+            <div class="imagen-placeholder">
+                                    <img src="imagenes/anatomia4.jpg"
+                    alt="Estructura interna del hueso: tejido compacto y esponjoso" 
+                    style="max-width:100%; border-radius:8px;">
+                    <p style="margin-top:8px; color:#94a3b8; font-size:13px;">
+                🖼️ <strong>IMAGEN:</strong> Ciclo de remodelación ósea (acción de osteoblastos y osteoclastos)</p>
+            </div>
+
+            <!-- ========================================================== -->
+            <!-- FLASHCARD después de Componente Orgánico                   -->
+            <!-- ========================================================== -->
+            <div class="flashcard">
+                <h4>📇 Flashcard · Repaso Rápido</h4>
+                <p style="font-size:13px; color:#94a3b8; margin-bottom:10px;">
+                    💡 Toca la tarjeta para ver la respuesta. Luego indica si lo sabías o no.
+                </p>
+                <div class="flashcard-inner" onclick="this.querySelector('.flashcard-respuesta').style.display='block'">
+                    <p><strong>"Osteoclastos"</strong></p>
+                    <p class="flashcard-respuesta" style="display:none;">Células muy grandes multinucleadas (fusión de 50 monocitos) que destruyen el hueso (resorción ósea). Se activan en la menopausia, condicionando osteoporosis.</p>
+                </div>
+                <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:10px;">
+                    <button onclick="flashcardAcertada()">✅ Lo sabía</button>
+                    <button onclick="flashcardFallada()">❌ Lo olvidé</button>
+                </div>
+                <p style="font-size:13px; color:#64748b; margin-top:8px;">
+                    📊 Progreso: <span id="flashcardProgreso2">0</span> de <span id="flashcardTotal2">6</span> flashcards
+                </p>
+            </div>
+
+            <!-- ========== 2.2 COMPONENTE INORGÁNICO ========== -->
+            <h3>2.2. Componente Inorgánico (65-70%)</h3>
+
+            <ul>
+                <li><strong>Hidroxiapatita (95%):</strong> Ca₁₀(PO₄)₆(OH)₂ — principal compuesto mineral del hueso</li>
+                <li><strong>Apatita impura:</strong> contiene carbonato de calcio</li>
+                <li><strong>Otros minerales:</strong> magnesio (Mg), flúor (F), sodio (Na), potasio (K), cloro (Cl)</li>
+                <li><strong>Proteína fijadora de calcio:</strong> osteocalcina</li>
+            </ul>
+
+            <div class="dato-curioso">
+                <p>💡 <strong>Dato clave:</strong> La <strong>dureza</strong> del hueso depende de la hidroxiapatita y su buena cristalización; su <strong>flexibilidad</strong> depende de la concentración de colágeno.</p>
+            </div>
+
+            <div class="dato-curioso">
+                <p>🧪 <strong>Dato bioquímico:</strong> La hidroxiapatita precipita y se cristaliza alrededor de las fibras de colágeno en forma gradual, lo que permite que el hueso se torne rígido progresivamente.</p>
+            </div>
+
+            <!-- IMAGEN: Tabla resumen -->
+            <div class="imagen-placeholder">
+                                    <img src="imagenes/anatomia5.png"
+                    alt="Estructura interna del hueso: tejido compacto y esponjoso" 
+                    style="max-width:100%; border-radius:8px;">
+                    <p style="margin-top:8px; color:#94a3b8; font-size:13px;">
+                🖼️ <strong>IMAGEN:</strong> Tabla resumen del componente orgánico e inorgánico del hueso - <em>Fuente: elaboración propia. Dr. Marcelino Mendoza Coronel</em></p>
+            </div>
+
+            <!-- IMAGEN: Cristales de hidroxiapatita -->
+            <div class="imagen-placeholder">
+                                    <img src="imagenes/anatomia6.jpeg"
+                    alt="Estructura interna del hueso: tejido compacto y esponjoso" 
+                    style="max-width:100%; border-radius:8px;">
+                    <p style="margin-top:8px; color:#94a3b8; font-size:13px;">
+                🖼️ <strong>IMAGEN:</strong> Cristales de hidroxiapatita al microscopio electrónico</p>
+            </div>
+
+            <!-- ========================================================== -->
+            <!-- FLASHCARD después de Componente Inorgánico                 -->
+            <!-- ========================================================== -->
+            <div class="flashcard">
+                <h4>📇 Flashcard · Repaso Rápido</h4>
+                <p style="font-size:13px; color:#94a3b8; margin-bottom:10px;">
+                    💡 Toca la tarjeta para ver la respuesta. Luego indica si lo sabías o no.
+                </p>
+                <div class="flashcard-inner" onclick="this.querySelector('.flashcard-respuesta').style.display='block'">
+                    <p><strong>"Hidroxiapatita"</strong></p>
+                    <p class="flashcard-respuesta" style="display:none;">Ca₁₀(PO₄)₆(OH)₂ · Mineral principal del hueso. Representa el 95% del componente inorgánico.</p>
+                </div>
+                <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:10px;">
+                    <button onclick="flashcardAcertada()">✅ Lo sabía</button>
+                    <button onclick="flashcardFallada()">❌ Lo olvidé</button>
+                </div>
+                <p style="font-size:13px; color:#64748b; margin-top:8px;">
+                    📊 Progreso: <span id="flashcardProgreso3">0</span> de <span id="flashcardTotal3">6</span> flashcards
+                </p>
+            </div>
+
+            <!-- ========================================================== -->
+            <!-- FEYNMAN después de Composición Completa                    -->
+            <!-- ========================================================== -->
+            <div class="feynman">
+                <h4>🗣️ Explica este tema (Método Feynman)</h4>
+                <p><em>"Imagina que le enseñas a un niño de 5 años: ¿qué es la composición del hueso?"</em></p>
+                <textarea id="feynmanTexto" placeholder="Escribe tu explicación aquí..."></textarea>
+                <button onclick="guardarFeynman()">💾 Guardar explicación</button>
+                <p id="feynmanGuardado" style="color:#22c55e; margin-top:8px; display:none;">✅ Explicación guardada</p>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- 3. TIPOS DE TEJIDO ÓSEO                                    -->
+        <!-- ========================================================== -->
+        <section id="tipos-tejido">
+            <h2>3. Tipos de Tejido Óseo</h2>
+
+            <p>Todos los huesos están formados por tejido compacto y tejido esponjoso. En forma general: <strong>tejido compacto = 80%</strong>, <strong>tejido esponjoso = 20%</strong>.</p>
+
+            <div class="tabla">
+                <div class="tabla-fila" style="background:#0f172a; font-weight:bold; color:#38bdf8;">
+                    <span>Tipo</span>
+                    <span>Características</span>
+                    <span>Ubicación</span>
+                    <span>Estructura microscópica</span>
+                </div>
+                <div class="tabla-fila">
+                    <span><strong>Tejido Compacto</strong></span>
+                    <span>Duro, denso, da forma y parte de la dureza al hueso. Es más grueso en la diáfisis y disminuye hacia la epífisis.</span>
+                    <span>Periferia del hueso (diáfisis de huesos largos; tablas en huesos planos)</span>
+                    <span><strong>Osteona</strong> (Sistema de Havers): laminillas concéntricas, conducto central (de Havers), lagunas con osteocitos, canalículos que irradian en todas direcciones.</span>
+                </div>
+                <div class="tabla-fila">
+                    <span><strong>Tejido Esponjoso</strong></span>
+                    <span>Poroso, ligero, con trabéculas que forman una malla ósea.</span>
+                    <span>Epífisis de huesos largos; centro de huesos cortos; entre las tablas de huesos planos (diploe)</span>
+                    <span><strong>Trabéculas</strong> con médula ósea roja en las areolas (lugar de formación de elementos formes de la sangre)</span>
+                </div>
+            </div>
+
+            <div class="dato-curioso">
+                <p>💡 <strong>Dato clínico:</strong> En los huesos planos, el tejido esponjoso entre las tablas se llama <strong>diploe</strong>.</p>
+            </div>
+
+            <div class="dato-curioso">
+                <p>📐 <strong>Dato biomecánico:</strong> La disposición de las trabéculas óseas determina la resistencia del hueso, siguiendo las líneas de fuerza a las que está sometido (Ley de Wolff).</p>
+            </div>
+
+            <!-- IMAGEN: Tejido compacto vs esponjoso -->
+            <div class="imagen-placeholder">
+                                    <img src="imagenes/anatomia7.png"
+                    alt="Estructura interna del hueso: tejido compacto y esponjoso" 
+                    style="max-width:100%; border-radius:8px;">
+                    <p style="margin-top:8px; color:#94a3b8; font-size:13px;">
+                🖼️ <strong>IMAGEN:</strong> Tipos de hueso (compacto y esponjoso) - <em>Fuente: J.A. García Porrero; J.M. Hurle. ANATOMIA HUMANA, 2ª Edición; Tórtora, Grabowski. Principios de Anatomía y Fisiología. 9ª edición</em></p>
+            </div>
+
+            <!-- IMAGEN: Osteona al microscopio -->
+            <div class="imagen-placeholder">
+                                    <img src="imagenes/anatomia8.jpg"
+                    alt="Estructura interna del hueso: tejido compacto y esponjoso" 
+                    style="max-width:100%; border-radius:8px;">
+                    <p style="margin-top:8px; color:#94a3b8; font-size:13px;">
+                🖼️ <strong>IMAGEN:</strong> Osteona (Sistema de Havers) al microscopio</p>
+            </div>
+
+            <!-- ========================================================== -->
+            <!-- FLASHCARD después de Tipos de Tejido                       -->
+            <!-- ========================================================== -->
+            <div class="flashcard">
+                <h4>📇 Flashcard · Repaso Rápido</h4>
+                <p style="font-size:13px; color:#94a3b8; margin-bottom:10px;">
+                    💡 Toca la tarjeta para ver la respuesta. Luego indica si lo sabías o no.
+                </p>
+                <div class="flashcard-inner" onclick="this.querySelector('.flashcard-respuesta').style.display='block'">
+                    <p><strong>"Osteona"</strong></p>
+                    <p class="flashcard-respuesta" style="display:none;">Unidad estructural del tejido compacto (Sistema de Havers). Formada por laminillas concéntricas, conducto central, lagunas con osteocitos y canalículos que irradian en todas direcciones.</p>
+                </div>
+                <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:10px;">
+                    <button onclick="flashcardAcertada()">✅ Lo sabía</button>
+                    <button onclick="flashcardFallada()">❌ Lo olvidé</button>
+                </div>
+                <p style="font-size:13px; color:#64748b; margin-top:8px;">
+                    📊 Progreso: <span id="flashcardProgreso4">0</span> de <span id="flashcardTotal4">6</span> flashcards
+                </p>
+            </div>
+
+            <!-- ========================================================== -->
+            <!-- MAPA MENTAL después de Tipos de Tejido                     -->
+            <!-- ========================================================== -->
+            <div class="mapa-mental">
+                <h4>🧠 Mapa Mental: Tejido Óseo</h4>
+                <div class="mapa">
+                    <div class="mapa-nodo principal">🦴 HUESO</div>
+                    <div class="mapa-hijos">
+                        <div class="mapa-nodo">Compacto<br><small>80% · Osteonas · Dureza</small></div>
+                        <div class="mapa-nodo">Esponjoso<br><small>20% · Trabéculas · Médula roja</small></div>
+                    </div>
+                </div>
+                <p style="text-align:center; color:#94a3b8; font-size:13px; margin-top:10px;">
+                    🔹 El tejido compacto da <strong>dureza</strong> · El esponjoso permite <strong>hematopoyesis</strong>
+                </p>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- 4. CLASIFICACIÓN DE LOS HUESOS                             -->
+        <!-- ========================================================== -->
+        <section id="clasificacion">
+            <h2>4. Clasificación de los Huesos</h2>
+
+            <p>Tomando en cuenta el ancho, el espesor y el largo, los huesos se clasifican en:</p>
+
+            <div class="tabla">
+                <div class="tabla-fila" style="background:#0f172a; font-weight:bold; color:#38bdf8;">
+                    <span>Tipo</span>
+                    <span>Característica</span>
+                    <span>Ejemplos</span>
+                </div>
+                <div class="tabla-fila">
+                    <span><strong>Largos</strong></span>
+                    <span>Longitud predomina sobre ancho y espesor; diáfisis + 2 epífisis</span>
+                    <span>Fémur, húmero, tibia, peroné, radio, cúbito</span>
+                </div>
+                <div class="tabla-fila">
+                    <span><strong>Cortos</strong></span>
+                    <span>Ancho ≈ largo ≈ espesor (armónicos)</span>
+                    <span>Pisiforme, trapecio, piramidal, huesos del carpo</span>
+                </div>
+                <div class="tabla-fila">
+                    <span><strong>Planos</strong></span>
+                    <span>Ancho y largo predominan sobre el espesor</span>
+                    <span>Omóplato (escápula), esternón, costillas, vómer, escama del occipital, unguis</span>
+                </div>
+                <div class="tabla-fila">
+                    <span><strong>Irregulares</strong></span>
+                    <span>Formas complejas y variadas</span>
+                    <span>Hioides, esfenoides, maxilar inferior (mandíbula), vértebras</span>
+                </div>
+                <div class="tabla-fila">
+                    <span><strong>Neumáticos</strong></span>
+                    <span>Con cavidades internas (senos) ocupadas por aire</span>
+                    <span>Etmoides, maxilar superior</span>
+                </div>
+                <div class="tabla-fila">
+                    <span><strong>Sesamoideos</strong></span>
+                    <span>Se desarrollan en el tendón de músculos o ligamentos</span>
+                    <span>Rótula, pisiforme</span>
+                </div>
+            </div>
+
+            <div class="dato-curioso">
+                <p>💡 <strong>Dato curioso:</strong> El <strong>fémur</strong> es el hueso más largo, pesado y resistente. El <strong>estribo</strong> (oído medio) es el más pequeño: solo <strong>3 mm</strong>.</p>
+            </div>
+
+            <!-- IMAGEN: Clasificación de los huesos -->
+            <div class="imagen-placeholder">
+                                    <img src="imagenes/anatomia9.png"
+                    alt="Estructura interna del hueso: tejido compacto y esponjoso" 
+                    style="max-width:100%; border-radius:8px;">
+                    <p style="margin-top:8px; color:#94a3b8; font-size:13px;">
+                🖼️ <strong>IMAGEN:</strong> Clasificación de los Huesos - <em>Fuente: Tórtora Derrickson, Grabowski. Principios de Anatomía y Fisiología. 9ª edición</em></p>
+            </div>
+
+            <!-- ========================================================== -->
+            <!-- FLASHCARD después de Clasificación                         -->
+            <!-- ========================================================== -->
+            <div class="flashcard">
+                <h4>📇 Flashcard · Repaso Rápido</h4>
+                <p style="font-size:13px; color:#94a3b8; margin-bottom:10px;">
+                    💡 Toca la tarjeta para ver la respuesta. Luego indica si lo sabías o no.
+                </p>
+                <div class="flashcard-inner" onclick="this.querySelector('.flashcard-respuesta').style.display='block'">
+                    <p><strong>"¿Qué tipo de hueso es el fémur?"</strong></p>
+                    <p class="flashcard-respuesta" style="display:none;">Hueso largo. Es el más largo, pesado y resistente del cuerpo humano.</p>
+                </div>
+                <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:10px;">
+                    <button onclick="flashcardAcertada()">✅ Lo sabía</button>
+                    <button onclick="flashcardFallada()">❌ Lo olvidé</button>
+                </div>
+                <p style="font-size:13px; color:#64748b; margin-top:8px;">
+                    📊 Progreso: <span id="flashcardProgreso5">0</span> de <span id="flashcardTotal5">6</span> flashcards
+                </p>
+            </div>
+
+            <!-- ========================================================== -->
+            <!-- ACTIVE RECALL después de Clasificación                     -->
+            <!-- ========================================================== -->
+            <div class="active-recall" style="background:#0f172a; border:2px solid #ef4444; border-radius:14px; padding:20px; margin:25px 0;">
+                <h4 style="color:#ef4444;">❓ Active Recall · Pregunta Rápida</h4>
+                <p style="color:#cbd5e1;"><strong>Antes de seguir, responde:</strong> ¿Cuántos huesos tiene el esqueleto humano y cómo se divide?</p>
+                <details style="margin-top:10px; cursor:pointer; color:#94a3b8;">
+                    <summary style="font-weight:bold; color:#38bdf8;">👆 Ver respuesta</summary>
+                    <p style="color:#22c55e; margin-top:8px; padding:12px; background:#1e293b; border-radius:8px;">
+                        <strong>206 huesos</strong> · Se divide en <strong>esqueleto axial</strong> (80 huesos) y <strong>esqueleto apendicular</strong> (126 huesos).
+                    </p>
+                </details>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- 5. ACCIDENTES ÓSEOS                                        -->
+        <!-- ========================================================== -->
+        <section id="accidentes">
+            <h2>5. Accidentes Óseos</h2>
+
+            <p>La superficie de los huesos puede ser regular o irregular, por la presencia de <strong>cavidades</strong> (depresiones) y <strong>eminencias</strong> (elevaciones).</p>
+
+            <h3>Cavidades no articulares</h3>
+
+            <p>Características: superficies irregulares, contornos no bien definidos, sirven para inserción de tendones, ligamentos, músculos, o alojar estructuras anatómicas.</p>
+
+            <div class="tabla">
+                <div class="tabla-fila" style="background:#0f172a; font-weight:bold; color:#38bdf8;">
+                    <span>Término</span>
+                    <span>Definición</span>
+                    <span>Ejemplo</span>
+                </div>
+                <div class="tabla-fila"><span><strong>Antro</strong></span><span>Cavidad dentro de un hueso con entrada muy pequeña</span><span>Antro mastoideo</span></div>
+                <div class="tabla-fila"><span><strong>Agujero</strong></span><span>Orificio de contornos definidos que comunica dos superficies óseas</span><span>Agujero parietal, agujero oval, agujero occipital, agujero rasgado posterior</span></div>
+                <div class="tabla-fila"><span><strong>Canal</strong></span><span>Depresión poco profunda con trayecto y longitud</span><span>Canal del seno petroso superior, canal del seno lateral, canal óptico</span></div>
+                <div class="tabla-fila"><span><strong>Celidilla</strong></span><span>Seno pequeño, cavidad dentro de un hueso muy pequeña</span><span>Celidillas mastoideas</span></div>
+                <div class="tabla-fila"><span><strong>Conducto</strong></span><span>Depresión profunda en el espesor de la pared ósea, con trayecto y longitud</span><span>Conducto vidiano, conducto óptico, conducto dentario, conducto infraorbitario</span></div>
+                <div class="tabla-fila"><span><strong>Escotadura</strong></span><span>Fisura, hendidura o depresión en el borde de un hueso</span><span>Escotadura ciática, escotadura esfenoidal</span></div>
+                <div class="tabla-fila"><span><strong>Fisura</strong></span><span>Hendidura, cisura en el hueso. Tiene luz pero no tiene fondo</span><span>Fisura orbitaria superior</span></div>
+                <div class="tabla-fila"><span><strong>Fosa</strong></span><span>Depresión o excavación amplia (ovalada, redondeada o irregular)</span><span>Fosa parietal, fosa temporal, fosa cerebelosa</span></div>
+                <div class="tabla-fila"><span><strong>Fosita</strong></span><span>Depresión pequeña para alojar órganos o inserciones musculares</span><span>Fosita lagrimal (glándula lagrimal), fosita trigeminal (ganglio de Gasser), fosita pterigoidea (músculo pterigoideo externo), fosita digástrica (vientre anterior del digástrico)</span></div>
+                <div class="tabla-fila"><span><strong>Hendidura</strong></span><span>Fisura, abertura o grieta larga y estrecha que no llega a dividir totalmente el hueso</span><span>Hendidura esfenoidal</span></div>
+                <div class="tabla-fila"><span><strong>Surco</strong></span><span>Depresión casi superficial de la superficie ósea</span><span>Surco de la arteria occipital, surco de la arteria temporal</span></div>
+                <div class="tabla-fila"><span><strong>Seno</strong></span><span>Espacio que ocupa el interior de una estructura ósea</span><span>Seno maxilar, seno esfenoidal, cavidades mastoideas</span></div>
+            </div>
+
+            <p><strong>Otras cavidades que forman divertículos:</strong> caja timpánica, cavidades mastoideas, fosas nasales.</p>
+
+            <h3>Eminencias no articulares</h3>
+
+            <div class="tabla">
+                <div class="tabla-fila" style="background:#0f172a; font-weight:bold; color:#38bdf8;">
+                    <span>Término</span>
+                    <span>Definición</span>
+                    <span>Ejemplo</span>
+                </div>
+                <div class="tabla-fila"><span><strong>Eminencia</strong></span><span>Elevación o protuberancia de la superficie ósea</span><span>Eminencia arcuata, eminencia frontal lateral, eminencia parietal</span></div>
+                <div class="tabla-fila"><span><strong>Apófisis</strong></span><span>Eminencia natural o engrosamiento del hueso para inserciones</span><span>Apófisis estiloides, apófisis mastoides, apófisis zigomática</span></div>
+                <div class="tabla-fila"><span><strong>Cóndilo</strong></span><span>Elevación amplia, redondeada u ovoidea. Es articular</span><span>Cóndilo mandibular, cóndilo occipital</span></div>
+                <div class="tabla-fila"><span><strong>Tubérculo</strong></span><span>Eminencia pequeña natural de la superficie ósea</span><span>Tubérculo carotídeo, tubérculo cigomático anterior, tubérculo faríngeo</span></div>
+                <div class="tabla-fila"><span><strong>Espina</strong></span><span>Prolongación en forma de espina</span><span>Espina mandibular, espina de Civinini, espina esfenoidal</span></div>
+                <div class="tabla-fila"><span><strong>Cresta</strong></span><span>Eminencia ósea estrecha y alargada</span><span>Cresta frontal interna, cresta occipital externa, cresta de gallo</span></div>
+            </div>
+
+            <h3>Cavidades y eminencias articulares</h3>
+            <p>Características: superficies lisas, contornos definidos, y presentan un revestimiento cartilaginoso. Ejemplos: cóndilos, cavidades glenoideas, fosas articulares.</p>
+
+            <!-- IMAGEN: Accidentes óseos señalados -->
+            <div class="imagen-placeholder">
+                <img src="imagenes/anatomia10.jpg"
+                    alt="Estructura interna del hueso: tejido compacto y esponjoso" 
+                    style="max-width:100%; border-radius:8px;">
+                    <p style="margin-top:8px; color:#94a3b8; font-size:13px;">
+
+                🖼️ <strong>IMAGEN:</strong> Accidentes óseos (cavidades y eminencias señaladas)</p>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- 6. AGUJEROS VASCULARES Y CONDUCTOS NUTRICIOS               -->
+        <!-- ========================================================== -->
+        <section id="vasculares">
+            <h2>6. Agujeros Vasculares y Conductos Nutricios</h2>
+
+            <p>En la superficie de los huesos se encuentran orificios que dan origen a conductos vasculares. De acuerdo a su situación, se clasifican en tres órdenes:</p>
+
+            <div class="tabla">
+                <div class="tabla-fila" style="background:#0f172a; font-weight:bold; color:#38bdf8;">
+                    <span>Orden</span>
+                    <span>Ubicación</span>
+                    <span>Función</span>
+                </div>
+                <div class="tabla-fila">
+                    <span><strong>Primer orden</strong></span>
+                    <span>Diáfisis de huesos largos; cara de huesos planos</span>
+                    <span>Ingreso de la arteria nutricia principal</span>
+                </div>
+                <div class="tabla-fila">
+                    <span><strong>Segundo orden</strong></span>
+                    <span>Epífisis de huesos largos, bordes y ángulos de huesos planos, toda la superficie no articular de huesos cortos</span>
+                    <span>Vascularización secundaria</span>
+                </div>
+                <div class="tabla-fila">
+                    <span><strong>Tercer orden</strong></span>
+                    <span>Toda la superficie no articular de los huesos</span>
+                    <span>Vascularización capilar (diámetro muy reducido)</span>
+                </div>
+            </div>
+
+            <div class="dato-curioso">
+                <p>🩸 <strong>Dato fisiológico:</strong> La vascularización ósea es esencial para la nutrición, oxigenación y eliminación de desechos de las células óseas. Los huesos reciben aproximadamente el 5% del gasto cardíaco.</p>
+            </div>
+        </section>
+        <section id="osificacion">
+    <h2>6.1. Osificación, Crecimiento Óseo y Periostio</h2>
+
+    <h3>¿Cómo es la osificación?</h3>
+
+    <p>La formación ósea puede originarse por dos vías:</p>
+
+    <p><strong>La osificación fibrosa o membranosa:</strong> los huesos se forman a partir del tejido conjuntivo. Este tipo de osificación da origen principalmente a los huesos del cráneo y de la cara.</p>
+
+    <p><strong>La osificación endocondral:</strong> el hueso se origina a partir de un esbozo cartilaginoso. Este mecanismo participa en la formación de la tibia, peroné, radio, clavícula, costillas y vértebras.</p>
+
+    <div class="dato-curioso">
+        <p>🦴 <strong>Dato importante:</strong> Existen dos mecanismos principales de formación del tejido óseo: la osificación membranosa y la osificación endocondral, siendo esta última la responsable del desarrollo de la mayoría de los huesos largos del organismo.</p>
+    </div>
+</section>
+
+<section id="crecimiento-oseo">
+    <h2>6.2. Crecimiento Óseo</h2>
+
+    <p>En los huesos que presentan osificación endocondral, principalmente los huesos largos, el punto de osificación primaria aparece en la diáfisis, mientras que los puntos de osificación secundarios o epifisarios aparecen en las epífisis.</p>
+
+    <p>Entre ambos puntos de osificación se encuentra el cartílago de crecimiento o conjunción, también denominado <strong>cartílago diafisio-epifisario</strong>, el cual es responsable del crecimiento longitudinal del hueso.</p>
+
+    <p>El crecimiento en espesor o grosor del hueso se produce por la actividad del periostio, donde se deposita nuevo tejido óseo sobre la superficie externa.</p>
+
+    <p>En los huesos planos, el crecimiento se realiza desde el centro hacia la periferia mediante espículas óseas, mientras que el espesor puede aumentar o disminuir por procesos de aposición y reabsorción ósea.</p>
+
+            <div class="imagen-placeholder">
+                <img src="imagenes/anatomia11.png"
+                    alt="Estructura interna del hueso: tejido compacto y esponjoso" 
+                    style="max-width:100%; border-radius:8px;">
+                    <p style="margin-top:8px; color:#94a3b8; font-size:13px;">
+
+                🖼️ <strong>IMAGEN:</strong> Cresimiento oseo</p>
+            </div>
+
+    <div class="dato-curioso">
+        <p>📈 <strong>Dato fisiológico:</strong> El cartílago de crecimiento permanece activo durante la infancia y adolescencia, permitiendo el crecimiento longitudinal de los huesos hasta el cierre de las placas epifisarias.</p>
+    </div>
+</section>
+
+<section id="periostio">
+    <h2>6.3. ¿Qué es el periostio?</h2>
+
+    <p>El periostio es una membrana fibrosa blanquecina que recubre toda la superficie ósea, excepto las superficies articulares.</p>
+
+    <p>Mientras más irregular sea la superficie del hueso, mayor será la adherencia del periostio.</p>
+
+    <p>Esta membrana cumple una importante función de vascularización del tejido óseo e interviene directamente en el crecimiento en grosor del hueso.</p>
+
+    <div class="dato-curioso">
+        <p>🩸 <strong>Dato fisiológico:</strong> El periostio contiene vasos sanguíneos y nervios que nutren al hueso, participan en su reparación tras una fractura y contribuyen al crecimiento por aposición.</p>
+    </div>
+</section>
+
+        <!-- ========================================================== -->
+        <!-- 7. ESQUELETO HUMANO                                        -->
+        <!-- ========================================================== -->
+        <section id="esqueleto">
+            <h2>7. Esqueleto Humano</h2>
+
+            <p>Los huesos articulados entre sí forman el esqueleto. Consta de <strong>206 huesos</strong>, incluidos los huesecillos del oído, y se agrupan en:</p>
+
+            <div class="tabla">
+                <div class="tabla-fila" style="background:#0f172a; font-weight:bold; color:#38bdf8;">
+                    <span>División</span>
+                    <span>Número</span>
+                    <span>Componentes</span>
+                </div>
+                <div class="tabla-fila">
+                    <span><strong>Esqueleto Axial</strong></span>
+                    <span>80 huesos</span>
+                    <span>
+                        <strong>Cabeza:</strong> huesos del cráneo + huesos de la cara (situada en la parte superior del raquis)<br>
+                        <strong>Columna vertebral (raquis):</strong> 33 vértebras<br>
+                        <strong>Tórax:</strong> esternón + 12 pares de costillas
+                    </span>
+                </div>
+                <div class="tabla-fila">
+                    <span><strong>Esqueleto Apendicular</strong></span>
+                    <span>126 huesos</span>
+                    <span>
+                        <strong>Cintura torácica (escapular):</strong> clavícula y omóplato (escápula)<br>
+                        <strong>Miembro superior:</strong> brazo, antebrazo y mano<br>
+                        <strong>Cintura pélvica:</strong> hueso sacro y huesos iliacos<br>
+                        <strong>Miembro inferior:</strong> muslo, pierna y pie
+                    </span>
+                </div>
+            </div>
+
+            <!-- IMAGEN: Esqueleto axial y apendicular -->
+            <div class="imagen-placeholder">
+
+                <img src="imagenes/anatomia12.png"
+                    alt="Estructura interna del hueso: tejido compacto y esponjoso" 
+                    style="max-width:100%; border-radius:8px;">
+                    <p style="margin-top:8px; color:#94a3b8; font-size:13px;">
+
+                
+                🖼️ <strong>IMAGEN:</strong> Esqueleto apendicular y axial - <em>Fuente: Tórtora Derrickson, Grabowski. Principios de Anatomía y Fisiología. 9ª edición</em></p>
+            </div>
+
+            <!-- ========================================================== -->
+            <!-- ACTIVE RECALL después de Esqueleto                         -->
+            <!-- ========================================================== -->
+            <div class="active-recall" style="background:#0f172a; border:2px solid #ef4444; border-radius:14px; padding:20px; margin:25px 0;">
+                <h4 style="color:#ef4444;">❓ Active Recall · Pregunta Rápida</h4>
+                <p style="color:#cbd5e1;"><strong>Antes de seguir:</strong> ¿Qué huesos forman el esqueleto axial?</p>
+                <details style="margin-top:10px; cursor:pointer; color:#94a3b8;">
+                    <summary style="font-weight:bold; color:#38bdf8;">👆 Ver respuesta</summary>
+                    <p style="color:#22c55e; margin-top:8px; padding:12px; background:#1e293b; border-radius:8px;">
+                        <strong>Cabeza</strong> (cráneo + cara) · <strong>Columna vertebral</strong> (33 vértebras) · <strong>Tórax</strong> (esternón + 12 pares de costillas) = <strong>80 huesos</strong> en total.
+                    </p>
+                </details>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- 8. FUNCIONES DEL ESQUELETO                                 -->
+        <!-- ========================================================== -->
+        <section id="funciones">
+            <h2>8. Funciones del Esqueleto</h2>
+
+            <div class="tabla">
+                <div class="tabla-fila" style="background:#0f172a; font-weight:bold; color:#38bdf8;">
+                    <span>Función</span>
+                    <span>Explicación</span>
+                </div>
+                <div class="tabla-fila"><span><strong>🏗️ Sostén</strong></span><span>Da soporte a las partes blandas del cuerpo (piel, inserción de músculos, inserción de ligamentos)</span></div>
+                <div class="tabla-fila"><span><strong>🛡️ Protección</strong></span><span>Protege órganos nobles: encéfalo, pulmones, corazón, médula espinal</span></div>
+                <div class="tabla-fila"><span><strong>⚙️ Palanca</strong></span><span>Sirven como palancas para la acción de los músculos, permitiendo el movimiento</span></div>
+                <div class="tabla-fila"><span><strong>🧂 Depósito</strong></span><span>Almacena sales de calcio y fósforo, y las libera a la sangre para mantener su concentración en homeostasis</span></div>
+                <div class="tabla-fila"><span><strong>🩸 Hematopoyesis</strong></span><span>Formación de elementos formes de la sangre (glóbulos rojos, glóbulos blancos y plaquetas) en la médula ósea roja</span></div>
+            </div>
+
+            <div class="dato-curioso">
+                <p>💡 <strong>Dato clínico:</strong> La médula ósea roja en adultos se encuentra en <strong>vértebras, esternón, costillas, cráneo, pelvis y extremos proximales del fémur y húmero</strong>.</p>
+            </div>
+
+            <div class="dato-curioso">
+                <p>🧪 <strong>Dato fisiológico:</strong> El hueso es un órgano endocrino que produce osteocalcina, una hormona que regula el metabolismo energético, la sensibilidad a la insulina y la función de las células beta pancreáticas.</p>
+            </div>
+
+            <!-- ========================================================== -->
+            <!-- RESUMEN FINAL ANTES DE AUTOEVALUACIÓN                     -->
+            <!-- ========================================================== -->
+            <div style="background:#1e293b; border:2px solid #f59e0b; border-radius:14px; padding:20px; margin:25px 0;">
+                <h4 style="color:#f59e0b;">📋 Resumen Final · Osteología</h4>
+                <ul style="list-style:none; padding:0;">
+                    <li style="padding:6px 0; border-bottom:1px solid #334155;">✅ <strong>Definición:</strong> Ciencia que estudia los huesos. El hueso es tejido conectivo especializado.</li>
+                    <li style="padding:6px 0; border-bottom:1px solid #334155;">✅ <strong>Composición:</strong> Orgánico (30-35%: colágeno tipo I + células) + Inorgánico (65-70%: hidroxiapatita)</li>
+                    <li style="padding:6px 0; border-bottom:1px solid #334155;">✅ <strong>Tejidos:</strong> Compacto (80% - osteonas, dureza) y Esponjoso (20% - trabéculas, médula roja)</li>
+                    <li style="padding:6px 0; border-bottom:1px solid #334155;">✅ <strong>Clasificación:</strong> Largos · Cortos · Planos · Irregulares · Neumáticos · Sesamoideos</li>
+                    <li style="padding:6px 0; border-bottom:1px solid #334155;">✅ <strong>Accidentes:</strong> Cavidades (antro, agujero, canal, conducto, fosa, surco, seno) y Eminencias (apófisis, cóndilo, tubérculo, espina, cresta)</li>
+                    <li style="padding:6px 0; border-bottom:1px solid #334155;">✅ <strong>Esqueleto:</strong> Axial (80 huesos: cabeza, columna, tórax) + Apendicular (126 huesos: cinturas y miembros)</li>
+                    <li style="padding:6px 0;">✅ <strong>Funciones:</strong> Sostén · Protección · Palanca · Depósito de calcio/fósforo · Hematopoyesis</li>
+                </ul>
+                <p style="color:#94a3b8; font-size:14px; margin-top:12px; text-align:center;">
+                    💪 <strong>¡Ya tienes lo esencial! Ahora pon a prueba tus conocimientos con la autoevaluación y el mini examen.</strong>
+                </p>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- 9. AUTOEVALUACIÓN                                          -->
+        <!-- ========================================================== -->
+        <section id="autoevaluacion">
+            <h2>9. Preguntas de Autoevaluación</h2>
+
+            <div class="autoevaluacion">
+                <h3>📝 Preguntas para reflexionar</h3>
+                <p style="color:#94a3b8; margin-bottom:12px;">Responde a las siguientes preguntas para verificar tu comprensión del tema:</p>
+                <ol style="list-style-type: decimal; padding-left: 20px;">
+                    <li><strong>Emita la definición de hueso.</strong></li>
+                    <li><strong>¿Quiénes conforman el componente orgánico del hueso? ¿Y qué células están relacionadas con la resorción ósea?</strong></li>
+                    <li><strong>¿Cómo se denomina la proteína que fija el calcio?</strong></li>
+                    <li><strong>Emita concepto de canal y de dos ejemplos.</strong></li>
+                    <li><strong>¿Cuál es la función del periostio?</strong></li>
+                </ol>
+                <details style="margin-top:15px; cursor:pointer; color:#94a3b8;">
+                    <summary style="font-weight:bold; color:#38bdf8;">👆 Ver respuestas sugeridas</summary>
+                    <div style="background:#0f172a; padding:15px; border-radius:10px; margin-top:10px; color:#e2e8f0;">
+                        <p><strong>1. Definición de hueso:</strong> Variedad de tejido conectivo especializado, de consistencia dura (compacta) y color variable entre marrón y blanco terroso, que depende de la concentración del componente inorgánico.</p>
+                        <p><strong>2. Componente orgánico:</strong> Colágeno tipo I (90%) y sustancia fundamental (10% con osteocalcina, proteoglucanos, etc.). Las células relacionadas con la resorción ósea son los <strong>osteoclastos</strong>.</p>
+                        <p><strong>3. Proteína fijadora de calcio:</strong> <strong>Osteocalcina</strong>.</p>
+                        <p><strong>4. Canal:</strong> Depresión poco profunda de la superficie ósea, con trayecto y longitud. Ejemplos: <em>canal del seno petroso superior</em>, <em>canal óptico</em>.</p>
+                        <p><strong>5. Función del periostio:</strong> El periostio es una membrana fibrosa que recubre la superficie externa de los huesos (excepto en las superficies articulares). Sus funciones incluyen: nutrición del hueso, aporte de células osteógenas para el crecimiento y reparación, y punto de inserción para tendones y ligamentos.</p>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- 10. MINI EXAMEN                                            -->
+        <!-- ========================================================== -->
+        <section id="examen">
+            <h2>10. Mini Examen (10 preguntas)</h2>
+            <p>Responde y haz clic en <strong>"Ver respuestas"</strong>.</p>
+
+            <div class="examen">
+
+                <!-- Pregunta 1 -->
+                <div class="pregunta">
+                    <p><strong>1. ¿Qué estudia la osteología?</strong></p>
+                    <label><input type="radio" name="q1" value="0"> A) Los músculos</label>
+                    <label><input type="radio" name="q1" value="1"> B) Los huesos</label>
+                    <label><input type="radio" name="q1" value="2"> C) Los nervios</label>
+                    <label><input type="radio" name="q1" value="3"> D) La sangre</label>
+                    <div class="respuesta-correcta" style="display:none;">✅ Correcta: B) Los huesos</div>
+                </div>
+
+                <!-- Pregunta 2 -->
+                <div class="pregunta">
+                    <p><strong>2. ¿Qué porcentaje del hueso representa el componente orgánico?</strong></p>
+                    <label><input type="radio" name="q2" value="0"> A) 50-55%</label>
+                    <label><input type="radio" name="q2" value="1"> B) 30-35%</label>
+                    <label><input type="radio" name="q2" value="2"> C) 65-70%</label>
+                    <label><input type="radio" name="q2" value="3"> D) 80-85%</label>
+                    <div class="respuesta-correcta" style="display:none;">✅ Correcta: B) 30-35%</div>
+                </div>
+
+                <!-- Pregunta 3 -->
+                <div class="pregunta">
+                    <p><strong>3. ¿Qué células son responsables de la resorción ósea?</strong></p>
+                    <label><input type="radio" name="q3" value="0"> A) Osteoblastos</label>
+                    <label><input type="radio" name="q3" value="1"> B) Osteocitos</label>
+                    <label><input type="radio" name="q3" value="2"> C) Osteoclastos</label>
+                    <label><input type="radio" name="q3" value="3"> D) Células osteógenas</label>
+                    <div class="respuesta-correcta" style="display:none;">✅ Correcta: C) Osteoclastos</div>
+                </div>
+
+                <!-- Pregunta 4 -->
+                <div class="pregunta">
+                    <p><strong>4. ¿Cómo se llama la proteína que fija el calcio?</strong></p>
+                    <label><input type="radio" name="q4" value="0"> A) Osteonectina</label>
+                    <label><input type="radio" name="q4" value="1"> B) Osteocalcina</label>
+                    <label><input type="radio" name="q4" value="2"> C) Colágeno</label>
+                    <label><input type="radio" name="q4" value="3"> D) Sialoproteína</label>
+                    <div class="respuesta-correcta" style="display:none;">✅ Correcta: B) Osteocalcina</div>
+                </div>
+
+                <!-- Pregunta 5 -->
+                <div class="pregunta">
+                    <p><strong>5. ¿Qué tipo de hueso es el fémur?</strong></p>
+                    <label><input type="radio" name="q5" value="0"> A) Corto</label>
+                    <label><input type="radio" name="q5" value="1"> B) Plano</label>
+                    <label><input type="radio" name="q5" value="2"> C) Largo</label>
+                    <label><input type="radio" name="q5" value="3"> D) Irregular</label>
+                    <div class="respuesta-correcta" style="display:none;">✅ Correcta: C) Largo</div>
+                </div>
+
+                <!-- Pregunta 6 -->
+                <div class="pregunta">
+                    <p><strong>6. ¿Dónde se encuentra principalmente el tejido esponjoso?</strong></p>
+                    <label><input type="radio" name="q6" value="0"> A) Diáfisis</label>
+                    <label><input type="radio" name="q6" value="1"> B) Epífisis</label>
+                    <label><input type="radio" name="q6" value="2"> C) Periostio</label>
+                    <label><input type="radio" name="q6" value="3"> D) Endostio</label>
+                    <div class="respuesta-correcta" style="display:none;">✅ Correcta: B) Epífisis</div>
+                </div>
+
+                <!-- Pregunta 7 -->
+                <div class="pregunta">
+                    <p><strong>7. ¿Cuál es la unidad estructural del tejido compacto?</strong></p>
+                    <label><input type="radio" name="q7" value="0"> A) Osteona (Sistema de Havers)</label>
+                    <label><input type="radio" name="q7" value="1"> B) Trabécula</label>
+                    <label><input type="radio" name="q7" value="2"> C) Laguna</label>
+                    <label><input type="radio" name="q7" value="3"> D) Canalículo</label>
+                    <div class="respuesta-correcta" style="display:none;">✅ Correcta: A) Osteona (Sistema de Havers)</div>
+                </div>
+
+                <!-- Pregunta 8 -->
+                <div class="pregunta">
+                    <p><strong>8. ¿Cuántos huesos tiene el esqueleto humano?</strong></p>
+                    <label><input type="radio" name="q8" value="0"> A) 180</label>
+                    <label><input type="radio" name="q8" value="1"> B) 206</label>
+                    <label><input type="radio" name="q8" value="2"> C) 250</label>
+                    <label><input type="radio" name="q8" value="3"> D) 126</label>
+                    <div class="respuesta-correcta" style="display:none;">✅ Correcta: B) 206</div>
+                </div>
+
+                <!-- Pregunta 9 -->
+                <div class="pregunta">
+                    <p><strong>9. ¿Qué es una apófisis?</strong></p>
+                    <label><input type="radio" name="q9" value="0"> A) Una cavidad</label>
+                    <label><input type="radio" name="q9" value="1"> B) Un agujero</label>
+                    <label><input type="radio" name="q9" value="2"> C) Una eminencia para inserciones</label>
+                    <label><input type="radio" name="q9" value="3"> D) Un conducto</label>
+                    <div class="respuesta-correcta" style="display:none;">✅ Correcta: C) Una eminencia para inserciones</div>
+                </div>
+
+                <!-- Pregunta 10 -->
+                <div class="pregunta">
+                    <p><strong>10. ¿Cuál es una función del esqueleto?</strong></p>
+                    <label><input type="radio" name="q10" value="0"> A) Digestión</label>
+                    <label><input type="radio" name="q10" value="1"> B) Hematopoyesis</label>
+                    <label><input type="radio" name="q10" value="2"> C) Filtración</label>
+                    <label><input type="radio" name="q10" value="3"> D) Producción de hormonas</label>
+                    <div class="respuesta-correcta" style="display:none;">✅ Correcta: B) Hematopoyesis</div>
+                </div>
+
+                <button onclick="corregirExamen()">✅ Ver respuestas</button>
+                <div id="resultadoExamen" style="margin-top:15px; font-weight:bold;"></div>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- 11. REFERENCIAS BIBLIOGRÁFICAS                             -->
+        <!-- ========================================================== -->
+        <section id="referencias">
+            <h2>📚 Referencias Bibliográficas</h2>
+
+            <div class="referencias">
+                <ul style="list-style-type: none; padding-left: 0;">
+                    <li>1. Robertis, E. (2019) <em>FUNDAMENTOS DE BIOLOGIA CELULAR Y MOLECULAR</em> (16ª.ed.,) MADRID: EL ATENEO.</li>
+                    <li>2. Tortora, G. J., & Derrickson, B. (2010). <em>PRINCIPIOS DE ANATOMIA Y FISIOLOGIA</em> (11a. ed., 4a. reimp.). BUENOS AIRES: MEDICA PANAMERICANA.</li>
+                    <li>3. Rouviére, H., & Delmas, A. (2005). <em>Anatomía Humana: Descriptiva, topográfica y funcional</em> (11a. ed. ---.). Barcelona: Elsevier Masson.</li>
+                    <li>4. LATARJET, M. (2008). <em>ANATOMIA HUMANA</em> (4a. ed., 6a. reimp.). BUENOS AIRES: MEDICA PANAMERICANA.</li>
+                    <li>5. Drake, R. L., Vogl, A. W., & Mitchell, A. W. (2015). <em>Gray Anatomía para estudiantes</em> (3a. ed. ---.). Barcelona: Elsevier.</li>
+                    <li>6. Moore, K. L., Agur, A. M., & Dalley, A. F. (2015). <em>Fundamentos de Anatomía con orientación clínica</em> (5a. ed. ---.). Barcelona: Wolters Kluwer.</li>
+                    <li>7. Saladin, K. S. (2013). <em>Anatomía y fisiología: La unidad entre forma y función</em> (6a. ed.). México D.F.: McGraw-Hill.</li>
+                    <li>8. AUDESTICK, G. (2005) <em>“BIOLOGÍA: LA VIDA EN LA TIERRA”</em> p. 550. Mexico DF. Mc Graw - Hill.</li>
+                </ul>
+                <p style="color:#94a3b8; font-size:12px; margin-top:10px; text-align:center;">
+                    📖 Todas las referencias han sido consultadas para la elaboración de este material.
+                </p>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- MENÚ DE TEMAS (al final, como respaldo)                     -->
+        <!-- ========================================================== -->
+        <div style="text-align:center; margin-top:30px; padding:20px; border-top:2px solid #334155;">
+            <a href="../temas.html" class="btn-menu" style="
+                display:inline-block;
+                padding:12px 35px;
+                background:#2563eb;
+                color:white;
+                border-radius:10px;
+                font-weight:600;
+                text-decoration:none;
+                transition:0.3s;
+            ">📋 Menú de temas</a>
+        </div>
+
+    </main>
+</div>
+
+<!-- ============================================================ -->
+<!-- 4. FOOTER                                                     -->
+<!-- ============================================================ -->
+<footer class="footer-global">
+    <p>🩺 MedStudy · Simulador de Estudio · 2026</p>
+</footer>
+
+<!-- ============================================================ -->
+<!-- 5. JAVASCRIPT                                                 -->
+<!-- ============================================================ -->
+<script>
+
+    // ========================================================
+    // 1. PROGRESO
+    // ========================================================
+    let progreso = 0;
+    const secciones = document.querySelectorAll('.contenido > section');
+    const barra = document.getElementById('barraProgreso');
+    const porcentajeTexto = document.getElementById('porcentajeProgreso');
+
+    function actualizarProgreso() {
+        let vistas = 0;
+        secciones.forEach(sec => {
+            const rect = sec.getBoundingClientRect();
+            if (rect.top < window.innerHeight * 0.7) vistas++;
+        });
+        progreso = Math.round((vistas / secciones.length) * 100);
+        barra.style.width = progreso + '%';
+        porcentajeTexto.textContent = progreso;
+    }
+
+    window.addEventListener('scroll', actualizarProgreso);
+    window.addEventListener('load', actualizarProgreso);
+
+    // ========================================================
+    // 2. FLASHCARDS (contador global)
+    // ========================================================
+    let flashcardsAcertadas = 0;
+    let flashcardsTotales = 0;
+    let totalFlashcards = 6; // Total de flashcards en la página
+
+    function actualizarFlashcardsGlobal() {
+        document.getElementById('flashcardsCompletadas').textContent = flashcardsAcertadas;
+        document.querySelectorAll('[id^="flashcardProgreso"]').forEach(el => {
+            el.textContent = flashcardsAcertadas;
+        });
+        document.querySelectorAll('[id^="flashcardTotal"]').forEach(el => {
+            el.textContent = totalFlashcards;
+        });
+    }
+
+    function flashcardAcertada() {
+        flashcardsAcertadas++;
+        flashcardsTotales++;
+        actualizarFlashcardsGlobal();
+        alert('✅ ¡Bien!');
+    }
+
+    function flashcardFallada() {
+        flashcardsTotales++;
+        actualizarFlashcardsGlobal();
+        alert('❌ Revísalo después.');
+    }
+
+    actualizarFlashcardsGlobal();
+
+    // ========================================================
+    // 3. FEYNMAN
+    // ========================================================
+    function guardarFeynman() {
+        const texto = document.getElementById('feynmanTexto').value;
+        if (texto.trim().length > 0) {
+            localStorage.setItem('feynman_osteologia', texto);
+            document.getElementById('feynmanGuardado').style.display = 'block';
+            setTimeout(() => {
+                document.getElementById('feynmanGuardado').style.display = 'none';
+            }, 3000);
+        } else {
+            alert('✍️ Escribe algo antes de guardar.');
+        }
+    }
+
+    // ========================================================
+    // 4. MINI EXAMEN
+    // ========================================================
+    function corregirExamen() {
+        const preguntas = document.querySelectorAll('.pregunta');
+        let correctas = 0;
+        const respuestasCorrectas = [1, 1, 2, 1, 2, 1, 0, 1, 2, 1];
+
+        preguntas.forEach((p, i) => {
+            const seleccionada = p.querySelector('input:checked');
+            const respuestaDiv = p.querySelector('.respuesta-correcta');
+            respuestaDiv.style.display = 'block';
+
+            if (seleccionada && parseInt(seleccionada.value) === respuestasCorrectas[i]) {
+                correctas++;
+                seleccionada.parentElement.style.color = '#22c55e';
+            } else if (seleccionada) {
+                seleccionada.parentElement.style.color = '#ef4444';
+            }
+        });
+
+        document.getElementById('resultadoExamen').textContent =
+            `📊 Resultado: ${correctas}/10 correctas (${(correctas/10)*100}%)`;
+    }
+
+    // ========================================================
+    // 5. POMODORO
+    // ========================================================
+    let pomodoroActivo = false;
+    let pomodoroTiempo = 25 * 60;
+    let pomodoroIntervalo = null;
+    let pomodoroContador = 1;
+
+    function actualizarPomodoroDisplay() {
+        const min = String(Math.floor(pomodoroTiempo / 60)).padStart(2, '0');
+        const seg = String(pomodoroTiempo % 60).padStart(2, '0');
+        document.getElementById('pomodoroMinutos').textContent = min;
+        document.getElementById('pomodoroSegundos').textContent = seg;
+    }
+
+    function iniciarPomodoro() {
+        if (pomodoroActivo) return;
+        pomodoroActivo = true;
+        pomodoroIntervalo = setInterval(() => {
+            pomodoroTiempo--;
+            actualizarPomodoroDisplay();
+            if (pomodoroTiempo <= 0) {
+                clearInterval(pomodoroIntervalo);
+                pomodoroActivo = false;
+                alert('⏰ ¡Tiempo completado! Descansa 5 minutos.');
+                pomodoroContador++;
+                document.getElementById('pomodoroContador').textContent = pomodoroContador;
+                pomodoroTiempo = 25 * 60;
+                actualizarPomodoroDisplay();
+            }
+        }, 1000);
+    }
+
+    function pausarPomodoro() {
+        clearInterval(pomodoroIntervalo);
+        pomodoroActivo = false;
+    }
+
+    function reiniciarPomodoro() {
+        clearInterval(pomodoroIntervalo);
+        pomodoroActivo = false;
+        pomodoroTiempo = 25 * 60;
+        actualizarPomodoroDisplay();
+    }
+
+    // ========================================================
+    // 6. ÍNDICE - RESALTADO DE SECCIÓN ACTIVA
+    // ========================================================
+    const enlaces = document.querySelectorAll('.indice a');
+
+    window.addEventListener('scroll', () => {
+        let actual = '';
+        secciones.forEach(sec => {
+            const rect = sec.getBoundingClientRect();
+            if (rect.top < 200) {
+                actual = sec.getAttribute('id');
+            }
+        });
+        enlaces.forEach(enlace => {
+            enlace.parentElement.classList.remove('activo');
+            if (enlace.getAttribute('href') === '#' + actual) {
+                enlace.parentElement.classList.add('activo');
+            }
+        });
+    });
+
+    // ========================================================
+    // 7. SCROLL SUAVE
+    // ========================================================
+    document.querySelectorAll('.indice a').forEach(enlace => {
+        enlace.addEventListener('click', (e) => {
+            e.preventDefault();
+            const target = document.querySelector(enlace.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+
+    // ========================================================
+    // 8. TIEMPO DE ESTUDIO (simulado)
+    // ========================================================
+    let tiempoEstudio = 0;
+    setInterval(() => {
+        tiempoEstudio++;
+        document.getElementById('tiempoEstudio').textContent = tiempoEstudio;
+    }, 60000);
+
+</script>
+
+</body>
+</html>

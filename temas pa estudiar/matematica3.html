@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matemática - Tema 3: Álgebra, Exponentes y Radicales</title>
+    <link rel="stylesheet" href="tema-base.css">
+    <style>
+        /* ================================================================
+           PERSONALIZACIÓN PARA MATEMÁTICA (TEMA 3)
+           ================================================================ */
+        :root {
+            --primary-color: #d97706;    /* Ámbar */
+            --secondary-color: #fbbf24;  /* Amarillo */
+            --accent-color: #f59e0b;
+        }
+
+        .tema-header h1::before { content: "📐 "; }
+        .indice ul li.activo a { background: var(--primary-color); border-left-color: var(--secondary-color); }
+        .barra-interna { background: linear-gradient(90deg, var(--primary-color), var(--secondary-color)); }
+        .logo { color: var(--secondary-color); }
+        .nav-global a:hover { color: var(--secondary-color); background: #334155; }
+        .contenido h2 { color: var(--secondary-color); }
+        .indice h3 { color: var(--secondary-color); }
+        .flashcard h4 { color: var(--secondary-color); }
+        .examen button { background: var(--primary-color); }
+        .examen button:hover { background: #b45309; }
+        .pomodoro h3 { color: var(--primary-color); }
+        .pomodoro-timer { color: var(--secondary-color); }
+        .mapa-mental h4 { color: var(--secondary-color); }
+        .mapa-nodo.principal { background: var(--primary-color); }
+
+        .definicion-destacada {
+            background: #1e293b;
+            border-left: 4px solid var(--secondary-color);
+            padding: 16px 20px;
+            border-radius: 12px;
+            margin: 16px 0;
+        }
+        .definicion-destacada p { margin: 0; color: #f1f5f9; }
+        .definicion-destacada strong { color: var(--secondary-color); }
+
+        .dato-curioso {
+            background: #0f172a;
+            border: 1px solid var(--secondary-color);
+            border-radius: 12px;
+            padding: 14px 18px;
+            margin: 16px 0;
+        }
+        .dato-curioso p { margin: 0; color: #cbd5e1; }
+        .dato-curioso strong { color: var(--secondary-color); }
+
+        .autoevaluacion {
+            background: #1e293b;
+            border: 2px solid var(--secondary-color);
+            border-radius: 14px;
+            padding: 20px;
+            margin: 25px 0;
+        }
+        .autoevaluacion h3 { color: var(--secondary-color); }
+        .autoevaluacion li { padding: 8px 0; border-bottom: 1px solid #334155; color: #cbd5e1; }
+        .autoevaluacion li:last-child { border-bottom: none; }
+        .autoevaluacion li strong { color: #f1f5f9; }
+
+        .referencias {
+            background: #0f172a;
+            border-left: 4px solid var(--secondary-color);
+            border-radius: 14px;
+            padding: 20px;
+            margin: 25px 0;
+        }
+        .referencias li { font-size: 13px; color: #94a3b8; margin-bottom: 6px; }
+        .referencias h4 { color: var(--secondary-color); margin-bottom: 12px; }
+
+        .active-recall {
+            background: #0f172a;
+            border: 2px solid #ef4444;
+            border-radius: 14px;
+            padding: 20px;
+            margin: 25px 0;
+        }
+        .active-recall h4 { color: #ef4444; }
+
+        .resumen-rapido { border-left: 5px solid var(--secondary-color) !important; }
+
+        .tabla-fila span:first-child { color: var(--secondary-color); min-width: 150px; }
+        .tabla-fila span:nth-child(2) { color: #e2e8f0; flex: 2; }
+
+        .tabla-compleja {
+            overflow-x: auto;
+            margin: 16px 0;
+        }
+        .tabla-compleja table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+            color: #e2e8f0;
+            background: #0f172a;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .tabla-compleja th {
+            background: #1e293b;
+            color: var(--secondary-color);
+            padding: 10px 12px;
+            text-align: left;
+            border-bottom: 2px solid #334155;
+        }
+        .tabla-compleja td {
+            padding: 8px 12px;
+            border-bottom: 1px solid #334155;
+        }
+        .tabla-compleja tr:last-child td { border-bottom: none; }
+        .tabla-compleja strong { color: var(--secondary-color); }
+
+        .formula-destacada {
+            background: #0f172a;
+            border-radius: 10px;
+            padding: 12px 16px;
+            margin: 10px 0;
+            text-align: center;
+            font-size: 20px;
+            color: #f1f5f9;
+            border: 1px solid var(--secondary-color);
+            font-family: 'Times New Roman', serif;
+        }
+        .formula-destacada .highlight { color: var(--secondary-color); font-weight: bold; }
+
+        .ejercicio-resuelto {
+            background: #1e293b;
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin: 16px 0;
+            border-left: 4px solid var(--secondary-color);
+        }
+        .ejercicio-resuelto p { margin: 4px 0; color: #cbd5e1; }
+        .ejercicio-resuelto strong { color: var(--secondary-color); }
+        .ejercicio-resuelto .solucion {
+            background: #0f172a;
+            padding: 10px 14px;
+            border-radius: 8px;
+            margin-top: 8px;
+            color: #e2e8f0;
+        }
+
+        .nota {
+            background: #0f172a;
+            border-radius: 10px;
+            padding: 10px 16px;
+            border-left: 4px solid #f59e0b;
+            margin: 10px 0;
+            color: #cbd5e1;
+        }
+        .nota strong { color: var(--secondary-color); }
+
+        @media (max-width: 768px) {
+            .tabla-fila { flex-direction: column; }
+            .tabla-fila span { min-width: auto; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ============================================================ -->
+<!-- 1. HEADER GLOBAL                                              -->
+<!-- ============================================================ -->
+<header class="header-global">
+    <div class="logo">📐 MathStudy</div>
+    <nav class="nav-global">
+        <a href="../index.html">🏠 Inicio</a>
+        <a href="../temas.html">📚 Temas</a>
+        <a href="../Primer mini examen/examenGUjaja.html">📝 Examen</a>
+    </nav>
+</header>
+
+<!-- ============================================================ -->
+<!-- 2. PROGRESO DEL TEMA                                          -->
+<!-- ============================================================ -->
+<div class="tema-header">
+    <h1>Matemática - Tema 3: Álgebra, Exponentes y Radicales</h1>
+    <div class="progreso">
+        <span>Progreso: <span id="porcentajeProgreso">0</span>%</span>
+        <div class="barra">
+            <div class="barra-interna" id="barraProgreso" style="width: 0%;"></div>
+        </div>
+    </div>
+    <div class="tema-meta">
+        <span>⏱️ <span id="tiempoEstudio">0</span> min estudiados</span>
+        <span>📇 <span id="flashcardsCompletadas">0</span> flashcards</span>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- 3. CUERPO: ÍNDICE + CONTENIDO                                -->
+<!-- ============================================================ -->
+<div class="contenedor-estudio">
+
+    <!-- ===================== -->
+    <!-- 3.1 ÍNDICE (sticky)   -->
+    <!-- ===================== -->
+    <aside class="indice">
+        <h3>📌 Índice</h3>
+        <ul>
+            <li class="activo"><a href="#resumen">⭐ Resumen</a></li>
+            <li><a href="#pomodoro">⏱️ Pomodoro</a></li>
+            <li><a href="#introduccion">1. Introducción</a></li>
+            <li><a href="#conjuntos-numericos">2. Conjuntos numéricos</a></li>
+            <li><a href="#naturales">2.1 Naturales (N)</a></li>
+            <li><a href="#enteros">2.2 Enteros (Z)</a></li>
+            <li><a href="#racionales">2.3 Racionales (Q)</a></li>
+            <li><a href="#irracionales">2.4 Irracionales (Q<sup>c</sup>)</a></li>
+            <li><a href="#reales">2.5 Reales (R)</a></li>
+            <li><a href="#expresiones">3. Expresiones algebraicas</a></li>
+            <li><a href="#exponentes">4. Exponentes</a></li>
+            <li><a href="#radicales">5. Radicales</a></li>
+            <li><a href="#racionalizacion">5.3 Racionalización</a></li>
+            <li><a href="#exponentes-racionales">6. Exponentes racionales</a></li>
+            <li><a href="#ejercicios">7. Ejercicios resueltos</a></li>
+            <li><a href="#autoevaluacion">8. Autoevaluación</a></li>
+            <li><a href="#examen">9. Mini Examen</a></li>
+            <li><a href="#cuadro-resumen">📊 Cuadro resumen</a></li>
+            <li><a href="#referencias">📚 Referencias</a></li>
+        </ul>
+    </aside>
+
+    <!-- ===================== -->
+    <!-- 3.2 CONTENIDO          -->
+    <!-- ===================== -->
+    <main class="contenido">
+
+        <!-- ========================================================== -->
+        <!-- RESUMEN RÁPIDO                                              -->
+        <!-- ========================================================== -->
+        <section id="resumen" class="resumen-rapido">
+            <h2>⭐ Resumen Rápido</h2>
+            <p><strong>Álgebra:</strong> lenguaje simbólico de la matemática. Conjuntos numéricos, expresiones algebraicas, exponentes y radicales.</p>
+            <ul>
+                <li><strong>Conjuntos numéricos:</strong> N ⊂ N₀ ⊂ Z ⊂ Q ⊂ R. R = Q ∪ Q<sup>c</sup>.</li>
+                <li><strong>Números naturales (N):</strong> {1,2,3,...} (sin cero). Con N₀ se incluye el 0.</li>
+                <li><strong>Enteros (Z):</strong> {..., -2, -1, 0, 1, 2, ...}. Cierre para suma, resta, multiplicación.</li>
+                <li><strong>Racionales (Q):</strong> fracciones a/b con b≠0. Tienen las 4 operaciones.</li>
+                <li><strong>Irracionales (Q<sup>c</sup>):</strong> no expresables como fracción (√2, π, e).</li>
+                <li><strong>Expresiones algebraicas:</strong> monomios, binomios, trinomios, polinomios. Grado absoluto y relativo.</li>
+                <li><strong>Exponentes:</strong> a<sup>n</sup> (producto repetido). Propiedades: a<sup>m</sup>·a<sup>n</sup>=a<sup>m+n</sup>, (a<sup>m</sup>)<sup>n</sup>=a<sup>mn</sup>, (ab)<sup>n</sup>=a<sup>n</sup>b<sup>n</sup>, a<sup>0</sup>=1, a<sup>-n</sup>=1/a<sup>n</sup>.</li>
+                <li><strong>Radicales:</strong> √[n]{a} (raíz n-ésima). Propiedades: √[n]{ab}=√[n]{a}·√[n]{b}, √[n]{a/b}=√[n]{a}/√[n]{b}, √[m]{√[n]{a}}=√[mn]{a}.</li>
+                <li><strong>Racionalización:</strong> eliminar radicales del denominador.</li>
+                <li><strong>Exponentes racionales:</strong> a<sup>m/n</sup> = √[n]{a<sup>m</sup>} = (√[n]{a})<sup>m</sup>.</li>
+            </ul>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- POMODORO                                                    -->
+        <!-- ========================================================== -->
+        <section id="pomodoro" class="pomodoro">
+            <h3>⏱️ Pomodoro · Enfoque de estudio</h3>
+            <p style="color:#94a3b8; font-size:14px; margin-bottom:12px;">
+                Estudia por 25 minutos, descansa 5. Repite 4 ciclos y toma un descanso largo de 15-30 min.
+            </p>
+            <div class="pomodoro-timer">
+                <span id="pomodoroMinutos">25</span>:<span id="pomodoroSegundos">00</span>
+            </div>
+            <div class="pomodoro-botones">
+                <button onclick="iniciarPomodoro()">▶ Iniciar</button>
+                <button onclick="pausarPomodoro()">⏸ Pausar</button>
+                <button onclick="reiniciarPomodoro()">⏹ Reiniciar</button>
+            </div>
+            <p>🍅 Pomodoro #<span id="pomodoroContador">1</span> de hoy</p>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- 1. INTRODUCCIÓN                                            -->
+        <!-- ========================================================== -->
+        <section id="introduccion">
+            <h2>1. Introducción</h2>
+            <p>El álgebra es el lenguaje de la matemática, que permite escribir expresiones de manera compacta y proporciona un lenguaje claro y entendible universalmente. Los números son la base de la matemática y han evolucionado a lo largo de la historia: desde los números naturales (para contar) hasta los números reales, pasando por los enteros, racionales e irracionales.</p>
+            <p>En este tema repasamos los conjuntos numéricos, las operaciones aritméticas, las expresiones algebraicas, y las leyes de exponentes y radicales, fundamentales para el estudio de la matemática superior.</p>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- 2. CONJUNTOS NUMÉRICOS                                     -->
+        <!-- ========================================================== -->
+        <section id="conjuntos-numericos">
+            <h2>2. Conjuntos numéricos</h2>
+
+            <!-- 2.1 NATURALES -->
+            <section id="naturales">
+                <h3>2.1 Números naturales (N)</h3>
+                <div class="definicion-destacada">
+                    <p><strong>Números naturales (N):</strong> utilizados para contar. Son los enteros positivos: {1, 2, 3, 4, ...}. Cuando se incluye el cero, se denota N₀ = {0, 1, 2, 3, ...}.</p>
+                </div>
+                <p>Las operaciones definidas en N son la <strong>suma</strong> y la <strong>multiplicación</strong>, y son cerradas (la suma o producto de dos naturales es otro natural).</p>
+                <p><strong>Ejemplo:</strong> Si 2, 9 ∈ N, entonces 2 + 9 = 11 ∈ N y 2·9 = 18 ∈ N.</p>
+                <div class="nota">
+                    <p><strong>Nota:</strong> La resta y la división no son operaciones cerradas en N (por ejemplo, 2 − 5 ∉ N). Por eso se amplía el conjunto a los enteros.</p>
+                </div>
+            </section>
+
+            <!-- 2.2 ENTEROS -->
+            <section id="enteros">
+                <h3>2.2 Números enteros (Z)</h3>
+                <div class="definicion-destacada">
+                    <p><strong>Números enteros (Z):</strong> formados por los naturales, sus negativos y el cero: {..., −3, −2, −1, 0, 1, 2, 3, ...}.</p>
+                </div>
+                <p>Relación: <strong>N ⊂ N₀ ⊂ Z</strong>.</p>
+                <p>Operaciones cerradas: <strong>suma, resta y multiplicación</strong>.</p>
+                <ul>
+                    <li>Suma de dos positivos → positivo. Ej: 2 + 3 = 5 > 0.</li>
+                    <li>Suma de dos negativos → negativo. Ej: (−7) + (−5) = −12 < 0.</li>
+                    <li>Resta: a − b = a + (−b).</li>
+                    <li>Producto: (+)·(+) = (+), (−)·(−) = (+), (+)·(−) = (−).</li>
+                </ul>
+                <p><strong>Ejemplo:</strong> 2·(−3) = −6 ∈ Z.</p>
+                <div class="nota">
+                    <p><strong>Nota:</strong> La división no es cerrada en Z (por ejemplo, 2 ÷ 3 ∉ Z). Por eso se amplía a los racionales.</p>
+                </div>
+            </section>
+
+            <!-- 2.3 RACIONALES -->
+            <section id="racionales">
+                <h3>2.3 Números racionales (Q)</h3>
+                <div class="definicion-destacada">
+                    <p><strong>Números racionales (Q):</strong> números que pueden expresarse como fracción <strong>a/b</strong>, donde a, b ∈ Z y b ≠ 0.</p>
+                </div>
+                <p>Relación: <strong>N ⊂ N₀ ⊂ Z ⊂ Q</strong> (cualquier entero es racional: 5 = 5/1).</p>
+                <p>Operaciones cerradas: <strong>suma, resta, multiplicación y división</strong> (excepto división entre 0).</p>
+                <div class="formula-destacada">
+                    <strong>Suma:</strong> a/b + c/d = (a·d + b·c) / (b·d)<br>
+                    <strong>Resta:</strong> a/b − c/d = (a·d − b·c) / (b·d)<br>
+                    <strong>Multiplicación:</strong> (a/b)·(c/d) = (a·c)/(b·d)<br>
+                    <strong>División:</strong> (a/b) ÷ (c/d) = (a·d)/(b·c)
+                </div>
+                <p><strong>Ejemplo:</strong> 2/5 + 3/8 = (2·8 + 5·3)/(5·8) = (16+15)/40 = 31/40.</p>
+                <p>Para sumar fracciones se usa el <strong>mínimo común múltiplo (MCM)</strong> de los denominadores.</p>
+                <p><strong>Ejemplo con MCM:</strong> 17/12 + 7/40. MCM(12,40) = 120. Entonces (17·10 + 7·3)/120 = (170+21)/120 = 191/120.</p>
+            </section>
+
+            <!-- 2.4 IRRACIONALES -->
+            <section id="irracionales">
+                <h3>2.4 Números irracionales (Q<sup>c</sup>)</h3>
+                <div class="definicion-destacada">
+                    <p><strong>Números irracionales (Q<sup>c</sup>):</strong> números que <strong>no</strong> pueden expresarse como fracción a/b. Ejemplos: √2, π, e, √3, etc.</p>
+                </div>
+                <p>Los pitagóricos descubrieron que √2 no es racional (demostración clásica por reducción al absurdo). La diagonal de un cuadrado de lado 1 mide √2, que no es un número racional.</p>
+                <p>Los irracionales son necesarios para completar la recta numérica.</p>
+            </section>
+
+            <!-- 2.5 REALES -->
+            <section id="reales">
+                <h3>2.5 Números reales (R)</h3>
+                <div class="definicion-destacada">
+                    <p><strong>Números reales (R):</strong> unión de los racionales y los irracionales. R = Q ∪ Q<sup>c</sup>.</p>
+                </div>
+                <p>Relación: <strong>N ⊂ N₀ ⊂ Z ⊂ Q ⊂ R</strong>.</p>
+                <p>Los reales cumplen los siguientes <strong>axiomas</strong>:</p>
+                <ul>
+                    <li><strong>Clausura:</strong> a + b ∈ R, a·b ∈ R.</li>
+                    <li><strong>Conmutatividad:</strong> a + b = b + a, a·b = b·a.</li>
+                    <li><strong>Asociatividad:</strong> (a + b) + c = a + (b + c), (a·b)·c = a·(b·c).</li>
+                    <li><strong>Elementos neutros:</strong> a + 0 = a, a·1 = a.</li>
+                    <li><strong>Inversos:</strong> a + (−a) = 0; si a ≠ 0, a·(1/a) = 1.</li>
+                    <li><strong>Distributividad:</strong> a·(b + c) = a·b + a·c.</li>
+                </ul>
+                <p>A partir de estos axiomas se deducen propiedades como: a·0 = 0; si a·b = 0, entonces a = 0 o b = 0; a·(−b) = −(a·b); etc.</p>
+                <div class="dato-curioso">
+                    <p>📌 <strong>Dato:</strong> Los pitagóricos creían que todos los números eran racionales. El descubrimiento de √2 fue un escándalo filosófico para ellos.</p>
+                </div>
+            </section>
+
+            <!-- ========================================================== -->
+            <!-- FLASHCARD (1)                                               -->
+            <!-- ========================================================== -->
+            <div class="flashcard">
+                <h4>📇 Flashcard · Repaso Rápido</h4>
+                <p style="font-size:13px; color:#94a3b8; margin-bottom:10px;">💡 Toca la tarjeta para ver la respuesta. Luego indica si lo sabías o no.</p>
+                <div class="flashcard-inner" onclick="this.querySelector('.flashcard-respuesta').style.display='block'">
+                    <p><strong>"Jerarquía de conjuntos numéricos"</strong></p>
+                    <p class="flashcard-respuesta" style="display:none;">N ⊂ N₀ ⊂ Z ⊂ Q ⊂ R. R = Q ∪ Q<sup>c</sup> (racionales + irracionales).</p>
+                </div>
+                <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:10px;">
+                    <button onclick="flashcardAcertada()">✅ Lo sabía</button>
+                    <button onclick="flashcardFallada()">❌ Lo olvidé</button>
+                </div>
+                <p style="font-size:13px; color:#64748b; margin-top:8px;">
+                    📊 Progreso: <span id="flashcardProgreso1">0</span> de <span id="flashcardTotal1">12</span> flashcards
+                </p>
+            </div>
+
+            <!-- Active Recall -->
+            <div class="active-recall">
+                <h4>❓ Active Recall</h4>
+                <p style="color:#cbd5e1;"><strong>¿Qué diferencia hay entre un número racional y uno irracional? Da ejemplos.</strong></p>
+                <details style="margin-top:10px; cursor:pointer; color:#94a3b8;">
+                    <summary style="font-weight:bold; color:#38bdf8;">👆 Ver respuesta</summary>
+                    <p style="color:#22c55e; margin-top:8px; padding:12px; background:#1e293b; border-radius:8px;">
+                        Un <strong>racional</strong> puede escribirse como fracción a/b (b≠0). Ej: 1/2, 3, −5/4. Un <strong>irracional</strong> no puede expresarse como fracción; su desarrollo decimal es infinito no periódico. Ej: √2, π, e.
+                    </p>
+                </details>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- 3. EXPRESIONES ALGEBRAICAS                                 -->
+        <!-- ========================================================== -->
+        <section id="expresiones">
+            <h2>3. Expresiones algebraicas</h2>
+            <div class="definicion-destacada">
+                <p><strong>Expresión algebraica:</strong> combinación de números, variables (letras) y operaciones (suma, resta, multiplicación, división, potencias y raíces).</p>
+            </div>
+            <p><strong>Elementos:</strong></p>
+            <ul>
+                <li><strong>Constantes:</strong> números o letras que representan un valor fijo (a, b, c, ...).</li>
+                <li><strong>Variables:</strong> letras que pueden tomar cualquier valor (x, y, z, ...).</li>
+            </ul>
+            <p>Ejemplos de expresiones: <strong>3x²y</strong>, <strong>x³ + 5xy² + 2</strong>, <strong>5a − √y / x</strong>.</p>
+            <p>Un <strong>término</strong> es la expresión más sencilla, sin separación por suma o resta. Ej: <strong>5ax²</strong>, <strong>−23√(xy)</strong>, <strong>3x⁵y/(2a)</strong>.</p>
+            <p>Clasificación por número de términos:</p>
+            <ul>
+                <li><strong>Monomio:</strong> 1 término (4x²).</li>
+                <li><strong>Binomio:</strong> 2 términos (5x³ + 2ab).</li>
+                <li><strong>Trinomio:</strong> 3 términos (ax² + bx + c).</li>
+                <li><strong>Polinomio:</strong> 4 o más términos.</li>
+            </ul>
+            <h3>3.1 Grado de una expresión</h3>
+            <ul>
+                <li><strong>Grado absoluto de un monomio:</strong> suma de los exponentes de todas las variables. Ej: x²y³z⁵ → grado = 2+3+5 = 10.</li>
+                <li><strong>Grado relativo:</strong> exponente de una variable específica. Ej: en x²y³z⁵, grado relativo a x = 2.</li>
+                <li><strong>Grado absoluto de un polinomio:</strong> mayor de los grados de sus términos. Ej: 2x²yz + 3x³y − 13xz³ + 24x²y³z⁴ → grado = 9 (del último término).</li>
+                <li><strong>Grado relativo de un polinomio:</strong> máxima potencia de una variable. Ej: en el polinomio anterior, grado relativo a x = 3.</li>
+            </ul>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- 4. EXPONENTES                                              -->
+        <!-- ========================================================== -->
+        <section id="exponentes">
+            <h2>4. Exponentes</h2>
+            <div class="definicion-destacada">
+                <p><strong>Notación exponencial:</strong> a<sup>n</sup> = a · a · ... · a (n veces). a es la base, n el exponente.</p>
+            </div>
+            <p><strong>Ejemplos:</strong> 4³ = 4·4·4 = 64; (−2)⁵ = −32.</p>
+            <p>Definiciones especiales (a ≠ 0):</p>
+            <ul>
+                <li><strong>a⁰ = 1</strong> (cualquier número elevado a 0 es 1).</li>
+                <li><strong>a⁻ⁿ = 1/aⁿ</strong> (exponente negativo invierte la base).</li>
+            </ul>
+            <p><strong>Ejemplos:</strong> 5⁰ = 1; 2⁻³ = 1/8.</p>
+
+            <h3>4.1 Propiedades de los exponentes</h3>
+            <div class="tabla-compleja">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Propiedad</th>
+                            <th>Fórmula</th>
+                            <th>Ejemplo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>Producto de potencias de igual base</strong></td><td>a<sup>m</sup>·a<sup>n</sup> = a<sup>m+n</sup></td><td>2²·2³ = 2⁵ = 32</td></tr>
+                        <tr><td><strong>Potencia de una potencia</strong></td><td>(a<sup>m</sup>)<sup>n</sup> = a<sup>m·n</sup></td><td>(3²)³ = 3⁶ = 729</td></tr>
+                        <tr><td><strong>Producto elevado a una potencia</strong></td><td>(ab)<sup>n</sup> = a<sup>n</sup>·b<sup>n</sup></td><td>(2·3)² = 2²·3² = 4·9 = 36</td></tr>
+                        <tr><td><strong>Cociente elevado a una potencia</strong></td><td>(a/b)<sup>n</sup> = a<sup>n</sup>/b<sup>n</sup></td><td>(2/3)² = 4/9</td></tr>
+                        <tr><td><strong>Cociente de potencias de igual base</strong></td><td>a<sup>m</sup>/a<sup>n</sup> = a<sup>m−n</sup></td><td>2⁵/2² = 2³ = 8</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="nota">
+                <p><strong>Importante:</strong> (a + b)<sup>n</sup> <strong>no</strong> es igual a a<sup>n</sup> + b<sup>n</sup> (excepto casos especiales).</p>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- 5. RADICALES                                               -->
+        <!-- ========================================================== -->
+        <section id="radicales">
+            <h2>5. Radicales</h2>
+            <div class="definicion-destacada">
+                <p><strong>Raíz n-ésima:</strong> √[n]{a} = b significa que b<sup>n</sup> = a. n es el índice, a es el radicando.</p>
+            </div>
+            <ul>
+                <li>Si a > 0, √[n]{a} es positivo.</li>
+                <li>Si a < 0 y n es impar, √[n]{a} es negativo.</li>
+                <li>Si a < 0 y n es par, √[n]{a} <strong>no es real</strong> (es complejo).</li>
+            </ul>
+            <p><strong>Ejemplos:</strong> √[2]{16} = 4 (porque 4²=16); √[3]{−8} = −2 (porque (−2)³=−8).</p>
+
+            <h3>5.1 Propiedades de los radicales</h3>
+            <div class="tabla-compleja">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Propiedad</th>
+                            <th>Fórmula</th>
+                            <th>Ejemplo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>Multiplicación mismo índice</strong></td><td>√[n]{a}·√[n]{b} = √[n]{ab}</td><td>√[2]{2}·√[2]{8} = √[2]{16} = 4</td></tr>
+                        <tr><td><strong>División mismo índice</strong></td><td>√[n]{a}/√[n]{b} = √[n]{a/b}</td><td>√[3]{5}/√[3]{8} = √[3]{5/8}</td></tr>
+                        <tr><td><strong>Raíz de raíz</strong></td><td>√[m]{√[n]{a}} = √[mn]{a}</td><td>√[3]{√[2]{64}} = √[6]{64} = 2</td></tr>
+                        <tr><td><strong>Raíz de potencia</strong></td><td>(√[n]{a})<sup>n</sup> = a</td><td>(√[3]{27})³ = 27</td></tr>
+                        <tr><td><strong>Potencia de raíz</strong></td><td>√[n]{a<sup>m</sup>} = (√[n]{a})<sup>m</sup></td><td>√[3]{8²} = (√[3]{8})² = 2² = 4</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="nota">
+                <p><strong>Cuidado:</strong> √[n]{a<sup>n</sup>} = |a| si n es par; si n es impar, = a. Para simplificar, en este curso asumimos que las variables son positivas.</p>
+                <p><strong>No es cierto:</strong> √(a + b) = √a + √b. Ej: √(9+16) = √25 = 5, pero √9 + √16 = 3+4 = 7.</p>
+            </div>
+
+            <h3>5.2 Simplificación de radicales</h3>
+            <p>Consiste en extraer factores del radicando que sean potencias del índice.</p>
+            <p><strong>Ejemplo:</strong> √[4]{x⁴y³z} = x·√[4]{y³z} (asumiendo x ≥ 0).</p>
+            <p><strong>Otro:</strong> √[3]{8a⁵b⁴} = √[3]{2³·a³·a²·b³·b} = 2ab·√[3]{a²b}.</p>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- 5.3 RACIONALIZACIÓN                                        -->
+        <!-- ========================================================== -->
+        <section id="racionalizacion">
+            <h3>5.3 Racionalización</h3>
+            <div class="definicion-destacada">
+                <p><strong>Racionalización:</strong> proceso para eliminar radicales del denominador de una fracción.</p>
+            </div>
+            <p>Si el denominador es un monomio con radical √[n]{a<sup>k</sup>} (k < n), se multiplica numerador y denominador por √[n]{a<sup>n−k</sup>}.</p>
+            <p><strong>Ejemplo:</strong> 8x/√(2x) = (8x·√(2x))/(√(2x)·√(2x)) = (8x√(2x))/(2x) = 4√(2x).</p>
+            <p><strong>Ejemplo con índice 3:</strong> 5√x / √[3]{y²} = (5√x·√[3]{y}) / (√[3]{y²}·√[3]{y}) = (5√x·√[3]{y}) / y.</p>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- 6. EXPONENTES RACIONALES                                   -->
+        <!-- ========================================================== -->
+        <section id="exponentes-racionales">
+            <h2>6. Exponentes racionales</h2>
+            <div class="definicion-destacada">
+                <p><strong>Definición:</strong> a<sup>m/n</sup> = √[n]{a<sup>m</sup>} = (√[n]{a})<sup>m</sup>, donde n es entero positivo mayor que 1.</p>
+            </div>
+            <p>Esto conecta exponentes y radicales. Las leyes de exponentes se aplican también a exponentes racionales.</p>
+            <p><strong>Ejemplo:</strong> (−27)<sup>2/3</sup>·4<sup>−5/2</sup> = (√[3]{−27})² · (√[4]{4})⁻⁵ = (−3)² · 2⁻⁵ = 9/32.</p>
+            <p><strong>Ejemplo con variables:</strong> (2x<sup>2/3</sup> / y<sup>1/2</sup>)² · (3x<sup>−5/6</sup> / y<sup>1/3</sup>) = (4x<sup>4/3</sup>/y) · (3x<sup>−5/6</sup>/y<sup>1/3</sup>) = 12x<sup>4/3 − 5/6</sup> / y<sup>1 + 1/3</sup> = 12x<sup>1/2</sup> / y<sup>4/3</sup>.</p>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- 7. EJERCICIOS RESUELTOS                                    -->
+        <!-- ========================================================== -->
+        <section id="ejercicios">
+            <h2>7. Ejercicios resueltos</h2>
+
+            <div class="ejercicio-resuelto">
+                <p><strong>Ejercicio 1:</strong> Simplificar <em>A = (1/6 a⁵)(−3a²)(4a²)</em></p>
+                <details style="margin-top:8px; cursor:pointer; color:#94a3b8;">
+                    <summary style="font-weight:bold; color:var(--secondary-color);">👆 Ver solución</summary>
+                    <div class="solucion">
+                        <p>A = (1/6 · −3 · 4) · a<sup>5+2+2</sup> = (−12/6)·a⁹ = −2a⁹.</p>
+                        <p><strong>Respuesta:</strong> −2a⁹.</p>
+                    </div>
+                </details>
+            </div>
+
+            <div class="ejercicio-resuelto">
+                <p><strong>Ejercicio 2:</strong> Simplificar <em>B = (8x⁴y⁻³)(1/2 x⁻⁵y²)</em></p>
+                <details style="margin-top:8px; cursor:pointer; color:#94a3b8;">
+                    <summary style="font-weight:bold; color:var(--secondary-color);">👆 Ver solución</summary>
+                    <div class="solucion">
+                        <p>B = (8·1/2)·x<sup>4−5</sup>·y<sup>−3+2</sup> = 4x⁻¹y⁻¹.</p>
+                        <p><strong>Respuesta:</strong> 4x⁻¹y⁻¹.</p>
+                    </div>
+                </details>
+            </div>
+
+            <div class="ejercicio-resuelto">
+                <p><strong>Ejercicio 3:</strong> Calcular <em>C = [4³(8)¹/³] / [4(4⁻¹)]²</em></p>
+                <details style="margin-top:8px; cursor:pointer; color:#94a3b8;">
+                    <summary style="font-weight:bold; color:var(--secondary-color);">👆 Ver solución</summary>
+                    <div class="solucion">
+                        <p>8 = 2³, 4 = 2². Entonces C = [(2²)³ · (2³)¹/³] / [2² · 2⁻²]² = [2⁶ · 2] / [2⁰]² = 2⁷ / 1 = 128.</p>
+                        <p><strong>Respuesta:</strong> 2⁷.</p>
+                    </div>
+                </details>
+            </div>
+
+            <div class="ejercicio-resuelto">
+                <p><strong>Ejercicio 4:</strong> Si a<sup>b</sup> = 2 y b<sup>a</sup> = 3, reducir <em>[a<sup>a+b</sup>·2<sup>a</sup>·b<sup>a+b</sup>·3<sup>b</sup>] / [6(ab)<sup>ab</sup>]</em></p>
+                <details style="margin-top:8px; cursor:pointer; color:#94a3b8;">
+                    <summary style="font-weight:bold; color:var(--secondary-color);">👆 Ver solución</summary>
+                    <div class="solucion">
+                        <p>Descomponemos: 6 = 2·3, (ab)<sup>ab</sup> = a<sup>ab</sup>b<sup>ab</sup> = (a<sup>b</sup>)<sup>a</sup> · (b<sup>a</sup>)<sup>b</sup> = 2<sup>a</sup> · 3<sup>b</sup>.</p>
+                        <p>Entonces el denominador = 6·2<sup>a</sup>·3<sup>b</sup>.</p>
+                        <p>El numerador = a<sup>a</sup>·a<sup>b</sup>·2<sup>a</sup>·b<sup>a</sup>·b<sup>b</sup>·3<sup>b</sup> = a<sup>a</sup>·2·2<sup>a</sup>·3·b<sup>b</sup>·3<sup>b</sup>.</p>
+                        <p>Simplificando queda: a<sup>a</sup>·b<sup>b</sup>.</p>
+                        <p><strong>Respuesta:</strong> a<sup>a</sup>·b<sup>b</sup>.</p>
+                    </div>
+                </details>
+            </div>
+
+            <div class="ejercicio-resuelto">
+                <p><strong>Ejercicio 5:</strong> Simplificar <em>A = (x<sup>a</sup>·x<sup>1/b</sup>)<sup>−b</sup> · (x<sup>−1/a</sup>·x<sup>b</sup>)<sup>a</sup></em></p>
+                <details style="margin-top:8px; cursor:pointer; color:#94a3b8;">
+                    <summary style="font-weight:bold; color:var(--secondary-color);">👆 Ver solución</summary>
+                    <div class="solucion">
+                        <p>A = x<sup>−ab</sup> · x<sup>−1</sup> · x<sup>−1</sup> · x<sup>ab</sup> = x<sup>−2</sup>.</p>
+                        <p><strong>Respuesta:</strong> x<sup>−2</sup>.</p>
+                    </div>
+                </details>
+            </div>
+
+            <div class="ejercicio-resuelto">
+                <p><strong>Ejercicio 6:</strong> Calcular <em>E = [(20<sup>k+1</sup>)/(4<sup>k+2</sup> + 2<sup>2(k+1)</sup>)]<sup>1/k</sup></em></p>
+                <details style="margin-top:8px; cursor:pointer; color:#94a3b8;">
+                    <summary style="font-weight:bold; color:var(--secondary-color);">👆 Ver solución</summary>
+                    <div class="solucion">
+                        <p>20 = 4·5, 2<sup>2(k+1)</sup> = 4<sup>k+1</sup>. El denominador = 4<sup>k+2</sup> + 4<sup>k+1</sup> = 4<sup>k+1</sup>(4+1) = 5·4<sup>k+1</sup>.</p>
+                        <p>Entonces E = [(4<sup>k+1</sup>·5<sup>k+1</sup>)/(5·4<sup>k+1</sup>)]<sup>1/k</sup> = [5<sup>k</sup>]<sup>1/k</sup> = 5.</p>
+                        <p><strong>Respuesta:</strong> 5.</p>
+                    </div>
+                </details>
+            </div>
+
+            <div class="ejercicio-resuelto">
+                <p><strong>Ejercicio 7:</strong> Simplificar <em>A = √[3]{x⁴√x} / √[4]{x}</em></p>
+                <details style="margin-top:8px; cursor:pointer; color:#94a3b8;">
+                    <summary style="font-weight:bold; color:var(--secondary-color);">👆 Ver solución</summary>
+                    <div class="solucion">
+                        <p>√[3]{x⁴·x<sup>1/2</sup>} / x<sup>1/4</sup> = √[3]{x<sup>9/2</sup>} / x<sup>1/4</sup> = x<sup>3/2</sup> / x<sup>1/4</sup> = x<sup>5/4</sup>.</p>
+                        <p><strong>Respuesta:</strong> x<sup>5/4</sup>.</p>
+                    </div>
+                </details>
+            </div>
+
+            <div class="ejercicio-resuelto">
+                <p><strong>Ejercicio 8:</strong> Simplificar <em>B = √2 · √[3]{4} / √[4]{8}</em></p>
+                <details style="margin-top:8px; cursor:pointer; color:#94a3b8;">
+                    <summary style="font-weight:bold; color:var(--secondary-color);">👆 Ver solución</summary>
+                    <div class="solucion">
+                        <p>B = 2<sup>1/2</sup> · 2<sup>2/3</sup> / 2<sup>3/4</sup> = 2<sup>1/2 + 2/3 − 3/4</sup> = 2<sup>5/12</sup>.</p>
+                        <p><strong>Respuesta:</strong> 2<sup>5/12</sup>.</p>
+                    </div>
+                </details>
+            </div>
+
+            <div class="ejercicio-resuelto">
+                <p><strong>Ejercicio 9:</strong> Simplificar <em>W = √[n]{(x<sup>n</sup> + y<sup>n</sup>) / (x<sup>−n</sup> + y<sup>−n</sup>)}</em></p>
+                <details style="margin-top:8px; cursor:pointer; color:#94a3b8;">
+                    <summary style="font-weight:bold; color:var(--secondary-color);">👆 Ver solución</summary>
+                    <div class="solucion">
+                        <p>x<sup>−n</sup> + y<sup>−n</sup> = 1/x<sup>n</sup> + 1/y<sup>n</sup> = (x<sup>n</sup> + y<sup>n</sup>)/(x<sup>n</sup>y<sup>n</sup>).</p>
+                        <p>Entonces la fracción interior = (x<sup>n</sup> + y<sup>n</sup>) · (x<sup>n</sup>y<sup>n</sup>)/(x<sup>n</sup> + y<sup>n</sup>) = x<sup>n</sup>y<sup>n</sup> = (xy)<sup>n</sup>.</p>
+                        <p>W = √[n]{(xy)<sup>n</sup>} = xy.</p>
+                        <p><strong>Respuesta:</strong> xy.</p>
+                    </div>
+                </details>
+            </div>
+
+            <!-- Mapa Mental -->
+            <div class="mapa-mental">
+                <h4>🧠 Mapa Mental: Álgebra, Exponentes y Radicales</h4>
+                <div class="mapa">
+                    <div class="mapa-nodo principal">📐 ÁLGEBRA</div>
+                    <div class="mapa-hijos" style="flex-wrap: wrap; gap: 15px;">
+                        <div class="mapa-nodo" style="min-width: 100px;">Conjuntos<br><small>N ⊂ Z ⊂ Q ⊂ R</small></div>
+                        <div class="mapa-nodo" style="min-width: 100px;">Expresiones<br><small>Monomios, polinomios, grado</small></div>
+                        <div class="mapa-nodo" style="min-width: 100px;">Exponentes<br><small>a<sup>m</sup>·a<sup>n</sup>=a<sup>m+n</sup>, (a<sup>m</sup>)<sup>n</sup>=a<sup>mn</sup></small></div>
+                        <div class="mapa-nodo" style="min-width: 100px;">Radicales<br><small>√[n]{ab}=√[n]{a}·√[n]{b}</small></div>
+                        <div class="mapa-nodo" style="min-width: 100px;">Exponentes racionales<br><small>a<sup>m/n</sup> = √[n]{a<sup>m</sup>}</small></div>
+                    </div>
+                </div>
+                <p style="text-align:center; color:#94a3b8; font-size:13px; margin-top:10px;">
+                    🔹 Las propiedades de exponentes y radicales son la base para simplificar expresiones algebraicas.
+                </p>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- 8. AUTOEVALUACIÓN                                          -->
+        <!-- ========================================================== -->
+        <section id="autoevaluacion">
+            <h2>8. Autoevaluación</h2>
+
+            <div class="autoevaluacion">
+                <h3>📝 Preguntas de opción múltiple</h3>
+                <ol style="list-style-type: decimal; padding-left: 20px;">
+                    <li><strong>Simplificar:</strong> A = (1/6 a⁵)(−3a²)(4a²)<br>
+                        a) 7a² &nbsp; b) −2a⁹ &nbsp; c) −2a²⁰ &nbsp; d) 7a⁹
+                    </li>
+                    <li><strong>Simplificar:</strong> B = (8x⁴y⁻³)(1/2 x⁻⁵y²)<br>
+                        a) 4x⁻¹y⁻¹ &nbsp; b) 4x⁻²⁰y⁻²⁰ &nbsp; c) 4x⁻⁴/⁵y⁻²/³ &nbsp; d) 4x⁻⁵/⁴y⁻³/²
+                    </li>
+                    <li><strong>Calcular:</strong> C = [4³(8)¹/³] / [4(4⁻¹)]²<br>
+                        a) 2³ &nbsp; b) 2⁻¹/³ &nbsp; c) 2⁷ &nbsp; d) 2⁻³
+                    </li>
+                    <li><strong>Simplificar radical:</strong> √[3]{2x⁴y⁴/(54x)}<br>
+                        a) (1/3)x⁴√[3]{y⁴} &nbsp; b) (1/3)x³y⁴ &nbsp; c) (1/3)√[3]{x}·y⁴ &nbsp; d) (1/3)xy√[3]{y}
+                    </li>
+                    <li><strong>Simplificar:</strong> √[4]{x⁷y¹²/(256x)}<br>
+                        a) (1/4)xy³√x &nbsp; b) x²y³ &nbsp; c) (1/4)x²y³ &nbsp; d) xy³√[4]{x³}
+                    </li>
+                    <li><strong>Simplificar (m ∈ N):</strong> [x⁻ᵐ·x⁵ᵐ⁺³·x⁴ᵐ⁺²] / [x⁴ᵐ⁺¹·x⁵⁺⁴ᵐ]<br>
+                        a) x²ᵐ⁺¹ &nbsp; b) xᵐ &nbsp; c) x⁻³ &nbsp; d) x⁻¹
+                    </li>
+                    <li><strong>Si a<sup>x</sup> = 2, hallar:</strong> [(a<sup>x</sup>)² + (a³)ˣ + a⁴ˣ] / [(a·2¹/ˣ)ˣ]<br>
+                        a) a³ˣ &nbsp; b) 7 &nbsp; c) a²ˣ⁺¹ &nbsp; d) 20
+                    </li>
+                    <li><strong>Operar y simplificar:</strong> [5·2ˣ + 3·2ˣ⁺¹ + 12·2ˣ⁻¹] / [11·2ˣ − 2ˣ⁺²]<br>
+                        a) 2ˣ &nbsp; b) 14/8 &nbsp; c) 5·2ˣ⁻² &nbsp; d) 17/7
+                    </li>
+                    <li><strong>Sea n ∈ N, reducir:</strong> 4³ · (8⁴/³)⁻ⁿ<br>
+                        a) 2⁵ &nbsp; b) 2² &nbsp; c) 2⁻⁷/⁸ &nbsp; d) 2⁻³/⁴
+                    </li>
+                    <li><strong>Reducir:</strong> √[n]{(x<sup>n</sup>+y<sup>n</sup>)/(x⁻ⁿ+y⁻ⁿ)}<br>
+                        a) x+y &nbsp; b) xy &nbsp; c) x/y &nbsp; d) 1
+                    </li>
+                </ol>
+                <details style="margin-top:15px; cursor:pointer; color:#94a3b8;">
+                    <summary style="font-weight:bold; color:#38bdf8;">👆 Ver respuestas</summary>
+                    <div style="background:#0f172a; padding:15px; border-radius:10px; margin-top:10px; color:#e2e8f0; font-size:14px;">
+                        <p><strong>1.</strong> b) −2a⁹</p>
+                        <p><strong>2.</strong> a) 4x⁻¹y⁻¹</p>
+                        <p><strong>3.</strong> c) 2⁷</p>
+                        <p><strong>4.</strong> d) (1/3)xy√[3]{y}</p>
+                        <p><strong>5.</strong> a) (1/4)xy³√x</p>
+                        <p><strong>6.</strong> d) x⁻¹</p>
+                        <p><strong>7.</strong> b) 7</p>
+                        <p><strong>8.</strong> d) 17/7</p>
+                        <p><strong>9.</strong> a) 2⁵</p>
+                        <p><strong>10.</strong> b) xy</p>
+                    </div>
+                </details>
+            </div>
+
+            <!-- Feynman -->
+            <div class="feynman" style="margin-top:30px;">
+                <h4>🗣️ Explica este tema (Método Feynman)</h4>
+                <p><em>"Imagina que le enseñas a un niño de 5 años: ¿qué son los números, las potencias y las raíces?"</em></p>
+                <textarea id="feynmanTexto" placeholder="Escribe tu explicación aquí..."></textarea>
+                <button onclick="guardarFeynman()">💾 Guardar explicación</button>
+                <p id="feynmanGuardado" style="color:#22c55e; margin-top:8px; display:none;">✅ Explicación guardada</p>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- 9. MINI EXAMEN                                             -->
+        <!-- ========================================================== -->
+        <section id="examen">
+            <h2>9. Mini Examen (10 preguntas)</h2>
+            <p>Responde y haz clic en <strong>"Ver respuestas"</strong>.</p>
+
+            <div class="examen">
+                <!-- Pregunta 1 -->
+                <div class="pregunta">
+                    <p><strong>1. ¿Cuál es el conjunto numérico que contiene a todos los demás?</strong></p>
+                    <label><input type="radio" name="q1" value="0"> A) N</label>
+                    <label><input type="radio" name="q1" value="1"> B) Z</label>
+                    <label><input type="radio" name="q1" value="2"> C) Q</label>
+                    <label><input type="radio" name="q1" value="3"> D) R</label>
+                    <div class="respuesta-correcta" style="display:none;">✅ Correcta: D) R</div>
+                </div>
+                <!-- Pregunta 2 -->
+                <div class="pregunta">
+                    <p><strong>2. ¿Qué número es irracional?</strong></p>
+                    <label><input type="radio" name="q2" value="0"> A) 3/4</label>
+                    <label><input type="radio" name="q2" value="1"> B) √2</label>
+                    <label><input type="radio" name="q2" value="2"> C) −5</label>
+                    <label><input type="radio" name="q2" value="3"> D) 0.25</label>
+                    <div class="respuesta-correcta" style="display:none;">✅ Correcta: B) √2</div>
+                </div>
+                <!-- Pregunta 3 -->
+                <div class="pregunta">
+                    <p><strong>3. La propiedad (a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup> se llama:</strong></p>
+                    <label><input type="radio" name="q3" value="0"> A) Producto de potencias</label>
+                    <label><input type="radio" name="q3" value="1"> B) Potencia de una potencia</label>
+                    <label><input type="radio" name="q3" value="2"> C) Cociente de potencias</label>
+                    <label><input type="radio" name="q3" value="3"> D) Potencia de un producto</label>
+                    <div class="respuesta-correcta" style="display:none;">✅ Correcta: B) Potencia de una potencia</div>
+                </div>
+                <!-- Pregunta 4 -->
+                <div class="pregunta">
+                    <p><strong>4. Simplificar: 5<sup>0</sup> = ?</strong></p>
+                    <label><input type="radio" name="q4" value="0"> A) 0</label>
+                    <label><input type="radio" name="q4" value="1"> B) 5</label>
+                    <label><input type="radio" name="q4" value="2"> C) 1</label>
+                    <label><input type="radio" name="q4" value="3"> D) 25</label>
+                    <div class="respuesta-correcta" style="display:none;">✅ Correcta: C) 1</div>
+                </div>
+                <!-- Pregunta 5 -->
+                <div class="pregunta">
+                    <p><strong>5. ¿Cuál es el resultado de √[3]{−8}?</strong></p>
+                    <label><input type="radio" name="q5" value="0"> A) 2</label>
+                    <label><input type="radio" name="q5" value="1"> B) −2</label>
+                    <label><input type="radio" name="q5" value="2"> C) No existe</label>
+                    <label><input type="radio" name="q5" value="3"> D) 4</label>
+                    <div class="respuesta-correcta" style="display:none;">✅ Correcta: B) −2</div>
+                </div>
+                <!-- Pregunta 6 -->
+                <div class="pregunta">
+                    <p><strong>6. La expresión (2x³y)² es igual a:</strong></p>
+                    <label><input type="radio" name="q6" value="0"> A) 4x⁶y²</label>
+                    <label><input type="radio" name="q6" value="1"> B) 2x⁶y²</label>
+                    <label><input type="radio" name="q6" value="2"> C) 4x⁵y²</label>
+                    <label><input type="radio" name="q6" value="3"> D) 2x⁵y</label>
+                    <div class="respuesta-correcta" style="display:none;">✅ Correcta: A) 4x⁶y²</div>
+                </div>
+                <!-- Pregunta 7 -->
+                <div class="pregunta">
+                    <p><strong>7. Racionalizar: 5/√x</strong></p>
+                    <label><input type="radio" name="q7" value="0"> A) 5√x / x</label>
+                    <label><input type="radio" name="q7" value="1"> B) 5x / √x</label>
+                    <label><input type="radio" name="q7" value="2"> C) 5/√x</label>
+                    <label><input type="radio" name="q7" value="3"> D) √(25x)/x</label>
+                    <div class="respuesta-correcta" style="display:none;">✅ Correcta: A) 5√x / x</div>
+                </div>
+                <!-- Pregunta 8 -->
+                <div class="pregunta">
+                    <p><strong>8. Un polinomio con tres términos se llama:</strong></p>
+                    <label><input type="radio" name="q8" value="0"> A) Monomio</label>
+                    <label><input type="radio" name="q8" value="1"> B) Binomio</label>
+                    <label><input type="radio" name="q8" value="2"> C) Trinomio</label>
+                    <label><input type="radio" name="q8" value="3"> D) Polinomio</label>
+                    <div class="respuesta-correcta" style="display:none;">✅ Correcta: C) Trinomio</div>
+                </div>
+                <!-- Pregunta 9 -->
+                <div class="pregunta">
+                    <p><strong>9. El grado absoluto de x³y²z es:</strong></p>
+                    <label><input type="radio" name="q9" value="0"> A) 3</label>
+                    <label><input type="radio" name="q9" value="1"> B) 2</label>
+                    <label><input type="radio" name="q9" value="2"> C) 6</label>
+                    <label><input type="radio" name="q9" value="3"> D) 1</label>
+                    <div class="respuesta-correcta" style="display:none;">✅ Correcta: C) 6</div>
+                </div>
+                <!-- Pregunta 10 -->
+                <div class="pregunta">
+                    <p><strong>10. a<sup>m/n</sup> = ?</strong></p>
+                    <label><input type="radio" name="q10" value="0"> A) √[n]{a<sup>m</sup>}</label>
+                    <label><input type="radio" name="q10" value="1"> B) a<sup>n/m</sup></label>
+                    <label><input type="radio" name="q10" value="2"> C) (√[m]{a})<sup>n</sup></label>
+                    <label><input type="radio" name="q10" value="3"> D) a<sup>m·n</sup></label>
+                    <div class="respuesta-correcta" style="display:none;">✅ Correcta: A) √[n]{a<sup>m</sup>}</div>
+                </div>
+
+                <button onclick="corregirExamen()">✅ Ver respuestas</button>
+                <div id="resultadoExamen" style="margin-top:15px; font-weight:bold;"></div>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- CUADRO RESUMEN                                              -->
+        <!-- ========================================================== -->
+        <section id="cuadro-resumen" style="margin-top:30px;">
+            <h2>📊 Cuadro Resumen: Propiedades clave</h2>
+            <div style="background:#1e293b; border-radius:14px; padding:16px; overflow-x:auto;">
+                <table style="width:100%; border-collapse:collapse; color:#e2e8f0; font-size:13px;">
+                    <thead>
+                        <tr style="background:#0f172a; color:#38bdf8;">
+                            <th style="padding:8px; border:1px solid #334155;">Concepto</th>
+                            <th style="padding:8px; border:1px solid #334155;">Propiedades / Definición</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td style="padding:6px; border:1px solid #334155;"><strong>Exponentes</strong></td><td style="padding:6px; border:1px solid #334155;">a<sup>m</sup>·a<sup>n</sup> = a<sup>m+n</sup>, (a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup>, (ab)<sup>n</sup> = a<sup>n</sup>b<sup>n</sup>, a<sup>0</sup>=1, a<sup>−n</sup>=1/a<sup>n</sup></td></tr>
+                        <tr><td style="padding:6px; border:1px solid #334155;"><strong>Radicales</strong></td><td style="padding:6px; border:1px solid #334155;">√[n]{ab}=√[n]{a}·√[n]{b}, √[n]{a/b}=√[n]{a}/√[n]{b}, √[m]{√[n]{a}}=√[mn]{a}</td></tr>
+                        <tr><td style="padding:6px; border:1px solid #334155;"><strong>Exponentes racionales</strong></td><td style="padding:6px; border:1px solid #334155;">a<sup>m/n</sup> = √[n]{a<sup>m</sup>} = (√[n]{a})<sup>m</sup></td></tr>
+                        <tr><td style="padding:6px; border:1px solid #334155;"><strong>Conjuntos numéricos</strong></td><td style="padding:6px; border:1px solid #334155;">N ⊂ N₀ ⊂ Z ⊂ Q ⊂ R. R = Q ∪ Q<sup>c</sup></td></tr>
+                        <tr><td style="padding:6px; border:1px solid #334155;"><strong>Grado de monomio</strong></td><td style="padding:6px; border:1px solid #334155;">Suma de exponentes de variables. Ej: x²y³ → grado 5</td></tr>
+                        <tr><td style="padding:6px; border:1px solid #334155;"><strong>Grado de polinomio</strong></td><td style="padding:6px; border:1px solid #334155;">Mayor grado de sus términos</td></tr>
+                    </tbody>
+                </table>
+                <p style="text-align:center; color:#94a3b8; font-size:12px; margin-top:10px;">📋 Fuente: elaboración propia basada en el PDF</p>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- REFERENCIAS BIBLIOGRÁFICAS                                 -->
+        <!-- ========================================================== -->
+        <section id="referencias">
+            <h2>📚 Referencias Bibliográficas</h2>
+            <div class="referencias">
+                <ul style="list-style-type: none; padding-left: 0;">
+                    <li>1. Adalid, C., Ariza Gómez, E., & Breña Valle, V. (2001). <em>Álgebra Básica: Soluciones con el Paquete Mathematica</em>. México.</li>
+                    <li>2. Adalid, C., Breña, V., & Morales, A. (1998). <em>Fundamentos de Álgebra</em>. México.</li>
+                    <li>3. Aguayo Flores, P., Perdant Rodríguez, A., & Rodríguez Franco, J. (2005). <em>Fundamentos de Matemáticas</em>. México.</li>
+                    <li>4. Cole, A., & Swokowski, E. (2009). <em>Álgebra y Trigonometría con Geometría Analítica</em> (12ª ed.). México: Cengage Learning.</li>
+                    <li>5. Lliulli, E. (2007). <em>Matemática Preuniversitaria</em>. La Paz.</li>
+                    <li>6. UMSA-Facultad de Ciencias Puras y Naturales. (2016). <em>Práctica N°1: Introducción a la Matemática (Mat-99)</em>. La Paz.</li>
+                    <li>7. Huertas, C. (2008). <em>Leyes de Exponenciales</em>. Blog.</li>
+                    <li>8. <em>Potencias y Radicales</em>. Recursostic.educacion. Madrid, 2016.</li>
+                </ul>
+                <p style="color:#94a3b8; font-size:12px; margin-top:10px; text-align:center;">
+                    📖 Estas referencias sustentan el contenido desarrollado en esta página.
+                </p>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- MENÚ DE TEMAS                                              -->
+        <!-- ========================================================== -->
+        <div style="text-align:center; margin-top:30px; padding:20px; border-top:2px solid #334155;">
+            <a href="../temas.html" class="btn-menu" style="
+                display:inline-block;
+                padding:12px 35px;
+                background:var(--primary-color);
+                color:white;
+                border-radius:10px;
+                font-weight:600;
+                text-decoration:none;
+                transition:0.3s;
+            ">📋 Menú de temas</a>
+        </div>
+
+    </main>
+</div>
+
+<!-- ============================================================ -->
+<!-- 4. FOOTER                                                     -->
+<!-- ============================================================ -->
+<footer class="footer-global">
+    <p>📐 MathStudy · Simulador de Estudio · 2026</p>
+</footer>
+
+<!-- ============================================================ -->
+<!-- 5. JAVASCRIPT                                                 -->
+<!-- ============================================================ -->
+<script>
+
+    // ========================================================
+    // 1. PROGRESO
+    // ========================================================
+    let progreso = 0;
+    const secciones = document.querySelectorAll('.contenido > section, .contenido > section section');
+    const barra = document.getElementById('barraProgreso');
+    const porcentajeTexto = document.getElementById('porcentajeProgreso');
+
+    function actualizarProgreso() {
+        let vistas = 0;
+        secciones.forEach(sec => {
+            const rect = sec.getBoundingClientRect();
+            if (rect.top < window.innerHeight * 0.7) vistas++;
+        });
+        progreso = Math.round((vistas / secciones.length) * 100);
+        barra.style.width = progreso + '%';
+        porcentajeTexto.textContent = progreso;
+    }
+
+    window.addEventListener('scroll', actualizarProgreso);
+    window.addEventListener('load', actualizarProgreso);
+
+    // ========================================================
+    // 2. FLASHCARDS (12 en total)
+    // ========================================================
+    let flashcardsAcertadas = 0;
+    let flashcardsTotales = 0;
+    let totalFlashcards = 12;
+
+    function actualizarFlashcardsGlobal() {
+        document.getElementById('flashcardsCompletadas').textContent = flashcardsAcertadas;
+        document.querySelectorAll('[id^="flashcardProgreso"]').forEach(el => {
+            el.textContent = flashcardsAcertadas;
+        });
+        document.querySelectorAll('[id^="flashcardTotal"]').forEach(el => {
+            el.textContent = totalFlashcards;
+        });
+    }
+
+    function flashcardAcertada() {
+        flashcardsAcertadas++;
+        flashcardsTotales++;
+        actualizarFlashcardsGlobal();
+        alert('✅ ¡Bien!');
+    }
+
+    function flashcardFallada() {
+        flashcardsTotales++;
+        actualizarFlashcardsGlobal();
+        alert('❌ Revísalo después.');
+    }
+
+    actualizarFlashcardsGlobal();
+
+    // ========================================================
+    // 3. FEYNMAN
+    // ========================================================
+    function guardarFeynman() {
+        const texto = document.getElementById('feynmanTexto').value;
+        if (texto.trim().length > 0) {
+            localStorage.setItem('feynman_algebra', texto);
+            document.getElementById('feynmanGuardado').style.display = 'block';
+            setTimeout(() => {
+                document.getElementById('feynmanGuardado').style.display = 'none';
+            }, 3000);
+        } else {
+            alert('✍️ Escribe algo antes de guardar.');
+        }
+    }
+
+    // ========================================================
+    // 4. MINI EXAMEN
+    // ========================================================
+    function corregirExamen() {
+        const preguntas = document.querySelectorAll('.pregunta');
+        let correctas = 0;
+        const respuestasCorrectas = [3, 1, 1, 2, 1, 0, 0, 2, 2, 0];
+
+        preguntas.forEach((p, i) => {
+            const seleccionada = p.querySelector('input:checked');
+            const respuestaDiv = p.querySelector('.respuesta-correcta');
+            respuestaDiv.style.display = 'block';
+
+            if (seleccionada && parseInt(seleccionada.value) === respuestasCorrectas[i]) {
+                correctas++;
+                seleccionada.parentElement.style.color = '#22c55e';
+            } else if (seleccionada) {
+                seleccionada.parentElement.style.color = '#ef4444';
+            }
+        });
+
+        document.getElementById('resultadoExamen').textContent =
+            `📊 Resultado: ${correctas}/10 correctas (${(correctas/10)*100}%)`;
+    }
+
+    // ========================================================
+    // 5. POMODORO
+    // ========================================================
+    let pomodoroActivo = false;
+    let pomodoroTiempo = 25 * 60;
+    let pomodoroIntervalo = null;
+    let pomodoroContador = 1;
+
+    function actualizarPomodoroDisplay() {
+        const min = String(Math.floor(pomodoroTiempo / 60)).padStart(2, '0');
+        const seg = String(pomodoroTiempo % 60).padStart(2, '0');
+        document.getElementById('pomodoroMinutos').textContent = min;
+        document.getElementById('pomodoroSegundos').textContent = seg;
+    }
+
+    function iniciarPomodoro() {
+        if (pomodoroActivo) return;
+        pomodoroActivo = true;
+        pomodoroIntervalo = setInterval(() => {
+            pomodoroTiempo--;
+            actualizarPomodoroDisplay();
+            if (pomodoroTiempo <= 0) {
+                clearInterval(pomodoroIntervalo);
+                pomodoroActivo = false;
+                alert('⏰ ¡Tiempo completado! Descansa 5 minutos.');
+                pomodoroContador++;
+                document.getElementById('pomodoroContador').textContent = pomodoroContador;
+                pomodoroTiempo = 25 * 60;
+                actualizarPomodoroDisplay();
+            }
+        }, 1000);
+    }
+
+    function pausarPomodoro() {
+        clearInterval(pomodoroIntervalo);
+        pomodoroActivo = false;
+    }
+
+    function reiniciarPomodoro() {
+        clearInterval(pomodoroIntervalo);
+        pomodoroActivo = false;
+        pomodoroTiempo = 25 * 60;
+        actualizarPomodoroDisplay();
+    }
+
+    // ========================================================
+    // 6. ÍNDICE - RESALTADO DE SECCIÓN ACTIVA
+    // ========================================================
+    const enlaces = document.querySelectorAll('.indice a');
+
+    window.addEventListener('scroll', () => {
+        let actual = '';
+        secciones.forEach(sec => {
+            const rect = sec.getBoundingClientRect();
+            if (rect.top < 200) {
+                actual = sec.getAttribute('id');
+            }
+        });
+        enlaces.forEach(enlace => {
+            enlace.parentElement.classList.remove('activo');
+            if (enlace.getAttribute('href') === '#' + actual) {
+                enlace.parentElement.classList.add('activo');
+            }
+        });
+    });
+
+    // ========================================================
+    // 7. SCROLL SUAVE
+    // ========================================================
+    document.querySelectorAll('.indice a').forEach(enlace => {
+        enlace.addEventListener('click', (e) => {
+            e.preventDefault();
+            const target = document.querySelector(enlace.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+
+    // ========================================================
+    // 8. TIEMPO DE ESTUDIO (simulado)
+    // ========================================================
+    let tiempoEstudio = 0;
+    setInterval(() => {
+        tiempoEstudio++;
+        document.getElementById('tiempoEstudio').textContent = tiempoEstudio;
+    }, 60000);
+
+</script>
+
+</body>
+</html>
